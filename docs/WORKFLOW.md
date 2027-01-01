@@ -94,15 +94,29 @@ Quy tắc:
 ### Client (`client/`) — React 19 + Vite + Tailwind + shadcn/ui
 
 ```
-src/services/CRUD/CRUD_API_<X>.tsx   gọi API (axios, `${BASE_URL}/api/...`)
+src/services/CRUD/CRUD_API_<X>.tsx   gọi API (qua `api` trong src/lib/api.ts)
 src/pages/<X>Manager/                trang + modal Add/Update/Detail của module
+src/hooks/                           usePagedList, useList, useSelection, useDebounced
+src/components/table-status.tsx      dòng đang tải / lỗi / trống trong bảng
+src/components/pagination-bar.tsx    thanh phân trang dùng chung
+src/lib/                             api.ts, queryClient.ts, format.ts (ngày giờ), text.ts (so khớp)
 src/components/ui/                   component shadcn (không sửa tay nếu không cần)
 ```
 
-Quy tắc: gọi API qua `api` trong `src/lib/api.ts` (tự gắn địa chỉ server và token, tự về
-trang đăng nhập khi gặp 401), không `import axios` trực tiếp; thông báo bằng `toast` (sonner);
-lấy thông điệp lỗi từ `error.response?.data?.message`; kiểu dữ liệu khai báo trong file service
-của module.
+Quy tắc:
+- Gọi API qua `api` trong `src/lib/api.ts` (tự gắn địa chỉ server và token, tự về trang đăng
+  nhập khi gặp 401), không `import axios` trực tiếp.
+- **Đọc dữ liệu bằng TanStack Query**, không `useEffect` + `useState` tự gọi API:
+  danh sách có phân trang → `usePagedList` (kèm tìm kiếm qua server, tự lưu trang đang xem);
+  danh sách tải một lần → `useList` (lọc ngay trên trình duyệt, không phân biệt dấu);
+  dữ liệu khác → `useQuery` với `queryKey` bắt đầu bằng tên module.
+- Sau khi thêm / sửa / xoá: gọi `list.refresh` (hay `invalidateAll()` trong `lib/queryClient.ts`).
+  Nó đánh dấu mọi dữ liệu là cũ vì các module liên quan đến nhau (tạo mẻ trừ tồn kho).
+- Bảng luôn có `<TableStatus>` để có trạng thái đang tải, lỗi (kèm Thử lại) và trống.
+- Bản ghi đang mở trong modal chi tiết: `useSelection(list)` (tự cập nhật khi danh sách tải lại).
+- Ngày giờ hiển thị bằng `formatDateTime` / `formatTime` trong `lib/format.ts`.
+- Thông báo bằng `toast` (sonner); lấy thông điệp lỗi từ `error.response?.data?.message`;
+  kiểu dữ liệu khai báo trong file service của module.
 
 ## 5. Kiểm thử tự động
 
