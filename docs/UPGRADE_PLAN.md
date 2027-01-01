@@ -30,17 +30,17 @@ Làm thêm: sửa kiểm tra "không được tự xoá chính mình" khi xoá u
 
 ---
 
-## Giai đoạn 2 — Dọn code thừa, gom code lặp 🟠
+## Giai đoạn 2 — Dọn code thừa, gom code lặp 🟠 ✅ Đã làm trừ 2.4 (nhánh `refactor/cleanup`)
 
 | # | Vấn đề (bằng chứng) | Việc cần làm |
 |---|---|---|
 | 2.1 ✅ | 18 file service client tự khai báo `BASE_URL`; 5 chỗ tự gắn header token; 10 chỗ đọc `localStorage.getItem("token")`. | `src/lib/api.ts`: một axios instance (`baseURL`, interceptor token + 401). Các file `CRUD_API_*` chỉ còn gọi `api.get(...)`. |
-| 2.2 | Gói không dùng — client: `date-fns`, `tailwindcss-animate` (Tailwind 4 không đọc `tailwind.config.ts`); server: `axios`, `body-parser`. | Gỡ gói; xoá `tailwind.config.ts` (xác nhận giao diện không đổi bằng ảnh chụp Playwright trước/sau). |
-| 2.3 | 3 bộ icon: `lucide-react` (15 file), `react-icons` (10), `@tabler/icons-react` (2). | Chuẩn hoá về `lucide-react` (bộ shadcn dùng), gỡ 2 gói kia. |
+| 2.2 ✅ | Gói không dùng — client: `date-fns`, `tailwindcss-animate` (Tailwind 4 không đọc `tailwind.config.ts`); server: `axios`, `body-parser`. | Gỡ gói; xoá `tailwind.config.ts` (xác nhận giao diện không đổi bằng ảnh chụp Playwright trước/sau). |
+| 2.3 ✅ | 3 bộ icon: `lucide-react` (15 file), `react-icons` (10), `@tabler/icons-react` (2). | Chuẩn hoá về `lucide-react` (bộ shadcn dùng), gỡ 2 gói kia. |
 | 2.4 | `server/build/` (JS biên dịch cũ, thiếu module supplier/product) nằm trong git. | Xác nhận nơi deploy chạy `npm run build` trước `npm start`, rồi xoá khỏi git và thêm vào `.gitignore`. |
-| 2.5 | Tên file lỗi: `middlewares/verifySuperAdmin .ts` (có dấu cách), `controllers/search_IF-IDF.ts` (TF-IDF), `controllers/test.ts` + `routes/test/` là code cảm biến thật. | Đổi tên: `verifySuperAdmin.ts`, `search_tfidf.ts`, `temperature.ts` / `api_temperature.ts`. |
-| 2.6 | 8 chỗ controller lặp cùng đoạn `toLocaleString("vi-VN", {...})`; 14 `console.log` ở client, 18 ở server. | `lib/format.ts` `formatVNDateTime()`; bỏ log debug. |
-| 2.7 | Thư mục `server/prisma/` chứa cả service lẫn schema, dễ nhầm. | Chuyển `prisma/CRUD_Services`, `prisma/Report_Services` → `services/`; `prisma/` chỉ còn schema, migration, seed. |
+| 2.5 ✅ | Tên file lỗi: `middlewares/verifySuperAdmin .ts` (có dấu cách), `controllers/search_IF-IDF.ts` (TF-IDF), `controllers/test.ts` + `routes/test/` là code cảm biến thật. | Đổi tên: `verifySuperAdmin.ts`, `search_tfidf.ts`, `temperature.ts` / `api_temperature.ts`. |
+| 2.6 ✅ | 8 chỗ controller lặp cùng đoạn `toLocaleString("vi-VN", {...})`; 14 `console.log` ở client, 18 ở server. | `lib/format.ts` `formatVNDateTime()`; bỏ log debug. |
+| 2.7 ✅ | Thư mục `server/prisma/` chứa cả service lẫn schema, dễ nhầm. | Chuyển `prisma/CRUD_Services`, `prisma/Report_Services` → `services/`; `prisma/` chỉ còn schema, migration, seed. |
 
 **Kiểm tra:** `npm run check`; bộ Playwright đi qua 11 trang không lỗi; ảnh chụp trước/sau
 giống nhau ở các mục chỉ dọn code.

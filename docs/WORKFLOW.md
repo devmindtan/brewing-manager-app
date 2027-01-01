@@ -64,10 +64,12 @@ index.ts            khởi động server (đọc .env, listen)
 app.ts              tạo Express app, gắn mỗi router MỘT lần
 routes/api_<x>.ts   khai báo đường dẫn → controller, `export default router`
 controllers/        đọc req, validate bằng zod, gọi service, trả res
-prisma/CRUD_Services/, prisma/Report_Services/   truy vấn database
-middlewares/        verifyToken, verifySuperAdmin, schema.ts (zod)
-services/           gửi mail, ghi log hoạt động, tìm kiếm TF-IDF
-lib/prisma.ts       PrismaClient dùng chung, lib/http.ts: sendError
+services/crud/, services/report/   truy vấn database (CRUD và thống kê)
+services/           còn lại: log hoạt động, phân trang, nhiệt độ, gửi mail, tìm kiếm TF-IDF
+middlewares/        verifyToken, verifySuperAdmin, verifyDevice, schema.ts (zod)
+lib/                prisma.ts (client dùng chung), http.ts (sendError),
+                    config.ts (biến môi trường), format.ts (formatVNDateTime)
+prisma/             chỉ schema.prisma, migrations/, seed.ts
 scripts/db.mjs      Postgres local (embedded-postgres)
 ```
 
