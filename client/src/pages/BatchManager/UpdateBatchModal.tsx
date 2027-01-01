@@ -156,7 +156,7 @@ export default function UpdateBatchModal({
                 padding: "5px 10px",
               }}
             >
-              ✏️ <span className="d-none d-sm-inline">Cập nhật</span>
+              ✏️ <span>Cập nhật</span>
             </Button>
             <Button variant="secondary" onClick={handleClose}>
               Đóng

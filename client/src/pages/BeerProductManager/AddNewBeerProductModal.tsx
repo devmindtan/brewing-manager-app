@@ -346,7 +346,7 @@ export default function AddNewBeerProductModal({
               variant="outline"
               onClick={() => handleCreateBeerProductAPI()}
             >
-              <span className="d-none d-sm-inline">Thêm</span>
+              <span>Thêm</span>
             </Button>
             <Button variant="secondary" onClick={handleClose}>
               Đóng

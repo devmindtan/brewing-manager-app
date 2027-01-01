@@ -28,7 +28,6 @@ interface Props {
 export default function AddNewProductModal({
   showAddNewProductModal,
   handleClose,
-  selectedProduct,
   handleGetAllProductsAPI,
 }: Props) {
   const [form, setForm] = useState({
@@ -189,7 +188,7 @@ export default function AddNewProductModal({
               variant="outline"
               onClick={() => handleCreateNewProductAPI()}
             >
-              <span className="d-none d-sm-inline">Thêm</span>
+              <span>Thêm</span>
             </Button>
             <Button variant="secondary" onClick={handleClose}>
               Đóng

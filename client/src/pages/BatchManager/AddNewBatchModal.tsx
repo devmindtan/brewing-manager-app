@@ -195,7 +195,7 @@ export default function AddNewBatchModal({
               variant="outline"
               onClick={() => handleCreateBatchAPI()}
             >
-              <span className="d-none d-sm-inline">Thêm</span>
+              <span>Thêm</span>
             </Button>
             <Button variant="secondary" onClick={handleClose}>
               Đóng

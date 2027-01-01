@@ -10,10 +10,8 @@ import {
 
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { toast } from "sonner";
 import { FaPlus } from "react-icons/fa";
 import {
   getAllProductsAPI,

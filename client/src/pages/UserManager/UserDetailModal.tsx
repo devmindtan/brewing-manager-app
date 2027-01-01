@@ -151,7 +151,7 @@ export default function UserDetailModal({
                 fontSize: "14px",
               }}
             >
-              ✏️ <span className="d-none d-sm-inline">Chỉnh sửa</span>
+              ✏️ <span>Chỉnh sửa</span>
             </Button>
 
             <AlertDialog>
@@ -163,7 +163,7 @@ export default function UserDetailModal({
                     fontSize: "14px",
                   }}
                 >
-                  🗑️ <span className="d-none d-sm-inline">Xóa</span>
+                  🗑️ <span>Xóa</span>
                 </Button>
               </AlertDialogTrigger>
               <AlertDialogContent>

@@ -366,7 +366,7 @@ export default function IngredientUpdateModal({
                   padding: "5px 10px",
                 }}
               >
-                ✏️ <span className="d-none d-sm-inline">Cập nhật</span>
+                ✏️ <span>Cập nhật</span>
               </Button>
               <DialogClose asChild>
                 <Button variant="outline">Huỷ</Button>

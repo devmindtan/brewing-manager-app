@@ -465,7 +465,7 @@ export default function AddNewRecipeModal({
               variant="outline"
               onClick={() => handleCreateRecipeAPI()}
             >
-              <span className="d-sm-inline">Thêm</span>
+              <span>Thêm</span>
             </Button>
             <Button variant="secondary" onClick={handleClose}>
               Đóng

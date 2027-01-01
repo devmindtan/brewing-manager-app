@@ -158,7 +158,7 @@ export default function RecipeDetailModal({
                       <TableRow>
                         <TableCell
                           colSpan={8}
-                          className="text-center text-muted"
+                          className="text-center text-muted-foreground"
                         >
                           <p>Không có nguyên liệu</p>
                         </TableCell>
@@ -186,7 +186,7 @@ export default function RecipeDetailModal({
                               style={{ padding: "5px 10px", fontSize: "14px" }}
                             >
                               📋{" "}
-                              <span className="d-none d-sm-inline">
+                              <span>
                                 Chi tiết
                               </span>
                             </Button>
@@ -264,7 +264,7 @@ export default function RecipeDetailModal({
                 fontSize: "14px",
               }}
             >
-              ✏️ <span className="d-none d-sm-inline">Chỉnh sửa</span>
+              ✏️ <span>Chỉnh sửa</span>
             </Button>
 
             <AlertDialog>
@@ -276,7 +276,7 @@ export default function RecipeDetailModal({
                     fontSize: "14px",
                   }}
                 >
-                  🗑️ <span className="d-none d-sm-inline">Xóa</span>
+                  🗑️ <span>Xóa</span>
                 </Button>
               </AlertDialogTrigger>
               <AlertDialogContent>

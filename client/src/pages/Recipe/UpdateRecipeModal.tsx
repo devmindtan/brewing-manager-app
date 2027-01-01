@@ -272,7 +272,7 @@ export default function UpdateRecipeModal({
                   {editForm.recipeIngredients &&
                   editForm.recipeIngredients.length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={8} className="text-center text-muted">
+                      <TableCell colSpan={8} className="text-center text-muted-foreground">
                         <p>Không có nguyên liệu</p>
                       </TableCell>
                     </TableRow>
@@ -595,7 +595,7 @@ export default function UpdateRecipeModal({
                 padding: "5px 10px",
               }}
             >
-              ✏️ <span className="d-none d-sm-inline">Cập nhật</span>
+              ✏️ <span>Cập nhật</span>
             </Button>
             <Button variant="secondary" onClick={handleClose}>
               Đóng

@@ -129,7 +129,7 @@ export default function RecipeDetailModalFromBatch({
                       <TableRow>
                         <TableCell
                           colSpan={8}
-                          className="text-center text-muted"
+                          className="text-center text-muted-foreground"
                         >
                           <p>Không có nguyên liệu</p>
                         </TableCell>

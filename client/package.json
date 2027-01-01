@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "typecheck": "tsc -b --noEmit",
     "lint": "eslint .",
     "preview": "vite preview"
   },
@@ -33,7 +34,6 @@
     "marked": "^16.1.1",
     "next-themes": "^0.4.6",
     "react": "^19.1.0",
-    "react-bootstrap": "^2.10.10",
     "react-day-picker": "^9.8.0",
     "react-dom": "^19.1.0",
     "react-icons": "^5.5.0",

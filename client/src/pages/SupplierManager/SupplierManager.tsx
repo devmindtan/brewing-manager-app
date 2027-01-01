@@ -123,7 +123,7 @@ export default function SupplierManager() {
                   colSpan={8}
                   className="text-center text-muted-foreground px-4 py-3"
                 >
-                  Không có người dùng nào
+                  Chưa có nhà cung cấp nào
                 </TableCell>
               </TableRow>
             ) : (

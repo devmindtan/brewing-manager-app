@@ -11,7 +11,6 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -26,28 +25,10 @@ import {
 
 import { useEffect, useState } from "react";
 import { getTotalBatchesByTimeAPI } from "@/services/statistic_report/statistic_batch_API";
-import { TrendingUp } from "lucide-react";
 interface Props {
   totalBatches: TotalBatchesInfo | null;
 }
 
-const sampleChartData = [
-  { date: "2025-01-05", totalBatches: 12 },
-  { date: "2025-01-15", totalBatches: 18 },
-  { date: "2025-02-02", totalBatches: 20 },
-  { date: "2025-02-18", totalBatches: 25 },
-  { date: "2025-03-04", totalBatches: 30 },
-  { date: "2025-03-21", totalBatches: 28 },
-  { date: "2025-04-10", totalBatches: 35 },
-  { date: "2025-04-22", totalBatches: 31 },
-  { date: "2025-05-05", totalBatches: 40 },
-  { date: "2025-05-25", totalBatches: 42 },
-  { date: "2025-06-06", totalBatches: 50 },
-  { date: "2025-06-28", totalBatches: 55 },
-  { date: "2025-07-07", totalBatches: 45 },
-  { date: "2025-07-19", totalBatches: 48 },
-  { date: "2025-08-01", totalBatches: 60 },
-];
 const chartConfig = {
   totalBatches: {
     label: "Tổng số mẻ",
@@ -116,9 +97,9 @@ export function TotalBatches({ totalBatches }: Props) {
             <Select value={timeRange} onValueChange={setTimeRange}>
               <SelectTrigger
                 className="hidden w-[160px] rounded-lg sm:ml-auto sm:flex"
-                aria-label="Select a value"
+                aria-label="Chọn khoảng thời gian"
               >
-                <SelectValue placeholder="Last 3 months" />
+                <SelectValue placeholder="3 tháng trước" />
               </SelectTrigger>
               <SelectContent className="rounded-xl">
                 <SelectItem value="7d" className="rounded-lg">
@@ -258,19 +239,6 @@ export function TotalBatches({ totalBatches }: Props) {
               </AreaChart>
             </ChartContainer>
           </CardContent>
-          <CardFooter className="flex-col gap-2">
-            <div className="flex w-full items-start gap-2 text-sm">
-              <div className="grid gap-2">
-                <div className="flex items-center gap-2 leading-none font-medium">
-                  Trending up by 5.2% this month
-                  <TrendingUp className="h-4 w-4" />
-                </div>
-                <div className="text-muted-foreground flex items-center gap-2 leading-none">
-                  January - June 2024
-                </div>
-              </div>
-            </div>
-          </CardFooter>
         </Card>
       </div>
     </>

@@ -113,7 +113,7 @@ export function AddNewType({
                 className="flex flex-col gap-1 min-w-0"
                 onClick={() => handleCreateTypeAPI(newTypeName)}
               >
-                <span className="d-none d-sm-inline">Thêm</span>
+                <span>Thêm</span>
               </Button>
             </div>
             <Label className="mt-3 text-lg">

@@ -209,7 +209,7 @@ export function ImportIngredient({
                 variant="outline"
                 onClick={() => handleImportIngredientAPI()}
               >
-                <span className="d-none d-sm-inline">Nhập kho</span>
+                <span>Nhập kho</span>
               </Button>
               <Button variant="secondary" onClick={handleClose}>
                 Đóng
