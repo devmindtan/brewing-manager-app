@@ -1,5 +1,4 @@
-import axios from "axios";
-const BASE_URL = import.meta.env.VITE_BASE_URL;
+import { api } from "@/lib/api";
 
 export interface TemperatureLog {
   id: number;
@@ -9,11 +8,11 @@ export interface TemperatureLog {
 }
 
 export const getLatestTempAPI = async () => {
-  const res = await axios.get(`${BASE_URL}/api/latest-temp`);
+  const res = await api.get(`/api/latest-temp`);
   return res.data;
 };
 
 export const getAllTempsAPI = async (batchId: number) => {
-  const res = await axios.get(`${BASE_URL}/api/temps?batchId=${batchId}`);
+  const res = await api.get(`/api/temps?batchId=${batchId}`);
   return res.data;
 };

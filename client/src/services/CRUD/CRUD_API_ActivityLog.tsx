@@ -1,5 +1,4 @@
-import axios from "axios";
-const BASE_URL = import.meta.env.VITE_BASE_URL;
+import { api } from "@/lib/api";
 
 export interface ActivityLog {
   id: number;
@@ -12,11 +11,11 @@ export interface ActivityLog {
 }
 
 export const getAllActivityLogsAPI = async () => {
-  const res = await axios.get(`${BASE_URL}/api/activity-logs`);
+  const res = await api.get(`/api/activity-logs`);
   return res.data.data;
 };
 
 export const getActivityLogByIdAPI = async (id: number) => {
-  const res = await axios.get(`${BASE_URL}/api/activity-log/${id}`);
+  const res = await api.get(`/api/activity-log/${id}`);
   return res.data.data;
 };

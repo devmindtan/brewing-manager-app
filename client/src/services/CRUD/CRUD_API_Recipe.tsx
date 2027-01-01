@@ -1,5 +1,4 @@
-import axios from "axios";
-const BASE_URL = import.meta.env.VITE_BASE_URL;
+import { api } from "@/lib/api";
 import { type Ingredient } from "./CRUD_API_Ingredient";
 import type { UserInfo } from "./CRUD_API_Batch";
 
@@ -61,18 +60,18 @@ export interface RecipeUpate {
 type RecipeInput = Omit<Recipe, "id" | "createdAt">;
 
 export const getAllRecipesAPI = async () => {
-  const res = await axios.get(`${BASE_URL}/api/recipes`);
+  const res = await api.get(`/api/recipes`);
   // console.log(res.data.data);
   return res.data.data;
 };
 
 export const getRecipeByIdAPI = async (id: number) => {
-  const res = await axios.get(`${BASE_URL}/api/recipe/${id}`);
+  const res = await api.get(`/api/recipe/${id}`);
   return res.data.data;
 };
 
 export const createRecipeAPI = async (data: RecipeInput) => {
-  const res = await axios.post(`${BASE_URL}/api/recipe`, data);
+  const res = await api.post(`/api/recipe`, data);
   return res.data;
 };
 
@@ -80,12 +79,12 @@ export const updateRecipeByIdAPI = async (
   id: number,
   updatedData: Partial<RecipeUpate>
 ) => {
-  const res = await axios.put(`${BASE_URL}/api/recipe/${id}`, updatedData);
+  const res = await api.put(`/api/recipe/${id}`, updatedData);
   console.log(res.data);
   return res.data;
 };
 
 export const deleteRecipeByIdAPI = async (id: number) => {
-  const res = await axios.delete(`${BASE_URL}/api/recipe/${id}`);
+  const res = await api.delete(`/api/recipe/${id}`);
   return res.data;
 };
