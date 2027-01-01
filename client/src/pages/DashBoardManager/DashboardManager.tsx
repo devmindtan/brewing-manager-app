@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { TotalBatches } from "./BatchInfo/TotalBatches";
 import { TotalIngredients } from "./IngredientInfo/TotalIngredients";
 import { TotalRecipes } from "./RecipeInfo/TotalRecipes";
@@ -9,30 +9,22 @@ import { type TotalBatchesInfo } from "@/services/statistic_report/statistic_bat
 import { Separator } from "@/components/ui/separator";
 
 export default function DashBoardManager() {
-  const [totalBatches, setTotalBatches] = useState<TotalBatchesInfo | null>(
-    null
-  );
-  const [totalIngredients, setTotalIngredients] = useState(0);
-  const [totalRecipes, setTotalRecipes] = useState(0);
-
-  useEffect(() => {
-    handleGetTotalBathesAPI();
-    handleGetTotalIngredientsAPI();
-    handleGetTotalRecipesAPI();
-  }, []);
-
-  const handleGetTotalBathesAPI = async () => {
-    const total = await getTotalBatchesAPI();
-    setTotalBatches(total.data);
-  };
-  const handleGetTotalIngredientsAPI = async () => {
-    const total = await getTotalIngredientsAPI();
-    setTotalIngredients(total.data);
-  };
-  const handleGetTotalRecipesAPI = async () => {
-    const total = await getTotalRecipesAPI();
-    setTotalRecipes(total.data);
-  };
+  // API trả { data }; select lấy phần data.
+  const { data: totalBatches = null } = useQuery<TotalBatchesInfo>({
+    queryKey: ["stats", "total-batches"],
+    queryFn: getTotalBatchesAPI,
+    select: (r: unknown) => (r as { data: TotalBatchesInfo }).data,
+  });
+  const { data: totalIngredients = 0 } = useQuery<number>({
+    queryKey: ["stats", "total-ingredients"],
+    queryFn: getTotalIngredientsAPI,
+    select: (r: unknown) => (r as { data: number }).data,
+  });
+  const { data: totalRecipes = 0 } = useQuery<number>({
+    queryKey: ["stats", "total-recipes"],
+    queryFn: getTotalRecipesAPI,
+    select: (r: unknown) => (r as { data: number }).data,
+  });
 
   return (
     <>

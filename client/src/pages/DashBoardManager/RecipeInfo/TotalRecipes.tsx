@@ -4,7 +4,7 @@ import {
   getTotalRecipesRecentlyUpdatedAPI,
   type RecipeMostUsed,
 } from "@/services//statistic_report/statistic_recipe_API";
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import {
   Card,
   CardContent,
@@ -19,23 +19,16 @@ interface Props {
 }
 
 export function TotalRecipes({ totalRecipes }: Props) {
-  const [recipeMostUsed, setRecipeMostUsed] = useState<RecipeMostUsed[]>([]);
-  const [recipeRecentlyUpdated, setRecipeRecentlyUpdated] = useState<Recipe[]>(
-    []
-  );
-  useEffect(() => {
-    handleGetTotalRecipesMostUsedAPI();
-    handleGetTotalRecipesRecentlyUpdatedAPI();
-  }, []);
-
-  const handleGetTotalRecipesMostUsedAPI = async () => {
-    const data = await getTotalRecipesMostUsedAPI();
-    setRecipeMostUsed(data.data);
-  };
-  const handleGetTotalRecipesRecentlyUpdatedAPI = async () => {
-    const data = await getTotalRecipesRecentlyUpdatedAPI();
-    setRecipeRecentlyUpdated(data.data);
-  };
+  const { data: recipeMostUsed = [] } = useQuery<RecipeMostUsed[]>({
+    queryKey: ["stats", "recipes-most-used"],
+    queryFn: getTotalRecipesMostUsedAPI,
+    select: (r: unknown) => (r as { data: RecipeMostUsed[] }).data,
+  });
+  const { data: recipeRecentlyUpdated = [] } = useQuery<Recipe[]>({
+    queryKey: ["stats", "recipes-recently-updated"],
+    queryFn: getTotalRecipesRecentlyUpdatedAPI,
+    select: (r: unknown) => (r as { data: Recipe[] }).data,
+  });
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-1 gap-4 pb-2">

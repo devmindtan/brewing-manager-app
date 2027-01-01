@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { ActivityLog } from "../../services/CRUD/CRUD_API_ActivityLog";
 import {
   Table,
@@ -13,67 +13,29 @@ import { Button } from "@/components/ui/button";
 import { paginationActivityLogAPI } from "@/services/pagination_API";
 import ActivityLogDetailModal from "./ActivityLogDetailModal";
 import { getActivityLogByIdAPI } from "../../services/CRUD/CRUD_API_ActivityLog";
-import { Search, ChevronLeft, ChevronRight } from "lucide-react";
-import { Input } from "@/components/ui/input";
+import { usePagedList } from "@/hooks/usePagedList";
+import { TableStatus } from "@/components/table-status";
+import { PaginationBar } from "@/components/pagination-bar";
+import { toast } from "sonner";
 export default function ActivityLogManager() {
-  const [activityLogs, setActivityLogs] = useState<ActivityLog[]>([]);
+  const list = usePagedList<ActivityLog>({
+    key: "activity-logs",
+    fetchPage: paginationActivityLogAPI,
+    limit: 9,
+    storageKey: "activity_log",
+  });
+  const activityLogs = list.items;
   const [selectedActivityLog, setSelectedActivityLog] =
     useState<ActivityLog | null>(null);
-  const [currentPage, setCurrentPage] = useState<number>(1);
-  const [totalPages, setTotalPages] = useState<number>(1);
-  const [limit, setLimit] = useState<number>(9);
-  const [isInitialized, setIsInitialized] = useState<boolean>(false); // ✅
   const [showDetailModal, setShowDetailModal] = useState(false);
 
-  useEffect(() => {
-    const savedPage = localStorage.getItem("batch_page");
-    const savedLimit = localStorage.getItem("batch_limit");
-
-    if (savedPage) setCurrentPage(Number(savedPage));
-    if (savedLimit) setLimit(Number(savedLimit));
-
-    setIsInitialized(true); // ✅ cho phép gọi API sau khi đọc xong localStorage
-  }, []);
-
-  // 🔁 Gọi API chỉ khi dữ liệu khởi tạo xong
-  useEffect(() => {
-    if (isInitialized) {
-      localStorage.setItem("batch_page", currentPage.toString());
-      localStorage.setItem("batch_limit", limit.toString());
-
-      handlePaginationAPI(currentPage, limit);
-    }
-  }, [currentPage, limit, isInitialized]);
-
-  const handlePaginationAPI = async (page: number, limit: number) => {
-    const data = await paginationActivityLogAPI(page, limit);
-
-    // Nếu không có dữ liệu và không phải trang đầu → quay về trang trước
-    if (data.data.length === 0 && page > 1) {
-      setCurrentPage(page - 1);
-      return;
-    }
-    setActivityLogs(data.data);
-    setCurrentPage(data.currentPage);
-    setTotalPages(data.totalPages);
-  };
-
-  // Xử lý chuyển trang
-  const handlePageChange = (page: number) => {
-    if (page >= 1 && page <= totalPages) {
-      setCurrentPage(page); // useEffect sẽ tự gọi handlePaginationAPI
-    }
-  };
-
-  // const handleGetAllActitivyLogsAPI = async () => {
-  //   const data = await getAllActivityLogsAPI();
-  //   setActivityLogs(data);
-  // };
-
   const handleGetActivityLogByIdAPI = async (id: number) => {
-    const activity = await getActivityLogByIdAPI(id);
-    setSelectedActivityLog(activity);
-    setShowDetailModal(true);
+    try {
+      setSelectedActivityLog(await getActivityLogByIdAPI(id));
+      setShowDetailModal(true);
+    } catch {
+      toast.error("Không tải được chi tiết nhật ký");
+    }
   };
 
   return (
@@ -89,16 +51,6 @@ export default function ActivityLogManager() {
           Nhật kí hoạt động:
         </p>
 
-        <div className="relative w-full sm:w-72">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input
-            type="text"
-            placeholder="Tìm kiếm..."
-            className="pl-9"
-            // value={searchItem}
-            // onChange={(e) => setSearchItem(e.target.value)}
-          />
-        </div>
       </div>
 
       <Separator className="my-3" />
@@ -139,7 +91,15 @@ export default function ActivityLogManager() {
             </TableRow>
           </TableHeader>
           <TableBody className="divide-y divide-gray-200">
-            {activityLogs.map((e, idx) => {
+            <TableStatus
+              colSpan={5}
+              isLoading={list.isLoading}
+              isError={list.isError}
+              isEmpty={activityLogs.length === 0}
+              emptyText="Chưa có hoạt động nào"
+              onRetry={list.retry}
+            />
+            {!list.isLoading && !list.isError && activityLogs.map((e, idx) => {
               return (
                 <TableRow key={idx}>
                   <TableCell className="px-4 py-3">{e.id}</TableCell>
@@ -174,66 +134,7 @@ export default function ActivityLogManager() {
       <div className="text-center text-sm text-gray-500  mt-5">
         - - - Nhật kí hoạt động - - -
       </div>
-      {totalPages > 1 && (
-        <div className="flex justify-center flex-wrap gap-2 mt-10">
-          <Button
-            variant="outline"
-            onClick={() => handlePageChange(currentPage - 1)}
-            disabled={currentPage === 1}
-            className="rounded-pill px-3 fw-semibold shadow-sm hover-shadow transition-all"
-            style={{ minWidth: "80px" }}
-          >
-            <ChevronLeft className="size-4 me-1" />
-            Trước
-          </Button>
-
-          {[...Array(totalPages)].map((_, i) => {
-            const pageNum = i + 1;
-            if (
-              pageNum === 1 ||
-              pageNum === totalPages ||
-              Math.abs(currentPage - pageNum) <= 1
-            ) {
-              return (
-                <Button
-                  key={pageNum}
-                  variant={pageNum === currentPage ? "secondary" : "outline"}
-                  onClick={() => handlePageChange(pageNum)}
-                  className="rounded-circle fw-semibold"
-                  style={{ width: "40px", height: "40px" }}
-                >
-                  {pageNum}
-                </Button>
-              );
-            } else if (
-              (pageNum === currentPage - 2 && currentPage > 3) ||
-              (pageNum === currentPage + 2 && currentPage < totalPages - 2)
-            ) {
-              return (
-                <div className="mt-1">
-                  <span
-                    key={pageNum}
-                    className=""
-                    style={{ fontWeight: "bold", color: "gray" }}
-                  >
-                    ...
-                  </span>
-                </div>
-              );
-            }
-            return null;
-          })}
-          <Button
-            variant="outline"
-            onClick={() => handlePageChange(currentPage + 1)}
-            disabled={currentPage === totalPages}
-            className="rounded-pill px-3 fw-semibold shadow-sm hover-shadow transition-all"
-            style={{ minWidth: "80px" }}
-          >
-            Sau <ChevronRight className="size-4 ms-1" />
-          </Button>
-        </div>
-      )}
+      <PaginationBar page={list.page} totalPages={list.totalPages} onChange={list.setPage} />
     </>
   );
 }

@@ -23,7 +23,8 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { getTotalBatchesByTimeAPI } from "@/services/statistic_report/statistic_batch_API";
 interface Props {
   totalBatches: TotalBatchesInfo | null;
@@ -46,9 +47,11 @@ const chartConfig = {
 
 export function TotalBatches({ totalBatches }: Props) {
   const [timeRange, setTimeRange] = useState("30d");
-  const [chartData, setChartData] = useState<
-    { date: string; totalBatches: number }[]
-  >([]);
+  const { data: chartData = [] } = useQuery<{ date: string; totalBatches: number }[]>({
+    queryKey: ["stats", "batches-by-day"],
+    queryFn: getTotalBatchesByTimeAPI,
+    select: (r: unknown) => (r as { data: { date: string; totalBatches: number }[] }).data,
+  });
 
   const filteredData = (() => {
     let daysToSubtract = 0;
@@ -73,14 +76,6 @@ export function TotalBatches({ totalBatches }: Props) {
     });
   })();
 
-  useEffect(() => {
-    handleGetTotalBatchesByTimeAPI();
-  }, []);
-
-  const handleGetTotalBatchesByTimeAPI = async () => {
-    const stats = await getTotalBatchesByTimeAPI();
-    setChartData(stats.data);
-  };
 
   return (
     <>

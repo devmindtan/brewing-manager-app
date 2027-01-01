@@ -2,7 +2,7 @@ import {
   getIngredientStockStatusAPI,
   type StockStatus,
 } from "@/services/statistic_report/statistic_ingredient_API";
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import {
   Card,
   CardContent,
@@ -17,17 +17,11 @@ interface Props {
 }
 
 export function TotalIngredients({ totalIngredients }: Props) {
-  const [ingredientStockStatus, setIngredientStockStatus] =
-    useState<StockStatus | null>(null);
-
-  useEffect(() => {
-    handleGetIngredientStockStatusAPI();
-  }, []);
-
-  const handleGetIngredientStockStatusAPI = async () => {
-    const status = await getIngredientStockStatusAPI();
-    setIngredientStockStatus(status.data);
-  };
+  const { data: ingredientStockStatus } = useQuery<StockStatus>({
+    queryKey: ["stats", "ingredient-stock"],
+    queryFn: getIngredientStockStatusAPI,
+    select: (r: unknown) => (r as { data: StockStatus }).data,
+  });
   return (
     <div className="grid grid-cols-1 md:grid-cols-1 gap-4 pb-2">
       <Card className="w-full ">
@@ -54,7 +48,7 @@ export function TotalIngredients({ totalIngredients }: Props) {
                 Tổng số nguyên liệu sắp hết
               </p>
               <h2 className="text-4xl font-bold text-amber-700">
-                {ingredientStockStatus?.lowStock}
+                {ingredientStockStatus?.lowStock ?? 0}
               </h2>
             </div>
             <div className="p-4 ">
@@ -62,7 +56,7 @@ export function TotalIngredients({ totalIngredients }: Props) {
                 Tổng số nguyên liệu đã hết
               </p>
               <h2 className="text-4xl font-bold text-amber-700">
-                {ingredientStockStatus?.outOfStock}
+                {ingredientStockStatus?.outOfStock ?? 0}
               </h2>
             </div>
           </div>

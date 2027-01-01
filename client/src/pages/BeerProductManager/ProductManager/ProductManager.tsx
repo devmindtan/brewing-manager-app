@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Table,
   TableBody,
@@ -19,35 +19,30 @@ import {
 } from "@/services/CRUD/CRUD_API_Product";
 import ProductDetailModal from "./ProductDetailModal";
 import AddNewProductModal from "./AddNewProductModal";
+import { useList } from "@/hooks/useList";
+import { useSelection } from "@/hooks/useSelection";
+import { TableStatus } from "@/components/table-status";
+import { toast } from "sonner";
 
 export default function ProductManager() {
-  const [products, setProducts] = useState<Product[]>([]);
+  const list = useList<Product>("products", async () => (await getAllProductsAPI()).data);
+  const products = list.items;
   const [showAddNewProductModal, setShowAddNewProductModal] = useState(false);
   const [showDetailModal, setShowDetailModal] = useState(false);
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [selectedProduct, setSelectedProduct] = useSelection(list.all);
 
-  useEffect(() => {
-    handleGetAllProductsAPI();
-  }, []);
 
-  useEffect(() => {
-    if (selectedProduct?.id != null) {
-      const item = products.find((e) => e.id === selectedProduct.id);
-      if (item && JSON.stringify(item) !== JSON.stringify(selectedProduct)) {
-        setSelectedProduct(item);
-      }
-    }
-  }, [products]);
 
-  const handleGetAllProductsAPI = async () => {
-    const data = await getAllProductsAPI();
-    setProducts(data.data);
-  };
+  const handleGetAllProductsAPI = list.refresh;
 
   const handleGetProductByIdAPI = async (id: number) => {
-    const data = await getProductByIdAPI(id);
-    setSelectedProduct(data.data);
-    setShowDetailModal(true);
+    try {
+      const data = await getProductByIdAPI(id);
+      setSelectedProduct(data.data);
+      setShowDetailModal(true);
+    } catch {
+      toast.error("Không tải được chi tiết sản phẩm");
+    }
   };
 
   return (
@@ -76,8 +71,9 @@ export default function ProductManager() {
               type="text"
               placeholder="Tìm kiếm..."
               className="pl-9"
-              // value={searchItem}
-              // onChange={(e) => setSearchItem(e.target.value)}
+              value={list.searchTerm}
+              onChange={(e) => list.setSearchTerm(e.target.value)}
+              aria-label="Tìm loại sản phẩm"
             />
           </div>
           <Button
@@ -113,16 +109,15 @@ export default function ProductManager() {
             </TableRow>
           </TableHeader>
           <TableBody className="divide-y divide-gray-200">
-            {products.length === 0 ? (
-              <TableRow>
-                <TableCell
-                  colSpan={8}
-                  className="text-center text-muted-foreground px-4 py-3"
-                >
-                  Không có nguyên liệu nào
-                </TableCell>
-              </TableRow>
-            ) : (
+            <TableStatus
+              colSpan={7}
+              isLoading={list.isLoading}
+              isError={list.isError}
+              isEmpty={products.length === 0}
+              emptyText={list.searching ? "Không tìm thấy loại sản phẩm nào khớp" : "Chưa có loại sản phẩm nào"}
+              onRetry={list.retry}
+            />
+            {!list.isLoading && !list.isError && (
               products.map((i) => (
                 <TableRow key={i.id}>
                   <TableCell className="px-4 py-3">{i.id}</TableCell>

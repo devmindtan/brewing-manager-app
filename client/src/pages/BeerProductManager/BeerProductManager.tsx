@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Table,
   TableBody,
@@ -22,39 +22,30 @@ import {
 } from "@/services/CRUD/CRUD_API_BeerProduct";
 import BeerProductDetailModal from "./BeerProductDetailModal";
 import AddNewBeerProductModal from "./AddNewBeerProductModal";
+import { useList } from "@/hooks/useList";
+import { useSelection } from "@/hooks/useSelection";
+import { TableStatus } from "@/components/table-status";
+import { toast } from "sonner";
 
 export default function BeerProductManager() {
-  const [beerProducts, setBeerProducts] = useState<BeerProduct[]>([]);
+  const list = useList<BeerProduct>("beer-products", async () => (await getAllBeerProductsAPI()).data);
+  const beerProducts = list.items;
   const [showAddNewBeerProductModal, setShowAddNewBeerProductModal] =
     useState(false);
   const [showDetailModal, setShowDetailModal] = useState(false);
-  const [selectedBeerProduct, setSelectedBeerProduct] =
-    useState<BeerProduct | null>(null);
+  const [selectedBeerProduct, setSelectedBeerProduct] = useSelection(list.all);
 
-  useEffect(() => {
-    handleGetAllBeerProductsAPI();
-  }, []);
-  useEffect(() => {
-    if (selectedBeerProduct?.id != null) {
-      const item = beerProducts.find((e) => e.id === selectedBeerProduct.id);
-      if (
-        item &&
-        JSON.stringify(item) !== JSON.stringify(selectedBeerProduct)
-      ) {
-        setSelectedBeerProduct(item);
-      }
-    }
-  }, [beerProducts]);
 
-  const handleGetAllBeerProductsAPI = async () => {
-    const data = await getAllBeerProductsAPI();
-    setBeerProducts(data.data);
-  };
+  const handleGetAllBeerProductsAPI = list.refresh;
 
   const handleGetBeerProductByIdAPI = async (id: number) => {
-    const data = await getBeerProductByIdAPI(id);
-    setSelectedBeerProduct(data.data);
-    setShowDetailModal(true);
+    try {
+      const data = await getBeerProductByIdAPI(id);
+      setSelectedBeerProduct(data.data);
+      setShowDetailModal(true);
+    } catch {
+      toast.error("Không tải được chi tiết lô thành phẩm");
+    }
   };
 
   return (
@@ -83,8 +74,9 @@ export default function BeerProductManager() {
               type="text"
               placeholder="Tìm kiếm..."
               className="pl-9"
-              // value={searchItem}
-              // onChange={(e) => setSearchItem(e.target.value)}
+              value={list.searchTerm}
+              onChange={(e) => list.setSearchTerm(e.target.value)}
+              aria-label="Tìm lô thành phẩm"
             />
           </div>
           <Button
@@ -116,16 +108,15 @@ export default function BeerProductManager() {
             </TableRow>
           </TableHeader>
           <TableBody className="divide-y divide-gray-200">
-            {beerProducts.length === 0 ? (
-              <TableRow>
-                <TableCell
-                  colSpan={8}
-                  className="text-center text-muted-foreground px-4 py-3"
-                >
-                  Không có nguyên liệu nào
-                </TableCell>
-              </TableRow>
-            ) : (
+            <TableStatus
+              colSpan={7}
+              isLoading={list.isLoading}
+              isError={list.isError}
+              isEmpty={beerProducts.length === 0}
+              emptyText={list.searching ? "Không tìm thấy lô thành phẩm nào khớp" : "Chưa có lô thành phẩm nào"}
+              onRetry={list.retry}
+            />
+            {!list.isLoading && !list.isError && (
               beerProducts.map((i, idx) => (
                 <TableRow key={i.id}>
                   <TableCell className="px-4 py-3">{i.id}</TableCell>

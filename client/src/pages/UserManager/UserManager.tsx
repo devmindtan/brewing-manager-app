@@ -3,7 +3,7 @@ import {
   getUserByIdAPI,
   type User,
 } from "@/services/CRUD/CRUD_API_User";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Table,
   TableBody,
@@ -19,32 +19,27 @@ import { Search, Plus } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import AddNewUserModal from "./AddNewUserModal";
 import UserDetailModal from "./UserDetailModal";
+import { useList } from "@/hooks/useList";
+import { useSelection } from "@/hooks/useSelection";
+import { TableStatus } from "@/components/table-status";
+import { toast } from "sonner";
 export default function UserManager() {
-  const [users, setUsers] = useState<User[]>([]);
+  const list = useList<User>("users", async () => (await getAllUsersAPI()).data);
+  const users = list.items;
   const [showAddNewUserModal, setShowAddNewUserModal] = useState(false);
   const [showDetailModal, setShowDetailModal] = useState(false);
-  const [selectedUser, setSelectedUser] = useState<User | null>(null);
-  useEffect(() => {
-    handleGetAllUserAPI();
-  }, []);
+  const [selectedUser, setSelectedUser] = useSelection(list.all);
 
-  useEffect(() => {
-    if (selectedUser?.id != null) {
-      const item = users.find((e) => e.id === selectedUser.id);
-      if (item && JSON.stringify(item) !== JSON.stringify(selectedUser)) {
-        setSelectedUser(item);
-      }
-    }
-  }, [users]);
-  const handleGetAllUserAPI = async () => {
-    const data = await getAllUsersAPI();
-    setUsers(data.data);
-  };
+  const handleGetAllUserAPI = list.refresh;
 
   const handleGetUserByIdAPI = async (id: number) => {
-    const data = await getUserByIdAPI(id);
-    setSelectedUser(data.data);
-    setShowDetailModal(true);
+    try {
+      const data = await getUserByIdAPI(id);
+      setSelectedUser(data.data);
+      setShowDetailModal(true);
+    } catch {
+      toast.error("Không tải được chi tiết người dùng");
+    }
   };
   return (
     <>
@@ -73,8 +68,9 @@ export default function UserManager() {
               type="text"
               placeholder="Tìm kiếm..."
               className="pl-9"
-              // value={searchItem}
-              // onChange={(e) => setSearchItem(e.target.value)}
+              value={list.searchTerm}
+              onChange={(e) => list.setSearchTerm(e.target.value)}
+              aria-label="Tìm người dùng"
             />
           </div>
           <Button
@@ -116,16 +112,15 @@ export default function UserManager() {
             </TableRow>
           </TableHeader>
           <TableBody className="divide-y divide-gray-200">
-            {users.length === 0 ? (
-              <TableRow>
-                <TableCell
-                  colSpan={8}
-                  className="text-center text-muted-foreground px-4 py-3"
-                >
-                  Không có người dùng nào
-                </TableCell>
-              </TableRow>
-            ) : (
+            <TableStatus
+              colSpan={8}
+              isLoading={list.isLoading}
+              isError={list.isError}
+              isEmpty={users.length === 0}
+              emptyText={list.searching ? "Không tìm thấy người dùng nào khớp" : "Chưa có người dùng nào"}
+              onRetry={list.retry}
+            />
+            {!list.isLoading && !list.isError && (
               users.map((i) => (
                 <TableRow key={i.id}>
                   <TableCell className="px-4 py-3">{i.id}</TableCell>

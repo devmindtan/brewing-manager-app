@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Table,
   TableBody,
@@ -19,35 +19,28 @@ import {
 } from "@/services/CRUD/CRUD_API_Supplier";
 import AddNewSupplier from "./AddNewSupplier";
 import SupplierDetailModal from "./SupplierDetailModal";
+import { useList } from "@/hooks/useList";
+import { useSelection } from "@/hooks/useSelection";
+import { TableStatus } from "@/components/table-status";
+import { toast } from "sonner";
 
 export default function SupplierManager() {
-  const [suppliers, setSuppliers] = useState<Supplier[]>([]);
+  const list = useList<Supplier>("suppliers", async () => (await getAllSuppliersAPI()).data);
+  const suppliers = list.items;
   const [showAddNewSupplierModal, setShowAddNewSupplierModal] = useState(false);
   const [showDetailModal, setShowDetailModal] = useState(false);
-  const [selectedSupplier, setSelectedSupplier] = useState<Supplier | null>(
-    null
-  );
-  useEffect(() => {
-    handleGetAllSuppliersAPI();
-  }, []);
-  useEffect(() => {
-    if (selectedSupplier?.id != null) {
-      const item = suppliers.find((e) => e.id === selectedSupplier.id);
-      if (item && JSON.stringify(item) !== JSON.stringify(selectedSupplier)) {
-        setSelectedSupplier(item);
-      }
-    }
-  }, [suppliers]);
+  const [selectedSupplier, setSelectedSupplier] = useSelection(list.all);
 
-  const handleGetAllSuppliersAPI = async () => {
-    const data = await getAllSuppliersAPI();
-    setSuppliers(data.data);
-  };
+  const handleGetAllSuppliersAPI = list.refresh;
 
   const handleGetSupplierByIdAPI = async (id: number) => {
-    const data = await getSupplierByIdAPI(id);
-    setSelectedSupplier(data.data);
-    setShowDetailModal(true);
+    try {
+      const data = await getSupplierByIdAPI(id);
+      setSelectedSupplier(data.data);
+      setShowDetailModal(true);
+    } catch {
+      toast.error("Không tải được chi tiết nhà cung cấp");
+    }
   };
   return (
     <>
@@ -75,8 +68,9 @@ export default function SupplierManager() {
               type="text"
               placeholder="Tìm kiếm..."
               className="pl-9"
-              // value={searchItem}
-              // onChange={(e) => setSearchItem(e.target.value)}
+              value={list.searchTerm}
+              onChange={(e) => list.setSearchTerm(e.target.value)}
+              aria-label="Tìm nhà cung cấp"
             />
           </div>
           <Button
@@ -116,16 +110,15 @@ export default function SupplierManager() {
             </TableRow>
           </TableHeader>
           <TableBody className="divide-y divide-gray-200">
-            {suppliers.length === 0 ? (
-              <TableRow>
-                <TableCell
-                  colSpan={8}
-                  className="text-center text-muted-foreground px-4 py-3"
-                >
-                  Chưa có nhà cung cấp nào
-                </TableCell>
-              </TableRow>
-            ) : (
+            <TableStatus
+              colSpan={7}
+              isLoading={list.isLoading}
+              isError={list.isError}
+              isEmpty={suppliers.length === 0}
+              emptyText={list.searching ? "Không tìm thấy nhà cung cấp nào khớp" : "Chưa có nhà cung cấp nào"}
+              onRetry={list.retry}
+            />
+            {!list.isLoading && !list.isError && (
               suppliers.map((i) => (
                 <TableRow key={i.id}>
                   <TableCell className="px-4 py-3">{i.id}</TableCell>
