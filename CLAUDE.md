@@ -10,7 +10,8 @@ Việc dọn dẹp / nâng cấp đã lên kế hoạch nằm ở **docs/UPGRADE
 Tóm tắt:
 - Tra graphify trước khi đọc file. Tách nhánh `feature/` `fix/` `refactor/` từ `develop`, PR vào `develop`;
   không commit/push thẳng lên `main` hay `develop`. Commit tiếng Việt theo mục 5 của WORKFLOW.md.
-  Chỉ commit/push khi người dùng yêu cầu.
+  Làm xong một tác vụ (đã qua `npm run check` và chạy thử) thì tự commit và push nhánh, không cần hỏi.
+  Vẫn không push thẳng lên `main`/`develop`, không `push --force`.
 - Server: dùng `prisma` từ `server/lib/prisma.ts`, lỗi controller qua `sendError` (`server/lib/http.ts`),
   router `export default` và gắn một lần trong `server/app.ts`.
 - Đổi schema → tạo migration bằng `db:migrate:dev`, không sửa migration cũ.

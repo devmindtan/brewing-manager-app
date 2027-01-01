@@ -79,6 +79,13 @@ Quy tắc:
 - Thêm module mới: tạo `routes/api_<x>.ts` (export default router) rồi thêm một dòng
   `app.use("/api", xRouter)` trong `app.ts`.
 - Đổi dữ liệu quan trọng thì ghi `logActivity(...)` như các module hiện có.
+- **Xác thực:** mọi `/api/*` bắt buộc token (chặn chung trong `app.ts`). Route công khai phải
+  thêm vào `PUBLIC_ROUTES` và tự có cách xác thực riêng (ví dụ thiết bị dùng `verifyDevice`).
+  Route chỉ cho SUPER_ADMIN thêm `verifySuperAdmin`.
+- **Không tin danh tính từ client:** người tạo / người thao tác lấy bằng `currentUserId(req)`,
+  không đọc `createdById` hay `userId` từ body.
+- Biến môi trường đọc qua `lib/config.ts`, không dùng `process.env` rải rác.
+- ESP32 gửi nhiệt độ kèm header `x-device-key: <DEVICE_API_KEY>`.
 
 ### Client (`client/`) — React 19 + Vite + Tailwind + shadcn/ui
 
@@ -88,8 +95,10 @@ src/pages/<X>Manager/                trang + modal Add/Update/Detail của modul
 src/components/ui/                   component shadcn (không sửa tay nếu không cần)
 ```
 
-Quy tắc: thông báo bằng `toast` (sonner); lấy thông điệp lỗi từ `error.response?.data?.message`;
-kiểu dữ liệu khai báo trong file service của module.
+Quy tắc: gọi API qua `api` trong `src/lib/api.ts` (tự gắn địa chỉ server và token, tự về
+trang đăng nhập khi gặp 401), không `import axios` trực tiếp; thông báo bằng `toast` (sonner);
+lấy thông điệp lỗi từ `error.response?.data?.message`; kiểu dữ liệu khai báo trong file service
+của module.
 
 ## 5. Git: nhánh, commit và push
 

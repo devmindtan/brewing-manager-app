@@ -8,7 +8,7 @@ Mỗi giai đoạn là một hoặc vài nhánh/PR riêng theo [WORKFLOW.md](WOR
 
 ---
 
-## Giai đoạn 1 — Bảo mật và đúng đắn 🔴
+## Giai đoạn 1 — Bảo mật và đúng đắn 🔴 ✅ Đã làm (nhánh `fix/api-auth`)
 
 Cần làm trước khi đưa dữ liệu thật lên, vì hiện ai biết địa chỉ API cũng đọc/sửa/xoá được dữ liệu.
 
@@ -18,10 +18,12 @@ Cần làm trước khi đưa dữ liệu thật lên, vì hiện ai biết đ�
 | 1.2 | `createdById` lấy từ body do client gửi (batch, recipe, beer product, nhập kho) → giả mạo được người tạo. | Lấy từ `req.user.id` sau khi xác thực; bỏ trường này khỏi schema zod. |
 | 1.3 | Khoá JWT mặc định viết cứng ở 2 nơi (`verifyToken.ts`, `CRUD_user_service.ts`). | Tạo `lib/config.ts` đọc env một chỗ; thiếu `JWT_SECRET` thì server dừng khi khởi động. **Kiểm tra môi trường deploy đã đặt `JWT_SECRET` trước khi merge.** |
 | 1.4 | Khi bảng User trống, `verifyToken` cho qua mọi request. | Chỉ cho phép tạo tài khoản đầu tiên; hoặc bỏ hẳn, dùng `npm run db:seed`. |
-| 1.5 | Endpoint ESP32 (`/temp-water-test`, `/temps`) không xác thực; `GET ?temp=` ghi đè giá trị nhiệt độ mới nhất. | Khoá thiết bị riêng (`DEVICE_API_KEY` qua header); ghi dữ liệu chỉ bằng `POST`. |
+| 1.5 | Endpoint ESP32 (`/temp-water-test`, `/temps`) không xác thực; `GET ?temp=` ghi đè giá trị nhiệt độ mới nhất. | Khoá thiết bị riêng (`DEVICE_API_KEY` qua header `x-device-key`). *Đã làm; vẫn giữ `GET ?temp=` để không phá firmware hiện có — chuyển hẳn sang `POST` khi cập nhật firmware.* |
 | 1.6 | `cors()` mở cho mọi origin (cấu hình cũ bị comment). | Đọc danh sách origin từ env `CORS_ORIGINS`. |
 
 Phía client đi kèm 1.1: tạo một axios instance (mục 2.1) tự gắn token, tự đăng xuất khi gặp 401.
+
+Làm thêm: sửa kiểm tra "không được tự xoá chính mình" khi xoá user — trước đây đọc `Number(req.body)` (luôn `NaN`) nên không bao giờ có tác dụng; giờ lấy từ token.
 
 **Kiểm tra:** gọi API không có token → 401; có token → 200; thử luồng tạo mẻ nấu trên UI,
 `createdBy` đúng người đăng nhập; ESP32 gửi thiếu key → 401.
@@ -32,7 +34,7 @@ Phía client đi kèm 1.1: tạo một axios instance (mục 2.1) tự gắn tok
 
 | # | Vấn đề (bằng chứng) | Việc cần làm |
 |---|---|---|
-| 2.1 | 18 file service client tự khai báo `BASE_URL`; 5 chỗ tự gắn header token; 10 chỗ đọc `localStorage.getItem("token")`. | `src/lib/api.ts`: một axios instance (`baseURL`, interceptor token + 401). Các file `CRUD_API_*` chỉ còn gọi `api.get(...)`. |
+| 2.1 ✅ | 18 file service client tự khai báo `BASE_URL`; 5 chỗ tự gắn header token; 10 chỗ đọc `localStorage.getItem("token")`. | `src/lib/api.ts`: một axios instance (`baseURL`, interceptor token + 401). Các file `CRUD_API_*` chỉ còn gọi `api.get(...)`. |
 | 2.2 | Gói không dùng — client: `date-fns`, `tailwindcss-animate` (Tailwind 4 không đọc `tailwind.config.ts`); server: `axios`, `body-parser`. | Gỡ gói; xoá `tailwind.config.ts` (xác nhận giao diện không đổi bằng ảnh chụp Playwright trước/sau). |
 | 2.3 | 3 bộ icon: `lucide-react` (15 file), `react-icons` (10), `@tabler/icons-react` (2). | Chuẩn hoá về `lucide-react` (bộ shadcn dùng), gỡ 2 gói kia. |
 | 2.4 | `server/build/` (JS biên dịch cũ, thiếu module supplier/product) nằm trong git. | Xác nhận nơi deploy chạy `npm run build` trước `npm start`, rồi xoá khỏi git và thêm vào `.gitignore`. |
