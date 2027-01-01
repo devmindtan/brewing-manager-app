@@ -1,5 +1,5 @@
-import { PrismaClient, Product } from "@prisma/client";
-const prisma = new PrismaClient();
+import { Product } from "@prisma/client";
+import { prisma } from "../../lib/prisma";
 
 const createNewProduct = async (
   code: string,

@@ -1,5 +1,5 @@
+import { sendError } from "../../lib/http";
 import { Request, Response } from "express";
-import { ZodError } from "zod";
 import { compareAndLogChanges } from "../../services/logActivityService";
 import {
   getAllBatches,
@@ -97,14 +97,7 @@ const handleCreateBatch = async (req: Request, res: Response) => {
       // userId // nếu có
     );
   } catch (e) {
-    if (e instanceof ZodError) {
-      const errMessage = e._zod.def;
-      const err = errMessage.map((e) => e.message);
-      console.error("Lỗi trong controller handleCreateBatch:", err.toString());
-      res.status(500).json({
-        message: err.toString(),
-      });
-    }
+    sendError(res, e, "handleCreateBatch");
   }
 };
 

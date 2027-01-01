@@ -1,8 +1,7 @@
 // middlewares/auth.middleware.ts
 import { Request, Response, NextFunction } from "express";
 import { AuthenticatedRequest } from "./verifyToken";
-import { PrismaClient } from "@prisma/client";
-const prisma = new PrismaClient();
+import { prisma } from "../lib/prisma";
 
 // Giả sử req.user đã được decode từ token JWT
 export const verifySuperAdmin = async (

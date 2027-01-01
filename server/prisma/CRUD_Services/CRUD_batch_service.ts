@@ -1,9 +1,8 @@
-import { PrismaClient } from "@prisma/client";
 import { paginate } from "../pagination";
 import { format } from "date-fns-tz";
 import { getIngredientStatus } from "./CRUD_ingredient_service";
 
-const prisma = new PrismaClient();
+import { prisma } from "../../lib/prisma";
 
 // CRUD batchs
 const getAllBatches = async (): Promise<{

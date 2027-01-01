@@ -1,5 +1,5 @@
-import { Ingredient, PrismaClient } from "@prisma/client";
-const prisma = new PrismaClient();
+import { Ingredient } from "@prisma/client";
+import { prisma } from "../../lib/prisma";
 
 const importIngredient = async (importData: {
   ingredientId: number;

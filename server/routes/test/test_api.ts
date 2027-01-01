@@ -8,18 +8,20 @@ import {
   handleGetAllTemps,
 } from "../../controllers/test";
 
-export const getTempFromESP32Controller = router.get(
+router.get(
   "/temp-water-test",
   getTempFromESP32
 );
 
-export const getLastestTempFromESP32Controller = router.get(
+router.get(
   "/latest-temp",
   getLastestTempFromESP32
 );
 
-export const postTempFromESP32Controller = router.post(
+router.post(
   "/temp-water-test",
   handlePostTempFromESP32
 );
-export const getAllTempsController = router.get("/temps", handleGetAllTemps);
+router.get("/temps", handleGetAllTemps);
+
+export default router;

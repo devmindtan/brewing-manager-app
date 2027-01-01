@@ -1,7 +1,7 @@
-import { PrismaClient, RecipeStep, Supplier } from "@prisma/client";
+import { RecipeStep, Supplier } from "@prisma/client";
 import { format } from "date-fns-tz";
 import { paginate } from "../pagination";
-const prisma = new PrismaClient();
+import { prisma } from "../../lib/prisma";
 
 const createNewSupplier = async (
   name: string,

@@ -6,16 +6,12 @@ import {
   searchBatch,
   searchRecipe,
 } from "../controllers/search_IF-IDF";
-const searchIngredientController = router.post(
+router.post(
   "/search-ingredient",
   searchIngredient
 );
-const searchBatchController = router.post("/search-batch", searchBatch);
+router.post("/search-batch", searchBatch);
 
-const searchRecipeController = router.post("/search-recipe", searchRecipe);
+router.post("/search-recipe", searchRecipe);
 
-export {
-  searchIngredientController,
-  searchBatchController,
-  searchRecipeController,
-};
+export default router;

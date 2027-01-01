@@ -1,6 +1,5 @@
-import { PrismaClient } from "@prisma/client";
 import { paginate } from "../pagination";
-const prisma = new PrismaClient();
+import { prisma } from "../../lib/prisma";
 // use `prisma` in your application to read and write data in your DB
 
 export const getIngredientStatus = async (

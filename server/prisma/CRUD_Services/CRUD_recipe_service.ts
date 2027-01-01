@@ -1,7 +1,7 @@
-import { PrismaClient, RecipeStep } from "@prisma/client";
+import { RecipeStep } from "@prisma/client";
 import { format } from "date-fns-tz";
 import { paginate } from "../pagination";
-const prisma = new PrismaClient();
+import { prisma } from "../../lib/prisma";
 
 export type IngredientInput = {
   ingredientId: number;

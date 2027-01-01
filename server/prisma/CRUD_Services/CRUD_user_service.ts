@@ -1,5 +1,5 @@
-import { PrismaClient, Role, User } from "@prisma/client";
-const prisma = new PrismaClient();
+import { Role, User } from "@prisma/client";
+import { prisma } from "../../lib/prisma";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 

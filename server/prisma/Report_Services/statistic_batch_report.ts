@@ -1,4 +1,3 @@
-import { PrismaClient } from "@prisma/client";
 import {
   startOfWeek,
   startOfMonth,
@@ -8,7 +7,7 @@ import {
   endOfYear,
 } from "date-fns";
 import { getBatchStatus } from "../CRUD_Services/CRUD_batch_service";
-const prisma = new PrismaClient();
+import { prisma } from "../../lib/prisma";
 
 const getTotalBaches = async (): Promise<{
   message: string;

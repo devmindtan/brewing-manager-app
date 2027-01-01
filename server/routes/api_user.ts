@@ -12,48 +12,41 @@ import {
 const router = express.Router();
 
 // Chỉ SUPER_ADMIN mới được tạo user
-const createNewUserController = router.post(
+router.post(
   "/create-user",
   verifyToken,
   verifySuperAdmin,
   handleCreateNewUser
 );
 
-const loginUserController = router.post("/user-login", handleUserLogin);
+router.post("/user-login", handleUserLogin);
 
-const getAllUsersController = router.get(
+router.get(
   "/users",
   verifyToken,
   verifySuperAdmin,
   handleGetAllUsers
 );
 
-const getUserByIdController = router.get(
+router.get(
   "/user/:id",
   verifyToken,
   verifySuperAdmin,
   handleGetUserById
 );
 
-const updateUserByIdController = router.put(
+router.put(
   "/update-user/:id",
   verifyToken,
   verifySuperAdmin,
   handleUpdateUserById
 );
 
-const deleteUserByIdController = router.delete(
+router.delete(
   "/delete-user/:id",
   verifyToken,
   verifySuperAdmin,
   handleDeleteUserById
 );
 
-export {
-  createNewUserController,
-  loginUserController,
-  getAllUsersController,
-  getUserByIdController,
-  updateUserByIdController,
-  deleteUserByIdController,
-};
+export default router;

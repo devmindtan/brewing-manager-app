@@ -1,8 +1,7 @@
 import { Role } from "@prisma/client";
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
-import { PrismaClient } from "@prisma/client";
-const prisma = new PrismaClient();
+import { prisma } from "../lib/prisma";
 
 // Bạn cần đảm bảo đã có .env với JWT_SECRET
 const JWT_SECRET =

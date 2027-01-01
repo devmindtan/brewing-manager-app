@@ -1,5 +1,5 @@
-import { BeerProduct, PrismaClient, StatusBeerProduct } from "@prisma/client";
-const prisma = new PrismaClient();
+import { BeerProduct, StatusBeerProduct } from "@prisma/client";
+import { prisma } from "../../lib/prisma";
 import { format } from "date-fns-tz";
 
 const createNewBeerProduct = async (

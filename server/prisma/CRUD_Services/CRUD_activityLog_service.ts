@@ -1,8 +1,7 @@
-import { PrismaClient } from "@prisma/client";
 
 import { format } from "date-fns-tz";
 import { paginate } from "../pagination";
-const prisma = new PrismaClient();
+import { prisma } from "../../lib/prisma";
 
 // CRUD activity log
 const getAllActivityLogs = async (): Promise<{

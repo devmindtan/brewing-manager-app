@@ -9,6 +9,8 @@
   },
   "include": [
     "index.ts",
+    "app.ts",
+    "lib",
     "controllers",
     "middlewares",
     "routes",
