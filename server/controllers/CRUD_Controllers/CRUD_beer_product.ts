@@ -1,4 +1,5 @@
-import { ZodError } from "zod";
+import { currentUserId } from "../../middlewares/verifyToken";
+import { sendError } from "../../lib/http";
 import { Request, Response } from "express";
 
 import {
@@ -7,7 +8,7 @@ import {
   getAllBeerProducts,
   getBeerProductById,
   updateBeerProductById,
-} from "../../prisma/CRUD_Services/CRUD_beerProduct_service";
+} from "../../services/crud/CRUD_beerProduct_service";
 
 import { beerProductSchema } from "../../middlewares/schema";
 
@@ -21,24 +22,12 @@ const handleCreateNewBeerProduct = async (req: Request, res: Response) => {
       parsed.productionDate,
       parsed.expiryDate,
       parsed.status,
-      parsed.createdById,
+      currentUserId(req),
       parsed.notes
     );
     res.status(200).json(result);
   } catch (e) {
-    if (e instanceof ZodError) {
-      if (e instanceof ZodError) {
-        const errMessage = e._zod.def;
-        const err = errMessage.map((e) => e.message);
-        console.error(
-          "Lỗi trong controller handleCreateNewBeerProduct:",
-          err.toString()
-        );
-        res.status(500).json({
-          message: err.toString(),
-        });
-      }
-    }
+    sendError(res, e, "handleCreateNewBeerProduct");
   }
 };
 

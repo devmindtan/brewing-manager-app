@@ -1,69 +1,93 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
+import { Beer, Loader2 } from "lucide-react";
 import { loginAPI } from "@/services/login_API";
-import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+
 export default function LoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [pending, setPending] = useState(false);
   const navigate = useNavigate();
 
-  const handleLogin = async () => {
-    const res = await loginAPI({ username, password });
+  const handleLogin = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!username.trim() || !password) {
+      setError("Nhập tên đăng nhập và mật khẩu");
+      return;
+    }
+    setPending(true);
+    setError("");
     try {
-      const token = res.token;
-      localStorage.setItem("token", token); // Lưu token
-      if (token) {
-        toast.success(res.message);
-      } else {
-        toast.error(res.message);
+      const res = await loginAPI({ username: username.trim(), password });
+      if (!res?.token) {
+        setError(res?.message || "Sai tên đăng nhập hoặc mật khẩu");
+        return;
       }
-      navigate("/"); // Chuyển sang trang chính
+      localStorage.setItem("token", res.token);
+      navigate("/");
     } catch (err) {
-      console.log("Sai tài khoản hoặc mật khẩu", err);
-      toast.error(res.message);
+      const message = (err as { response?: { data?: { message?: string } } })
+        .response?.data?.message;
+      setError(message || "Không kết nối được tới server. Thử lại sau.");
+    } finally {
+      setPending(false);
     }
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen p-4">
-      <Card className="w-full max-w-sm">
-        <CardHeader>
-          <CardTitle className="text-center text-xl">Đăng nhập</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-5">
-          <div>
-            <Label htmlFor="username" className="mb-2">
-              Tên đăng nhập
-            </Label>
+    <div className="flex min-h-screen items-center justify-center bg-canvas p-4">
+      <div className="w-full max-w-sm">
+        <p className="mb-6 flex items-center gap-2 font-semibold">
+          <Beer className="size-5 text-primary" aria-hidden />
+          Quản lý nấu bia
+        </p>
+        <form
+          onSubmit={handleLogin}
+          noValidate
+          className="space-y-4 rounded-md border bg-card p-6"
+        >
+          <h1 className="text-xl font-semibold">Đăng nhập</h1>
+          <div className="space-y-1.5">
+            <Label htmlFor="username">Tên đăng nhập</Label>
             <Input
               id="username"
-              type="text"
+              name="username"
+              autoComplete="username"
+              autoFocus
               placeholder="Nhập tên đăng nhập"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
+              aria-invalid={!!error}
             />
           </div>
-          <div>
-            <Label htmlFor="password" className="mb-2">
-              Mật khẩu
-            </Label>
+          <div className="space-y-1.5">
+            <Label htmlFor="password">Mật khẩu</Label>
             <Input
               id="password"
+              name="password"
               type="password"
+              autoComplete="current-password"
               placeholder="Nhập mật khẩu"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              aria-invalid={!!error}
             />
           </div>
-          <Button onClick={handleLogin} className="w-full">
+          {error && (
+            <p role="alert" className="text-sm text-destructive">
+              {error}
+            </p>
+          )}
+          <Button type="submit" className="w-full" disabled={pending}>
+            {pending && <Loader2 className="size-4 animate-spin" aria-hidden />}
             Đăng nhập
           </Button>
-        </CardContent>
-      </Card>
+        </form>
+      </div>
     </div>
   );
 }

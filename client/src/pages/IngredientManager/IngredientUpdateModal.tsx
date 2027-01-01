@@ -357,16 +357,11 @@ export default function IngredientUpdateModal({
 
             <DialogFooter>
               <Button
-                variant="secondary"
-                className="bg-green-600 text-white hover:bg-green-700"
                 onClick={() =>
                   handleUpdateIngredientByIdAPI(selectedIngredient?.id)
                 }
-                style={{
-                  padding: "5px 10px",
-                }}
               >
-                ✏️ <span className="d-none d-sm-inline">Cập nhật</span>
+                Lưu thay đổi
               </Button>
               <DialogClose asChild>
                 <Button variant="outline">Huỷ</Button>

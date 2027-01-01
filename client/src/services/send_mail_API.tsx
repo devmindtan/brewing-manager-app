@@ -1,12 +1,11 @@
-import axios from "axios";
-const BASE_URL = import.meta.env.VITE_BASE_URL;
+import { api } from "@/lib/api";
 
 export const sendAlertEmailAPI = async (
   subject: string,
   text: string,
   html: string
 ) => {
-  const res = await axios.post(`${BASE_URL}/api/send-email`, {
+  const res = await api.post(`/api/send-email`, {
     subject,
     text,
     html,

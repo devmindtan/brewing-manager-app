@@ -1,13 +1,8 @@
-import { useState, useEffect, useRef } from "react";
-import {
-  getAllIngredientsAPI,
-  getIngredientByIdAPI,
-} from "../../services/CRUD/CRUD_API_Ingredient";
+import { useState } from "react";
+import { getIngredientByIdAPI } from "../../services/CRUD/CRUD_API_Ingredient";
 import IngredientDetailModal from "./IngredientDetailModal";
-import { getIngredientIcon, getBadgeClass } from "./IngredientUtils";
 import { AddNewIngredient } from "./AddNewIngredient";
 import { paginationIngredientAPI } from "../../services/pagination_API";
-import { FaAngleRight, FaAngleLeft, FaPlus } from "react-icons/fa";
 import { type Ingredient } from "../../services/CRUD/CRUD_API_Ingredient";
 import { ImportIngredient } from "./ImportIngredient/ImportIngredient";
 import { searchIngredientAPI } from "@/services/search_API";
@@ -20,120 +15,45 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Search } from "lucide-react";
+import { StatusTag } from "@/components/status-tag";
+import { stockTone } from "@/lib/status";
+import { formatDateTime, formatMoney, formatNumber } from "@/lib/format";
+import { Search, Plus } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
+import { usePagedList } from "@/hooks/usePagedList";
+import { useSelection } from "@/hooks/useSelection";
+import { TableStatus } from "@/components/table-status";
+import { PaginationBar } from "@/components/pagination-bar";
 
 export default function IngredientManager() {
-  const [ingredients, setIngredients] = useState<Ingredient[]>([]);
-  const [selectedIngredient, setSelectedIngredient] =
-    useState<Ingredient | null>(null);
+  const list = usePagedList<Ingredient>({
+    key: "ingredients",
+    fetchPage: paginationIngredientAPI,
+    search: searchIngredientAPI,
+    limit: 10,
+    storageKey: "ingredient",
+  });
+  const ingredients = list.items;
+  const [selectedIngredient, setSelectedIngredient] = useSelection(ingredients);
   const [showDetailModal, setShowDetailModal] = useState(false);
   const [showAddIngredientModal, setShowAddIngredientModal] = useState(false);
   const [showImportIngredientModal, setShowImportIngredientModal] =
     useState(false);
-  const [searchItem, setSearchItem] = useState("");
-  const firstLoad = useRef(true);
 
-  const [currentPage, setCurrentPage] = useState<number>(1);
-  const [totalPages, setTotalPages] = useState<number>(1);
-  const [limit, setLimit] = useState<number>(10);
-  const [isInitialized, setIsInitialized] = useState<boolean>(false); // ✅ flag
-
-  useEffect(() => {
-    const savedPage = localStorage.getItem("ingredient_page");
-    const savedLimit = localStorage.getItem("ingredient_limit");
-
-    if (savedPage) setCurrentPage(Number(savedPage));
-    if (savedLimit) setLimit(Number(savedLimit));
-
-    setIsInitialized(true); // ✅ cho phép gọi API sau khi đọc xong localStorage
-  }, []);
-
-  // 🔁 Gọi API chỉ khi dữ liệu khởi tạo xong
-  useEffect(() => {
-    if (isInitialized) {
-      localStorage.setItem("ingredient_page", currentPage.toString());
-      localStorage.setItem("ingredient_limit", limit.toString());
-
-      handlePaginationAPI(currentPage, limit);
-    }
-  }, [currentPage, limit, isInitialized]);
-
-  const handlePaginationAPI = async (page: number, limit: number) => {
-    const data = await paginationIngredientAPI(page, limit);
-    // Nếu không có dữ liệu và không phải trang đầu → quay về trang trước
-    if (data.data.length === 0 && page > 1) {
-      setCurrentPage(page - 1);
-      return;
-    }
-    setIngredients(data.data);
-    setCurrentPage(data.currentPage);
-    setTotalPages(data.totalPages);
-  };
-
-  // Xử lý chuyển trang
-  const handlePageChange = (page: number) => {
-    if (page >= 1 && page <= totalPages) {
-      setCurrentPage(page); // useEffect sẽ tự gọi handlePaginationAPI
-    }
-  };
-
-  const handleGetAllIngredientsAPI = async () => {
-    const data = await getAllIngredientsAPI();
-    setIngredients(data);
-  };
-
-  const handleGetIngredientByIdAPI = async (id: number) => {
-    const data = await getIngredientByIdAPI(id);
-    setSelectedIngredient(data);
-    setShowDetailModal(true);
-  };
-
-  const handleSelectIngredientToImport = async (id: number) => {
-    const data = await getIngredientByIdAPI(id);
-    setSelectedIngredient(data);
-    setShowImportIngredientModal(true);
-  };
-
-  useEffect(() => {
-    const delayDebounce = setTimeout(async () => {
-      if (firstLoad.current) {
-        firstLoad.current = false;
-        return; // ❌ Bỏ qua lần đầu
-      }
-
-      if (searchItem.trim() !== "") {
-        handleSearchIngredientAPI(searchItem);
-      } else {
-        handlePaginationAPI(currentPage, limit); // ✅ Chỉ gọi khi người dùng xóa truy vấn
-      }
-    }, 100); // bạn có thể để 300ms cho mượt
-
-    return () => clearTimeout(delayDebounce);
-  }, [searchItem, currentPage, limit]);
-
-  useEffect(() => {
-    if (selectedIngredient?.id != null) {
-      const item = ingredients.find((e) => e.id === selectedIngredient.id);
-      if (item && JSON.stringify(item) !== JSON.stringify(selectedIngredient)) {
-        setSelectedIngredient(item);
-      }
-    }
-  }, [ingredients]);
-
-  const handleSearchIngredientAPI = async (query: string) => {
+  const openIngredient = async (id: number, open: (v: boolean) => void) => {
     try {
-      const res = await searchIngredientAPI(query);
-      setIngredients(res);
-    } catch (err) {
-      console.log("Lỗi tìm kiếm", err);
-      toast.error("Lỗi tìm kiếm");
+      setSelectedIngredient(await getIngredientByIdAPI(id));
+      open(true);
+    } catch {
+      toast.error("Không tải được chi tiết nguyên liệu");
     }
   };
+  const handleGetIngredientByIdAPI = (id: number) =>
+    openIngredient(id, setShowDetailModal);
+  const handleSelectIngredientToImport = (id: number) =>
+    openIngredient(id, setShowImportIngredientModal);
 
   return (
     <div className="">
@@ -141,12 +61,12 @@ export default function IngredientManager() {
         showImportIngredientModal={showImportIngredientModal}
         handleClose={() => setShowImportIngredientModal(false)}
         selectedIngredient={selectedIngredient}
-        handlePaginationAPI={() => handlePaginationAPI(currentPage, limit)}
+        handlePaginationAPI={list.refresh}
       />
       <AddNewIngredient
         showAddIngredientModal={showAddIngredientModal}
         handleClose={() => setShowAddIngredientModal(false)}
-        handlePaginationAPI={() => handlePaginationAPI(currentPage, limit)}
+        handlePaginationAPI={list.refresh}
       />
 
       <IngredientDetailModal
@@ -154,140 +74,120 @@ export default function IngredientManager() {
         setShowDetailModal={setShowDetailModal}
         handleClose={() => setShowDetailModal(false)}
         selectedIngredient={selectedIngredient}
-        getIngredientIcon={getIngredientIcon}
-        handleGetAllIngredientsAPI={handleGetAllIngredientsAPI}
-        handlePaginationAPI={() => handlePaginationAPI(currentPage, limit)}
+        handleGetAllIngredientsAPI={list.refresh}
+        handlePaginationAPI={list.refresh}
       />
 
-      <div className="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <p className="text-2xl sm:text-3xl font-bold whitespace-nowrap">
-          Kho nguyên liệu:
-        </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-xl font-semibold">Kho nguyên liệu</h1>
+          <p className="text-muted-foreground">Tồn kho, giá nhập và mức cảnh báo</p>
+        </div>
 
-        <div className="relative w-full sm:w-72 flex gap-3">
-          <div>
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+        <div className="flex w-full gap-2 sm:w-auto">
+          <div className="relative flex-1 sm:w-64">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               type="text"
-              placeholder="Tìm kiếm..."
-              className="pl-9"
-              value={searchItem}
-              onChange={(e) => setSearchItem(e.target.value)}
+              placeholder="Tìm kiếm…"
+              className="pl-8"
+              value={list.searchTerm}
+              onChange={(e) => list.setSearchTerm(e.target.value)}
+              aria-label="Tìm nguyên liệu"
             />
           </div>
           <Button
             onClick={() => setShowAddIngredientModal(true)}
-            title="Thêm nguyên liệu mới"
-            className="flex items-center gap-2 px-4 py-2 bg-primary text-white hover:bg-primary/90 transition"
           >
-            <FaPlus />
-            <span className="hidden sm:inline">Thêm</span>
+            <Plus className="size-4" aria-hidden />
+            Thêm nguyên liệu
           </Button>
         </div>
       </div>
 
-      <Separator className="my-2" />
-
-      <div className="bg-white text-base rounded-2xl shadow-md border border-gray-200 overflow-hidden my-3">
-        <Table className="table-auto w-full text-base ">
-          <TableHeader className="bg-gray-100 text-gray-800">
+      <div className="mt-4 overflow-hidden rounded-md border bg-card">
+        <Table>
+          <TableHeader>
             <TableRow>
-              <TableHead className="px-4 py-3 text-left">ID</TableHead>
-              <TableHead className="px-4 py-3 text-left">
+              <TableHead>ID</TableHead>
+              <TableHead>
                 Tên nguyên liệu
               </TableHead>
-              <TableHead className="px-4 py-3 text-left hidden 2xl:table-cell">
+              <TableHead className="hidden 2xl:table-cell">
                 Loại
               </TableHead>
-              <TableHead className="px-4 py-3 text-left">
+              <TableHead className="text-right">
                 Số lượng tồn
               </TableHead>
-              <TableHead className="px-4 py-3 text-left hidden lg:table-cell">
+              <TableHead className="hidden lg:table-cell">
                 Đơn vị
               </TableHead>
-              <TableHead className="px-4 py-3 text-left ">
-                Giá nhập (VNĐ/1)
+              <TableHead className="text-right">
+                Giá nhập (VNĐ)
               </TableHead>
-              <TableHead className="px-4 py-3 text-left hidden lg:table-cell">
+              <TableHead className="hidden lg:table-cell">
                 Trạng thái
               </TableHead>
-              <TableHead className="px-4 py-3 text-left hidden 2xl:table-cell">
+              <TableHead className="hidden 2xl:table-cell">
                 Ngày nhập kho gần nhất
               </TableHead>
               <TableHead
-                className="px-4 py-3 text-left"
+               
                 style={{ width: "5%" }}
               ></TableHead>
             </TableRow>
           </TableHeader>
-          <TableBody className="divide-y divide-gray-200">
-            {ingredients.length === 0 ? (
-              <TableRow>
-                <TableCell
-                  colSpan={8}
-                  className="text-center text-muted-foreground px-4 py-3"
-                >
-                  Không có nguyên liệu nào
-                </TableCell>
-              </TableRow>
-            ) : (
-              ingredients.map((i, idx) => (
+          <TableBody className="divide-y divide-border">
+            <TableStatus
+              colSpan={9}
+              isLoading={list.isLoading}
+              isError={list.isError}
+              isEmpty={ingredients.length === 0}
+              emptyText={list.searching ? "Không tìm thấy nguyên liệu nào khớp" : "Chưa có nguyên liệu nào"}
+              onRetry={list.retry}
+            />
+            {!list.isLoading && !list.isError && (
+              ingredients.map((i) => (
                 <TableRow key={i.id}>
-                  <TableCell className="px-4 py-3">{i.id}</TableCell>
-                  <TableCell className="px-4 py-3">{i.name}</TableCell>
-                  <TableCell className="px-4 py-3 hidden 2xl:table-cell">
-                    {getIngredientIcon(i.type)}
+                  <TableCell>{i.id}</TableCell>
+                  <TableCell>{i.name}</TableCell>
+                  <TableCell className="hidden 2xl:table-cell">
                     {i.type}
                   </TableCell>
-                  <TableCell className="px-4 py-3">
-                    {Number(i.quantity).toFixed(2)}
+                  <TableCell className="text-right">
+                    {formatNumber(i.quantity)}
                   </TableCell>
-                  <TableCell className="px-4 py-3 hidden lg:table-cell">
+                  <TableCell className="hidden lg:table-cell">
                     {i.unit}
                   </TableCell>
-                  <TableCell className="px-4 py-3">
-                    {i.cost?.toFixed(2) || "Chưa có"}
+                  <TableCell className="text-right">
+                    {i.cost ? formatMoney(i.cost) : "—"}
                   </TableCell>
-                  <TableCell className="px-4 py-3 hidden lg:table-cell">
-                    <Badge
-                      className={`me-1 ${getBadgeClass(i.status)}`}
-                      key={idx}
-                    >
-                      {i.status}
-                    </Badge>
+                  <TableCell className="hidden lg:table-cell">
+                    <StatusTag tone={stockTone(i.status)}>{i.status}</StatusTag>
                   </TableCell>
 
-                  <TableCell className="px-4 py-3 hidden 2xl:table-cell">
-                    {i.lastImportDate &&
-                      new Date(i.lastImportDate).toLocaleString("vi-VN", {
-                        timeZone: "Asia/Ho_Chi_Minh",
-                        hour12: false,
-                        day: "2-digit",
-                        month: "2-digit",
-                        year: "numeric",
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })}
+                  <TableCell className="hidden 2xl:table-cell">
+                    {i.lastImportDate && formatDateTime(i.lastImportDate)}
                   </TableCell>
 
-                  <TableCell className="px-4 py-3 flex gap-2">
-                    <Button
-                      title="Xem chi tiết nguyên liệu"
-                      variant="outline"
-                      onClick={() => handleGetIngredientByIdAPI(i.id)}
-                      style={{ padding: "5px 10px", fontSize: "14px" }}
-                    >
-                      📋 <span className="hidden sm:inline">Chi tiết</span>
-                    </Button>
-                    <Button
-                      variant="outline"
-                      onClick={() => handleSelectIngredientToImport(i.id)}
-                      title="Thêm nguyên liệu mới"
-                      className=""
-                    >
-                      <FaPlus />
-                      <span className="hidden sm:inline">Nhập kho</span>
-                    </Button>
+                  <TableCell className="text-right">
+                    <div className="flex justify-end gap-1">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => handleSelectIngredientToImport(i.id)}
+                      >
+                        Nhập kho
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => handleGetIngredientByIdAPI(i.id)}
+                      >
+                        Chi tiết
+                      </Button>
+                    </div>
                   </TableCell>
                 </TableRow>
               ))
@@ -295,69 +195,9 @@ export default function IngredientManager() {
           </TableBody>
         </Table>
       </div>
-      <div className="text-center text-sm text-gray-500  mt-5">
-        - - - Kho nguyên liệu - - -
-      </div>
 
-      {totalPages > 1 && (
-        <div className="flex justify-center flex-wrap gap-2 mt-4">
-          <Button
-            variant="outline"
-            onClick={() => handlePageChange(currentPage - 1)}
-            disabled={currentPage === 1}
-            className="rounded-pill px-3 fw-semibold shadow-sm hover-shadow transition-all"
-            style={{ minWidth: "80px" }}
-          >
-            <FaAngleLeft className="me-1" />
-            Trước
-          </Button>
-
-          {[...Array(totalPages)].map((_, i) => {
-            const pageNum = i + 1;
-            if (
-              pageNum === 1 ||
-              pageNum === totalPages ||
-              Math.abs(currentPage - pageNum) <= 1
-            ) {
-              return (
-                <Button
-                  key={pageNum}
-                  variant={pageNum === currentPage ? "secondary" : "outline"}
-                  onClick={() => handlePageChange(pageNum)}
-                  className="rounded-circle fw-semibold"
-                  style={{ width: "40px", height: "40px" }}
-                >
-                  {pageNum}
-                </Button>
-              );
-            } else if (
-              (pageNum === currentPage - 2 && currentPage > 3) ||
-              (pageNum === currentPage + 2 && currentPage < totalPages - 2)
-            ) {
-              return (
-                <div className="mt-1">
-                  <span
-                    key={pageNum}
-                    className=""
-                    style={{ fontWeight: "bold", color: "gray" }}
-                  >
-                    ...
-                  </span>
-                </div>
-              );
-            }
-            return null;
-          })}
-          <Button
-            variant="outline"
-            onClick={() => handlePageChange(currentPage + 1)}
-            disabled={currentPage === totalPages}
-            className="rounded-pill px-3 fw-semibold shadow-sm hover-shadow transition-all"
-            style={{ minWidth: "80px" }}
-          >
-            Sau <FaAngleRight className="ms-1" />
-          </Button>
-        </div>
+      {!list.searching && (
+        <PaginationBar page={list.page} totalPages={list.totalPages} onChange={list.setPage} />
       )}
     </div>
   );

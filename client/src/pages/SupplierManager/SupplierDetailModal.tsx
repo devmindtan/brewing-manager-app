@@ -67,10 +67,10 @@ export default function SupplierDetailModal({
       >
         <DialogContent className="w-full max-w-[95vw] sm:max-w-[440px] md:max-w-[600px] max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-2xl font-bold text-gray-800">
+            <DialogTitle className="text-2xl font-bold text-foreground">
               Thông tin nhà cung cấp
             </DialogTitle>
-            <DialogDescription className="text-sm text-gray-500">
+            <DialogDescription className="text-sm text-muted-foreground">
               Chi tiết về nhà cung cấp hiện tại.
             </DialogDescription>
           </DialogHeader>
@@ -112,27 +112,17 @@ export default function SupplierDetailModal({
 
           <DialogFooter className="mt-3">
             <Button
-              variant="secondary"
-              className="bg-blue-600 text-white hover:bg-blue-500"
               onClick={() => setShowUpdateModal(true)}
-              style={{
-                padding: "5px 10px",
-                fontSize: "14px",
-              }}
             >
-              ✏️ <span className="d-none d-sm-inline">Chỉnh sửa</span>
+              Chỉnh sửa
             </Button>
             <AlertDialog>
               <AlertDialogTrigger asChild>
                 <Button
-                  className=""
-                  variant="destructive"
-                  style={{
-                    padding: "5px 10px",
-                    fontSize: "14px",
-                  }}
+                  variant="outline"
+                  className="text-destructive hover:bg-danger-soft hover:text-destructive"
                 >
-                  🗑️ <span className="d-none d-sm-inline">Xóa</span>
+                  Xóa
                 </Button>
               </AlertDialogTrigger>
               <AlertDialogContent>

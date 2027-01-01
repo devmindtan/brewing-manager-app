@@ -77,10 +77,10 @@ export default function AddNewSupplier({
       >
         <DialogContent className="max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-2xl font-bold text-gray-800">
+            <DialogTitle className="text-2xl font-bold text-foreground">
               Thêm nhà cung cấp mới
             </DialogTitle>
-            <DialogDescription className="text-sm text-gray-500">
+            <DialogDescription className="text-sm text-muted-foreground">
               Vui lòng điền thông tin nhà cung cấp mới.
             </DialogDescription>
           </DialogHeader>
@@ -164,7 +164,7 @@ export default function AddNewSupplier({
               variant="outline"
               onClick={() => handleCreateSupplierAPI()}
             >
-              <span className="d-none d-sm-inline">Thêm</span>
+              <span>Thêm</span>
             </Button>
             <Button variant="secondary" onClick={handleClose}>
               Đóng

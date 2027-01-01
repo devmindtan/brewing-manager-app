@@ -1,6 +1,5 @@
 import express from "express";
-import { verifyToken } from "../middlewares/verifyToken";
-import { verifySuperAdmin } from "../middlewares/verifySuperAdmin ";
+import { verifySuperAdmin } from "../middlewares/verifySuperAdmin";
 import {
   handleCreateNewUser,
   handleUserLogin,
@@ -11,49 +10,37 @@ import {
 } from "../controllers/CRUD_Controllers/CRUD_user";
 const router = express.Router();
 
-// Chỉ SUPER_ADMIN mới được tạo user
-const createNewUserController = router.post(
-  "/create-user",
-  verifyToken,
+// Đăng nhập kiểm tra chung ở app.ts; các route dưới đây chỉ dành cho SUPER_ADMIN.
+router.post(
+  "/create-user",
   verifySuperAdmin,
   handleCreateNewUser
 );
 
-const loginUserController = router.post("/user-login", handleUserLogin);
+router.post("/user-login", handleUserLogin);
 
-const getAllUsersController = router.get(
-  "/users",
-  verifyToken,
+router.get(
+  "/users",
   verifySuperAdmin,
   handleGetAllUsers
 );
 
-const getUserByIdController = router.get(
-  "/user/:id",
-  verifyToken,
+router.get(
+  "/user/:id",
   verifySuperAdmin,
   handleGetUserById
 );
 
-const updateUserByIdController = router.put(
-  "/update-user/:id",
-  verifyToken,
+router.put(
+  "/update-user/:id",
   verifySuperAdmin,
   handleUpdateUserById
 );
 
-const deleteUserByIdController = router.delete(
-  "/delete-user/:id",
-  verifyToken,
+router.delete(
+  "/delete-user/:id",
   verifySuperAdmin,
   handleDeleteUserById
 );
 
-export {
-  createNewUserController,
-  loginUserController,
-  getAllUsersController,
-  getUserByIdController,
-  updateUserByIdController,
-  deleteUserByIdController,
-};
+export default router;

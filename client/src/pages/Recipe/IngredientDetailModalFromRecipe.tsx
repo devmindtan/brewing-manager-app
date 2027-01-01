@@ -1,8 +1,5 @@
 import { type Ingredient } from "../../services/CRUD/CRUD_API_Ingredient";
-import {
-  getBadgeClass,
-  getIngredientIcon,
-} from "../IngredientManager/IngredientUtils";
+import { getBadgeClass } from "../IngredientManager/IngredientUtils";
 import {
   Dialog,
   DialogContent,
@@ -34,10 +31,10 @@ export default function IngredientDetailModalFromRecipe({
       >
         <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl shadow-xl w-[700px]">
           <DialogHeader>
-            <DialogTitle className="text-2xl font-bold text-gray-800">
+            <DialogTitle className="text-2xl font-bold text-foreground">
               Chi tiết nguyên liệu
             </DialogTitle>
-            <DialogDescription className="text-sm text-gray-500">
+            <DialogDescription className="text-sm text-muted-foreground">
               Chi tiết về nguyên liệu đang được sử dụng.
             </DialogDescription>
           </DialogHeader>
@@ -61,8 +58,6 @@ export default function IngredientDetailModalFromRecipe({
               <div>
                 <p className="text-sm text-muted-foreground">Loại</p>
                 <p className="text-base">
-                  {selectedIngredient?.type &&
-                    getIngredientIcon(selectedIngredient.type)}
                   {selectedIngredient?.type}
                 </p>
               </div>

@@ -3,3 +3,9 @@ node_modules
 .env
 
 /generated/prisma
+
+# Local Postgres data (npm run db:start)
+.pgdata/
+
+# Bản biên dịch: sinh ra bởi `npm run build` (tự chạy trước `npm start`)
+/build/

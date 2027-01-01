@@ -147,10 +147,10 @@ export function AddNewIngredient({
       >
         <DialogContent className="max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-2xl font-bold text-gray-800">
+            <DialogTitle className="text-2xl font-bold text-foreground">
               Thêm nguyên liệu
             </DialogTitle>
-            <DialogDescription className="text-sm text-gray-500">
+            <DialogDescription className="text-sm text-muted-foreground">
               Những thông tin cần thêm
             </DialogDescription>
           </DialogHeader>
@@ -207,7 +207,7 @@ export function AddNewIngredient({
                   </SelectContent>
                 </Select>
                 <Button variant="outline" onClick={showModalType}>
-                  📚 <span className="hidden sm:inline">Chi tiết</span>
+                  Chi tiết
                 </Button>
               </div>
 
@@ -315,7 +315,7 @@ export function AddNewIngredient({
               variant="outline"
               onClick={() => handleCreateIngredientAPI()}
             >
-              <span className="d-none d-sm-inline">Thêm</span>
+              <span>Thêm</span>
             </Button>
             <Button variant="secondary" onClick={handleClose}>
               Đóng

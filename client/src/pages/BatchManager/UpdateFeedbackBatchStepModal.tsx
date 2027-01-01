@@ -104,7 +104,7 @@ Props) {
                   }
                   placeholder="VD: 1, 2, 30,..."
                 />
-                <div className="text-sm mt-1 text-gray-500">
+                <div className="text-sm mt-1 text-muted-foreground">
                   <span>Ghi chú:</span>{" "}
                   <ReactMarkdown
                     components={{
@@ -142,19 +142,14 @@ Props) {
           </div>
           <DialogFooter>
             <Button
-              variant="secondary"
-              className="bg-green-600 text-white hover:bg-green-700"
               onClick={() => {
                 handleUpdateFeedBackBatchSteps(
                   selectedBatchStep?.id ?? 0,
                   editForm ?? {}
                 );
               }}
-              style={{
-                padding: "5px 10px",
-              }}
             >
-              ✏️ <span className="d-none d-sm-inline">Cập nhật</span>
+              Lưu thay đổi
             </Button>
             <Button variant="secondary" onClick={handleClose}>
               Đóng

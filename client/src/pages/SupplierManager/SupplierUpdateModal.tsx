@@ -92,10 +92,10 @@ export default function SupplierUpdateModal({
         <form>
           <DialogContent className="max-h-[90vh] overflow-y-auto">
             <DialogHeader>
-              <DialogTitle className="text-2xl font-bold text-gray-800">
+              <DialogTitle className="text-2xl font-bold text-foreground">
                 Sửa thông tin nhà cung cấp
               </DialogTitle>
-              <DialogDescription className="text-sm text-gray-500">
+              <DialogDescription className="text-sm text-muted-foreground">
                 Cập nhật thông tin nhà cung cấp hiện tại.
               </DialogDescription>
             </DialogHeader>
@@ -180,16 +180,11 @@ export default function SupplierUpdateModal({
             </div>
             <DialogFooter>
               <Button
-                variant="secondary"
-                className="bg-green-600 text-white hover:bg-green-700"
                 onClick={() =>
                   handleUpdateSupplierAPI(selectedSupplier?.id ?? 0)
                 }
-                style={{
-                  padding: "5px 10px",
-                }}
               >
-                ✏️ <span className="d-none d-sm-inline">Cập nhật</span>
+                Lưu thay đổi
               </Button>
               <DialogClose asChild>
                 <Button variant="outline">Huỷ</Button>

@@ -1,6 +1,5 @@
-import axios from "axios";
+import { api } from "@/lib/api";
 import type { Supplier } from "./CRUD_API_Supplier";
-const BASE_URL = import.meta.env.VITE_BASE_URL;
 
 export interface Ingredient {
   id: number;
@@ -29,17 +28,17 @@ export interface IngredientCostHistory {
 type IngredientInput = Omit<Ingredient, "id" | "status">;
 
 export const getAllIngredientsAPI = async () => {
-  const res = await axios.get(`${BASE_URL}/api/ingredients`);
+  const res = await api.get(`/api/ingredients`);
   return res.data.data;
 };
 
 export const getIngredientByIdAPI = async (id: number) => {
-  const res = await axios.get(`${BASE_URL}/api/ingredient/${id}`);
+  const res = await api.get(`/api/ingredient/${id}`);
   return res.data.data;
 };
 
 export const createIngredientAPI = async (data: IngredientInput) => {
-  const res = await axios.post(`${BASE_URL}/api/ingredient/`, data);
+  const res = await api.post(`/api/ingredient/`, data);
   return res.data;
 };
 
@@ -48,7 +47,7 @@ export const createIngredientCostAPI = async (data: {
   cost: string;
   note: string;
 }) => {
-  const res = await axios.post(`${BASE_URL}/api/ingredient-cost/`, data);
+  const res = await api.post(`/api/ingredient-cost/`, data);
   return res.data;
 };
 
@@ -56,11 +55,11 @@ export const updateIngredientByIdAPI = async (
   id: number,
   updatedData: Partial<IngredientInput>
 ) => {
-  const res = await axios.put(`${BASE_URL}/api/ingredient/${id}`, updatedData);
+  const res = await api.put(`/api/ingredient/${id}`, updatedData);
   return res.data; // thường là nguyên liệu đã được cập nhật
 };
 
 export const deleteIngredientByIdAPI = async (id: number) => {
-  const res = await axios.delete(`${BASE_URL}/api/ingredient/${id}`);
+  const res = await api.delete(`/api/ingredient/${id}`);
   return res.data; // thường là thông báo thành công
 };

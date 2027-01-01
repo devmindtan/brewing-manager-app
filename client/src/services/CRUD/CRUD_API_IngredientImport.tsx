@@ -1,5 +1,4 @@
-import axios from "axios";
-const BASE_URL = import.meta.env.VITE_BASE_URL;
+import { api } from "@/lib/api";
 
 export interface ImportIngredient {
   ingredientId: string;
@@ -10,6 +9,6 @@ export interface ImportIngredient {
 }
 
 export const importIngredientAPI = async (data: ImportIngredient) => {
-  const res = await axios.post(`${BASE_URL}/api/ingredient-imports`, data);
+  const res = await api.post(`/api/ingredient-imports`, data);
   return res.data;
 };

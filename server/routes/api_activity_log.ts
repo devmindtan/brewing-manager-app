@@ -6,23 +6,19 @@ import {
   handleGetActivityLogById,
 } from "../controllers/CRUD_Controllers/CRUD_activity_log";
 import { handlePaginationActivityLog } from "../controllers/pagination";
-const getAllActivityLogsController = router.get(
+router.get(
   "/activity-logs",
   handleGetAllActivityLogs
 );
 
-const getActivityLogByIdController = router.get(
+router.get(
   "/activity-log/:id",
   handleGetActivityLogById
 );
 
-const paginationActivityLogController = router.get(
+router.get(
   "/pagination-activity-log",
   handlePaginationActivityLog
 );
 
-export {
-  getAllActivityLogsController,
-  paginationActivityLogController,
-  getActivityLogByIdController,
-};
+export default router;

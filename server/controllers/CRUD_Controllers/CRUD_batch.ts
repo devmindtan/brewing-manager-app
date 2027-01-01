@@ -1,5 +1,7 @@
+import { formatVNDateTime } from "../../lib/format";
+import { currentUserId } from "../../middlewares/verifyToken";
+import { sendError } from "../../lib/http";
 import { Request, Response } from "express";
-import { ZodError } from "zod";
 import { compareAndLogChanges } from "../../services/logActivityService";
 import {
   getAllBatches,
@@ -11,9 +13,9 @@ import {
   getBatchStepById,
   cancelBatchById,
   getAllCompletedBatches,
-} from "../../prisma/CRUD_Services/CRUD_batch_service";
+} from "../../services/crud/CRUD_batch_service";
 import { batchSchema } from "../../middlewares/schema";
-import { logActivity } from "../../prisma/logActivity";
+import { logActivity } from "../../services/logActivity";
 const handleGetAllBatches = async (req: Request, res: Response) => {
   try {
     const handle = await getAllBatches();
@@ -73,22 +75,14 @@ const handleCreateBatch = async (req: Request, res: Response) => {
       Number(parsed.volume),
       parsed.notes || "",
       Number(parsed.recipeId),
-      Number(parsed.createdById)
+      currentUserId(req)
     );
     const data = result.data;
     res.status(201).json(result);
     if (data.length === 0) {
       return "Mẻ đang chưa được tạo";
     }
-    const logCreatedAt = new Date(data.createdAt).toLocaleString("vi-VN", {
-      timeZone: "Asia/Ho_Chi_Minh",
-      hour12: false,
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+    const logCreatedAt = formatVNDateTime(data.createdAt);
     await logActivity(
       "create",
       "Batch",
@@ -97,14 +91,7 @@ const handleCreateBatch = async (req: Request, res: Response) => {
       // userId // nếu có
     );
   } catch (e) {
-    if (e instanceof ZodError) {
-      const errMessage = e._zod.def;
-      const err = errMessage.map((e) => e.message);
-      console.error("Lỗi trong controller handleCreateBatch:", err.toString());
-      res.status(500).json({
-        message: err.toString(),
-      });
-    }
+    sendError(res, e, "handleCreateBatch");
   }
 };
 
@@ -145,15 +132,7 @@ const handleUpdateBatchById = async (req: Request, res: Response) => {
 const handleDeleteBacthById = async (req: Request, res: Response) => {
   try {
     const id = Number(req.params.id);
-    const logDeleteDate = new Date().toLocaleString("vi-VN", {
-      timeZone: "Asia/Ho_Chi_Minh",
-      hour12: false,
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+    const logDeleteDate = formatVNDateTime();
     const deleted = await deleteBacthById(id);
     res.status(200).json(deleted);
     const data = deleted.data;
@@ -175,15 +154,7 @@ const handleDeleteBacthById = async (req: Request, res: Response) => {
 const handleCancelBacthById = async (req: Request, res: Response) => {
   try {
     const id = Number(req.params.id);
-    const logCancelledDate = new Date().toLocaleString("vi-VN", {
-      timeZone: "Asia/Ho_Chi_Minh",
-      hour12: false,
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+    const logCancelledDate = formatVNDateTime();
     const cancelled = await cancelBatchById(id);
     res.status(200).json(cancelled);
     const data = cancelled.data;

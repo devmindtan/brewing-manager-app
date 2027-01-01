@@ -3,7 +3,7 @@ import {
   getTotalBaches,
   getTotalBatchesByTime,
   getBatchSummaryByDateRange,
-} from "../../prisma/Report_Services/statistic_batch_report";
+} from "../../services/report/statistic_batch_report";
 
 const handleGetTotalBatches = async (req: Request, res: Response) => {
   try {

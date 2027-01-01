@@ -38,6 +38,6 @@
     //   "@/*": ["src/*"]
     // }
   },
-  "include": ["src", "../server/controllers/search_IF-IDF.ts"],
+  "include": ["src"],
   "exclude": ["dist", "node_modules"]
 }

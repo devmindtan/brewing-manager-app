@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Table,
   TableBody,
@@ -8,13 +8,9 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Search } from "lucide-react";
+import { Search, Plus } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { toast } from "sonner";
-import { FaPlus } from "react-icons/fa";
 import {
   getAllProductsAPI,
   getProductByIdAPI,
@@ -22,35 +18,30 @@ import {
 } from "@/services/CRUD/CRUD_API_Product";
 import ProductDetailModal from "./ProductDetailModal";
 import AddNewProductModal from "./AddNewProductModal";
+import { useList } from "@/hooks/useList";
+import { useSelection } from "@/hooks/useSelection";
+import { TableStatus } from "@/components/table-status";
+import { toast } from "sonner";
 
 export default function ProductManager() {
-  const [products, setProducts] = useState<Product[]>([]);
+  const list = useList<Product>("products", async () => (await getAllProductsAPI()).data);
+  const products = list.items;
   const [showAddNewProductModal, setShowAddNewProductModal] = useState(false);
   const [showDetailModal, setShowDetailModal] = useState(false);
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [selectedProduct, setSelectedProduct] = useSelection(list.all);
 
-  useEffect(() => {
-    handleGetAllProductsAPI();
-  }, []);
 
-  useEffect(() => {
-    if (selectedProduct?.id != null) {
-      const item = products.find((e) => e.id === selectedProduct.id);
-      if (item && JSON.stringify(item) !== JSON.stringify(selectedProduct)) {
-        setSelectedProduct(item);
-      }
-    }
-  }, [products]);
 
-  const handleGetAllProductsAPI = async () => {
-    const data = await getAllProductsAPI();
-    setProducts(data.data);
-  };
+  const handleGetAllProductsAPI = list.refresh;
 
   const handleGetProductByIdAPI = async (id: number) => {
-    const data = await getProductByIdAPI(id);
-    setSelectedProduct(data.data);
-    setShowDetailModal(true);
+    try {
+      const data = await getProductByIdAPI(id);
+      setSelectedProduct(data.data);
+      setShowDetailModal(true);
+    } catch {
+      toast.error("Không tải được chi tiết sản phẩm");
+    }
   };
 
   return (
@@ -67,75 +58,71 @@ export default function ProductManager() {
         selectedProduct={selectedProduct}
         handleGetAllProductsAPI={handleGetAllProductsAPI}
       />
-      <div className="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <p className="text-2xl sm:text-3xl font-bold whitespace-nowrap">
-          Danh mục sản phẩm:
-        </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-xl font-semibold">Danh mục sản phẩm</h1>
+        </div>
 
-        <div className="relative w-full sm:w-72 flex gap-3">
-          <div>
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+        <div className="flex w-full gap-2 sm:w-auto">
+          <div className="relative flex-1 sm:w-64">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               type="text"
-              placeholder="Tìm kiếm..."
-              className="pl-9"
-              // value={searchItem}
-              // onChange={(e) => setSearchItem(e.target.value)}
+              placeholder="Tìm kiếm…"
+              className="pl-8"
+              value={list.searchTerm}
+              onChange={(e) => list.setSearchTerm(e.target.value)}
+              aria-label="Tìm loại sản phẩm"
             />
           </div>
           <Button
             onClick={() => setShowAddNewProductModal(true)}
-            title="Thêm nguyên liệu mới"
-            className="flex items-center gap-2 px-4 py-2 bg-primary text-white hover:bg-primary/90 transition"
           >
-            <FaPlus />
-            <span className="hidden sm:inline">Thêm</span>
+            <Plus className="size-4" aria-hidden />
+            Thêm sản phẩm
           </Button>
         </div>
       </div>
 
-      <Separator className="my-2" />
-
-      <div className="bg-white text-base rounded-2xl shadow-md border border-gray-200 overflow-hidden my-3">
-        <Table className="table-auto w-full text-base ">
-          <TableHeader className="bg-gray-100 text-gray-800">
+      <div className="mt-4 overflow-hidden rounded-md border bg-card">
+        <Table>
+          <TableHeader>
             <TableRow>
-              <TableHead className="px-4 py-3 text-left">ID</TableHead>
-              <TableHead className="px-4 py-3 text-left">
+              <TableHead>ID</TableHead>
+              <TableHead>
                 Tên loại bia
               </TableHead>
-              <TableHead className="px-4 py-3 text-left hidden 2xl:table-cell">
+              <TableHead className="hidden 2xl:table-cell">
                 Thể tích (ml/lít)
               </TableHead>
-              <TableHead className="px-4 py-3 text-left">Đơn vị</TableHead>
-              <TableHead className="px-4 py-3 text-left hidden lg:table-cell">
+              <TableHead>Đơn vị</TableHead>
+              <TableHead className="hidden lg:table-cell">
                 Mô tả
               </TableHead>
-              <TableHead className="px-4 py-3 text-left ">Ngày tạo</TableHead>
-              <TableHead className="px-4 py-3 text-left"></TableHead>
+              <TableHead>Ngày tạo</TableHead>
+              <TableHead></TableHead>
             </TableRow>
           </TableHeader>
-          <TableBody className="divide-y divide-gray-200">
-            {products.length === 0 ? (
-              <TableRow>
-                <TableCell
-                  colSpan={8}
-                  className="text-center text-muted-foreground px-4 py-3"
-                >
-                  Không có nguyên liệu nào
-                </TableCell>
-              </TableRow>
-            ) : (
+          <TableBody className="divide-y divide-border">
+            <TableStatus
+              colSpan={7}
+              isLoading={list.isLoading}
+              isError={list.isError}
+              isEmpty={products.length === 0}
+              emptyText={list.searching ? "Không tìm thấy loại sản phẩm nào khớp" : "Chưa có loại sản phẩm nào"}
+              onRetry={list.retry}
+            />
+            {!list.isLoading && !list.isError && (
               products.map((i) => (
                 <TableRow key={i.id}>
-                  <TableCell className="px-4 py-3">{i.id}</TableCell>
-                  <TableCell className="px-4 py-3">{i.name}</TableCell>
-                  <TableCell className="px-4 py-3 hidden 2xl:table-cell">
+                  <TableCell>{i.id}</TableCell>
+                  <TableCell>{i.name}</TableCell>
+                  <TableCell className="hidden 2xl:table-cell">
                     {i.volume}
                   </TableCell>
-                  <TableCell className="px-4 py-3">{i.unitType}</TableCell>
-                  <TableCell className="px-4 py-3">{i.description}</TableCell>
-                  <TableCell className="px-4 py-3 hidden 2xl:table-cell">
+                  <TableCell>{i.unitType}</TableCell>
+                  <TableCell>{i.description}</TableCell>
+                  <TableCell className="hidden 2xl:table-cell">
                     {i.createdAt &&
                       new Date(i.createdAt).toLocaleString("vi-VN", {
                         timeZone: "Asia/Ho_Chi_Minh",
@@ -148,14 +135,13 @@ export default function ProductManager() {
                       })}
                   </TableCell>
 
-                  <TableCell className="px-4 py-3 ">
+                  <TableCell className="text-right">
                     <Button
-                      title="Xem chi tiết"
-                      variant="outline"
+                      variant="ghost"
+                      size="sm"
                       onClick={() => handleGetProductByIdAPI(i.id ?? 0)}
-                      style={{ padding: "5px 10px", fontSize: "14px" }}
                     >
-                      📋 <span className="hidden sm:inline">Chi tiết</span>
+                      Chi tiết
                     </Button>
                   </TableCell>
                 </TableRow>
@@ -163,9 +149,6 @@ export default function ProductManager() {
             )}
           </TableBody>
         </Table>
-      </div>
-      <div className="text-center text-sm text-gray-500  mt-5">
-        - - - Danh mục sản phẩm - - -
       </div>
     </>
   );

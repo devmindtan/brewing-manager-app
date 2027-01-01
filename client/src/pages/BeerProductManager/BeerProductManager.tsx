@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Table,
   TableBody,
@@ -8,12 +8,10 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Search } from "lucide-react";
+import { Search, Plus } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { FaPlus } from "react-icons/fa";
 import {
   type BeerProduct,
   getAllBeerProductsAPI,
@@ -23,39 +21,30 @@ import {
 } from "@/services/CRUD/CRUD_API_BeerProduct";
 import BeerProductDetailModal from "./BeerProductDetailModal";
 import AddNewBeerProductModal from "./AddNewBeerProductModal";
+import { useList } from "@/hooks/useList";
+import { useSelection } from "@/hooks/useSelection";
+import { TableStatus } from "@/components/table-status";
+import { toast } from "sonner";
 
 export default function BeerProductManager() {
-  const [beerProducts, setBeerProducts] = useState<BeerProduct[]>([]);
+  const list = useList<BeerProduct>("beer-products", async () => (await getAllBeerProductsAPI()).data);
+  const beerProducts = list.items;
   const [showAddNewBeerProductModal, setShowAddNewBeerProductModal] =
     useState(false);
   const [showDetailModal, setShowDetailModal] = useState(false);
-  const [selectedBeerProduct, setSelectedBeerProduct] =
-    useState<BeerProduct | null>(null);
+  const [selectedBeerProduct, setSelectedBeerProduct] = useSelection(list.all);
 
-  useEffect(() => {
-    handleGetAllBeerProductsAPI();
-  }, []);
-  useEffect(() => {
-    if (selectedBeerProduct?.id != null) {
-      const item = beerProducts.find((e) => e.id === selectedBeerProduct.id);
-      if (
-        item &&
-        JSON.stringify(item) !== JSON.stringify(selectedBeerProduct)
-      ) {
-        setSelectedBeerProduct(item);
-      }
-    }
-  }, [beerProducts]);
 
-  const handleGetAllBeerProductsAPI = async () => {
-    const data = await getAllBeerProductsAPI();
-    setBeerProducts(data.data);
-  };
+  const handleGetAllBeerProductsAPI = list.refresh;
 
   const handleGetBeerProductByIdAPI = async (id: number) => {
-    const data = await getBeerProductByIdAPI(id);
-    setSelectedBeerProduct(data.data);
-    setShowDetailModal(true);
+    try {
+      const data = await getBeerProductByIdAPI(id);
+      setSelectedBeerProduct(data.data);
+      setShowDetailModal(true);
+    } catch {
+      toast.error("Không tải được chi tiết lô thành phẩm");
+    }
   };
 
   return (
@@ -72,70 +61,66 @@ export default function BeerProductManager() {
         selectedBeerProduct={selectedBeerProduct}
         handleGetAllBeerProductsAPI={handleGetAllBeerProductsAPI}
       />
-      <div className="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <p className="text-2xl sm:text-3xl font-bold whitespace-nowrap">
-          Danh sách lô thành phẩm:
-        </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-xl font-semibold">Danh sách lô thành phẩm</h1>
+        </div>
 
-        <div className="relative w-full sm:w-72 flex gap-3">
-          <div>
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+        <div className="flex w-full gap-2 sm:w-auto">
+          <div className="relative flex-1 sm:w-64">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               type="text"
-              placeholder="Tìm kiếm..."
-              className="pl-9"
-              // value={searchItem}
-              // onChange={(e) => setSearchItem(e.target.value)}
+              placeholder="Tìm kiếm…"
+              className="pl-8"
+              value={list.searchTerm}
+              onChange={(e) => list.setSearchTerm(e.target.value)}
+              aria-label="Tìm lô thành phẩm"
             />
           </div>
           <Button
             onClick={() => setShowAddNewBeerProductModal(true)}
-            title="Thêm nguyên liệu mới"
-            className="flex items-center gap-2 px-4 py-2 bg-primary text-white hover:bg-primary/90 transition"
           >
-            <FaPlus />
-            <span className="hidden sm:inline">Thêm</span>
+            <Plus className="size-4" aria-hidden />
+            Thêm lô
           </Button>
         </div>
       </div>
 
-      <Separator className="my-2" />
-
-      <div className="bg-white text-base rounded-2xl shadow-md border border-gray-200 overflow-hidden my-3">
-        <Table className="table-auto w-full text-base ">
-          <TableHeader className="bg-gray-100 text-gray-800">
+      <div className="mt-4 overflow-hidden rounded-md border bg-card">
+        <Table>
+          <TableHeader>
             <TableRow>
-              <TableHead className="px-4 py-3 text-left">ID</TableHead>
-              <TableHead className="px-4 py-3 text-left">Mã lô</TableHead>
-              <TableHead className="px-4 py-3 text-left ">Số lượng</TableHead>
-              <TableHead className="px-4 py-3 text-left">Đơn vị</TableHead>
-              <TableHead className="px-4 py-3 text-left ">Trạng thái</TableHead>
-              <TableHead className="px-4 py-3 text-left ">
+              <TableHead>ID</TableHead>
+              <TableHead>Mã lô</TableHead>
+              <TableHead>Số lượng</TableHead>
+              <TableHead>Đơn vị</TableHead>
+              <TableHead>Trạng thái</TableHead>
+              <TableHead>
                 Ngày sản xuất
               </TableHead>
-              <TableHead className="px-4 py-3 text-left"></TableHead>
+              <TableHead></TableHead>
             </TableRow>
           </TableHeader>
-          <TableBody className="divide-y divide-gray-200">
-            {beerProducts.length === 0 ? (
-              <TableRow>
-                <TableCell
-                  colSpan={8}
-                  className="text-center text-muted-foreground px-4 py-3"
-                >
-                  Không có nguyên liệu nào
-                </TableCell>
-              </TableRow>
-            ) : (
+          <TableBody className="divide-y divide-border">
+            <TableStatus
+              colSpan={7}
+              isLoading={list.isLoading}
+              isError={list.isError}
+              isEmpty={beerProducts.length === 0}
+              emptyText={list.searching ? "Không tìm thấy lô thành phẩm nào khớp" : "Chưa có lô thành phẩm nào"}
+              onRetry={list.retry}
+            />
+            {!list.isLoading && !list.isError && (
               beerProducts.map((i, idx) => (
                 <TableRow key={i.id}>
-                  <TableCell className="px-4 py-3">{i.id}</TableCell>
-                  <TableCell className="px-4 py-3">{i.code}</TableCell>
-                  <TableCell className="px-4 py-3">{i.quantity}</TableCell>
-                  <TableCell className="px-4 py-3">
+                  <TableCell>{i.id}</TableCell>
+                  <TableCell>{i.code}</TableCell>
+                  <TableCell>{i.quantity}</TableCell>
+                  <TableCell>
                     {i.product?.unitType}
                   </TableCell>
-                  <TableCell className="px-4 py-3 hidden lg:table-cell">
+                  <TableCell className="hidden lg:table-cell">
                     <Badge key={idx}>
                       {
                         BeerProductStatusMapToUI[
@@ -144,7 +129,7 @@ export default function BeerProductManager() {
                       }
                     </Badge>
                   </TableCell>
-                  <TableCell className="px-4 py-3 hidden lg:table-cell">
+                  <TableCell className="hidden lg:table-cell">
                     {i.productionDate &&
                       new Date(i.productionDate).toLocaleString("vi-VN", {
                         timeZone: "Asia/Ho_Chi_Minh",
@@ -157,14 +142,13 @@ export default function BeerProductManager() {
                       })}
                   </TableCell>
 
-                  <TableCell className="px-4 py-3">
+                  <TableCell className="text-right">
                     <Button
-                      title="Xem chi tiết nguyên liệu"
-                      variant="outline"
+                      variant="ghost"
+                      size="sm"
                       onClick={() => handleGetBeerProductByIdAPI(i.id ?? 0)}
-                      style={{ padding: "5px 10px", fontSize: "14px" }}
                     >
-                      📋 <span className="hidden sm:inline">Chi tiết</span>
+                      Chi tiết
                     </Button>
                   </TableCell>
                 </TableRow>
@@ -172,9 +156,6 @@ export default function BeerProductManager() {
             )}
           </TableBody>
         </Table>
-      </div>
-      <div className="text-center text-sm text-gray-500  mt-5">
-        - - - Danh sách lô thành phẩm - - -
       </div>
     </>
   );
