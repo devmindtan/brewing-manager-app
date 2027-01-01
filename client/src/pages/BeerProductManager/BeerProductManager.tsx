@@ -11,9 +11,8 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Search } from "lucide-react";
+import { Search, Plus } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { FaPlus } from "react-icons/fa";
 import {
   type BeerProduct,
   getAllBeerProductsAPI,
@@ -93,7 +92,7 @@ export default function BeerProductManager() {
             title="Thêm nguyên liệu mới"
             className="flex items-center gap-2 px-4 py-2 bg-primary text-white hover:bg-primary/90 transition"
           >
-            <FaPlus />
+            <Plus className="size-4" />
             <span className="hidden sm:inline">Thêm</span>
           </Button>
         </div>

@@ -7,7 +7,6 @@ import IngredientDetailModal from "./IngredientDetailModal";
 import { getIngredientIcon, getBadgeClass } from "./IngredientUtils";
 import { AddNewIngredient } from "./AddNewIngredient";
 import { paginationIngredientAPI } from "../../services/pagination_API";
-import { FaAngleRight, FaAngleLeft, FaPlus } from "react-icons/fa";
 import { type Ingredient } from "../../services/CRUD/CRUD_API_Ingredient";
 import { ImportIngredient } from "./ImportIngredient/ImportIngredient";
 import { searchIngredientAPI } from "@/services/search_API";
@@ -23,7 +22,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Search } from "lucide-react";
+import { Search, ChevronRight, ChevronLeft, Plus } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 
@@ -180,7 +179,7 @@ export default function IngredientManager() {
             title="Thêm nguyên liệu mới"
             className="flex items-center gap-2 px-4 py-2 bg-primary text-white hover:bg-primary/90 transition"
           >
-            <FaPlus />
+            <Plus className="size-4" />
             <span className="hidden sm:inline">Thêm</span>
           </Button>
         </div>
@@ -285,7 +284,7 @@ export default function IngredientManager() {
                       title="Thêm nguyên liệu mới"
                       className=""
                     >
-                      <FaPlus />
+                      <Plus className="size-4" />
                       <span className="hidden sm:inline">Nhập kho</span>
                     </Button>
                   </TableCell>
@@ -308,7 +307,7 @@ export default function IngredientManager() {
             className="rounded-pill px-3 fw-semibold shadow-sm hover-shadow transition-all"
             style={{ minWidth: "80px" }}
           >
-            <FaAngleLeft className="me-1" />
+            <ChevronLeft className="size-4 me-1" />
             Trước
           </Button>
 
@@ -355,7 +354,7 @@ export default function IngredientManager() {
             className="rounded-pill px-3 fw-semibold shadow-sm hover-shadow transition-all"
             style={{ minWidth: "80px" }}
           >
-            Sau <FaAngleRight className="ms-1" />
+            Sau <ChevronRight className="size-4 ms-1" />
           </Button>
         </div>
       )}

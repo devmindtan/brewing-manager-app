@@ -3,7 +3,6 @@ import {
   getBatchByIdAPI,
 } from "../../services/CRUD/CRUD_API_Batch";
 import { useState, useEffect, useRef } from "react";
-import { FaAngleRight, FaAngleLeft, FaPlus } from "react-icons/fa";
 import BatchDetailModal from "./BatchDetailModal";
 import AddNewBatchModal from "./AddNewBatchModal";
 import { paginationBatchAPI } from "../../services/pagination_API";
@@ -18,7 +17,7 @@ import {
 } from "@/components/ui/table";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
-import { Search } from "lucide-react";
+import { Search, ChevronRight, ChevronLeft, Plus } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { searchBatchAPI } from "@/services/search_API";
@@ -165,7 +164,7 @@ export default function BatchManager() {
           title="Thêm nguyên liệu mới"
           className="flex items-center gap-2 px-4 py-2 bg-primary text-white hover:bg-primary/90 transition"
         >
-          <FaPlus />
+          <Plus className="size-4" />
           <span className="hidden sm:inline">Thêm</span>
         </Button>
       </div> */}
@@ -191,7 +190,7 @@ export default function BatchManager() {
             title="Thêm nguyên liệu mới"
             className="flex items-center gap-2 px-4 py-2 bg-primary text-white hover:bg-primary/90 transition"
           >
-            <FaPlus />
+            <Plus className="size-4" />
             <span className="hidden sm:inline">Thêm</span>
           </Button>
         </div>
@@ -279,7 +278,7 @@ export default function BatchManager() {
             className="rounded-pill px-3 fw-semibold shadow-sm hover-shadow transition-all"
             style={{ minWidth: "80px" }}
           >
-            <FaAngleLeft className="me-1" />
+            <ChevronLeft className="size-4 me-1" />
             Trước
           </Button>
 
@@ -326,7 +325,7 @@ export default function BatchManager() {
             className="rounded-pill px-3 fw-semibold shadow-sm hover-shadow transition-all"
             style={{ minWidth: "80px" }}
           >
-            Sau <FaAngleRight className="ms-1" />
+            Sau <ChevronRight className="size-4 ms-1" />
           </Button>
         </div>
       )}

@@ -10,11 +10,10 @@ import {
 } from "@/components/ui/table";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
-import { FaAngleLeft, FaAngleRight } from "react-icons/fa";
 import { paginationActivityLogAPI } from "@/services/pagination_API";
 import ActivityLogDetailModal from "./ActivityLogDetailModal";
 import { getActivityLogByIdAPI } from "../../services/CRUD/CRUD_API_ActivityLog";
-import { Search } from "lucide-react";
+import { Search, ChevronLeft, ChevronRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 export default function ActivityLogManager() {
   const [activityLogs, setActivityLogs] = useState<ActivityLog[]>([]);
@@ -184,7 +183,7 @@ export default function ActivityLogManager() {
             className="rounded-pill px-3 fw-semibold shadow-sm hover-shadow transition-all"
             style={{ minWidth: "80px" }}
           >
-            <FaAngleLeft className="me-1" />
+            <ChevronLeft className="size-4 me-1" />
             Trước
           </Button>
 
@@ -231,7 +230,7 @@ export default function ActivityLogManager() {
             className="rounded-pill px-3 fw-semibold shadow-sm hover-shadow transition-all"
             style={{ minWidth: "80px" }}
           >
-            Sau <FaAngleRight className="ms-1" />
+            Sau <ChevronRight className="size-4 ms-1" />
           </Button>
         </div>
       )}

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Plus, Trash2 } from "lucide-react";
 import type {
   RecipeStep,
   RecipeUpate,
@@ -33,7 +34,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { FaPlus, FaTrash } from "react-icons/fa";
 // import mammoth from "mammoth";
 // import TurndownService from "turndown";
 import { toast } from "sonner";
@@ -254,7 +254,7 @@ export default function UpdateRecipeModal({
                     });
                   }}
                 >
-                  <FaPlus /> Thêm nguyên liệu
+                  <Plus className="size-4" /> Thêm nguyên liệu
                 </Button>
               </div>
               <Separator className="my-1" />
@@ -523,7 +523,7 @@ export default function UpdateRecipeModal({
                   }
                 }}
               >
-                <FaPlus /> Thêm bước
+                <Plus className="size-4" /> Thêm bước
               </Button>
               <Button
                 variant="outline"
@@ -557,7 +557,7 @@ export default function UpdateRecipeModal({
                   }
                 }}
               >
-                <FaTrash className="mr-1" /> Xóa bước cuối
+                <Trash2 className="size-4 mr-1" /> Xóa bước cuối
               </Button>
             </div>
             {editForm.steps &&

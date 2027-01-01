@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Plus } from "lucide-react";
 import {
   createRecipeAPI,
   type RecipeStep,
@@ -34,7 +35,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { FaPlus } from "react-icons/fa";
 // import mammoth from "mammoth";
 // import TurndownService from "turndown";
 import { toast } from "sonner";
@@ -198,7 +198,7 @@ export default function AddNewRecipeModal({
                       })
                     }
                   >
-                    <FaPlus /> Thêm nguyên liệu
+                    <Plus className="size-4" /> Thêm nguyên liệu
                   </Button>
                 </div>
                 <Separator />
@@ -424,7 +424,7 @@ export default function AddNewRecipeModal({
                       });
                     }}
                   >
-                    <FaPlus /> Thêm bước
+                    <Plus className="size-4" /> Thêm bước
                   </Button>
                 </div>
                 {form.steps.map((p, idx) => (
