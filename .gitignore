@@ -1,0 +1,5 @@
+# Local tool environments (graphify, playwright)
+.tools/
+
+# graphify cache (graph.json / GRAPH_REPORT.md are kept)
+graphify-out/cache/
