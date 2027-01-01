@@ -3,3 +3,6 @@ node_modules
 .env
 
 /generated/prisma
+
+# Local Postgres data (npm run db:start)
+.pgdata/
