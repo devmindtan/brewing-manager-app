@@ -47,7 +47,7 @@ giống nhau ở các mục chỉ dọn code.
 
 ---
 
-## Giai đoạn 3 — Kiểm thử tự động 🟠
+## Giai đoạn 3 — Kiểm thử tự động 🟠 ✅ Đã làm (nhánh `test/automated-tests`)
 
 Hiện **không có test nào**; mọi kiểm tra đang làm bằng tay.
 

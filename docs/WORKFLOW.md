@@ -32,23 +32,25 @@ Khác: `npm run db:studio` (xem/sửa dữ liệu), `npm run db:reset` rồi `np
 1. **Hiểu trước khi sửa.** Tra đồ thị code trước khi đọc file:
    `.tools/graphify-venv/Scripts/graphify.exe query "<câu hỏi>"`, hoặc `... callers <Tên>`.
    Xác định tác vụ đụng tới module nào (mục 4) và ở cả server lẫn client hay không.
-2. **Tạo nhánh từ `develop`** (xem mục 5): `feature/<tên>`, `fix/<tên>` hoặc `refactor/<tên>`.
+2. **Tạo nhánh từ `develop`** (xem mục 6): `feature/<tên>`, `fix/<tên>` hoặc `refactor/<tên>`.
 3. **Lên kế hoạch ngắn** nếu tác vụ sửa từ 3 file trở lên: liệt kê file sẽ đổi, API có đổi
    không, database có đổi không.
 4. **Viết code theo quy ước ở mục 4.** Không trộn tái cấu trúc với thay đổi tính năng trong
    cùng một commit.
 5. **Nếu đổi database:** sửa `server/prisma/schema.prisma` → `npm --prefix server run db:migrate:dev -- --name <ten_ngan>`
    → commit cả thư mục migration mới. Không sửa migration đã commit.
-6. **Kiểm tra (bắt buộc):** `npm run check` phải qua (typecheck server + client, lint, build client).
-7. **Chạy thử thật:** gọi API đã đổi, và nếu đổi giao diện thì mở trình duyệt thử đúng luồng đó
-   (skill `webapp-testing` dùng Playwright để tự động hoá). Thử cả trường hợp lỗi (dữ liệu sai).
+6. **Kiểm tra (bắt buộc):** `npm run check` (typecheck, lint, build) và `npm test` (test server) phải qua.
+   Sửa logic server thì thêm/sửa test trong `server/tests/`.
+7. **Chạy thử thật:** gọi API đã đổi; đổi giao diện thì chạy `npm run e2e` (cần db + server + client
+   đang chạy) và thêm test vào `client/e2e/` cho luồng mới. Thử cả trường hợp lỗi (dữ liệu sai).
 8. **Cập nhật đồ thị:** `npm run graph`.
-9. **Commit và push** theo mục 5.
+9. **Commit và push** theo mục 6.
 10. **Pull request** vào `develop`, tự review (`/code-review`) trước khi merge.
 
 ### Định nghĩa "xong"
 
-- [ ] `npm run check` qua, không thêm lỗi lint mới
+- [ ] `npm run check` và `npm test` qua, không thêm lỗi lint mới
+- [ ] Logic mới có test (server: `server/tests/`, giao diện: `client/e2e/`)
 - [ ] Đã chạy thử luồng thay đổi trên database local, kể cả trường hợp lỗi
 - [ ] Đổi schema thì có migration đi kèm
 - [ ] Không commit `.env`, `server/.pgdata/`, `.tools/`
@@ -102,7 +104,17 @@ trang đăng nhập khi gặp 401), không `import axios` trực tiếp; thông 
 lấy thông điệp lỗi từ `error.response?.data?.message`; kiểu dữ liệu khai báo trong file service
 của module.
 
-## 5. Git: nhánh, commit và push
+## 5. Kiểm thử tự động
+
+| Lệnh | Chạy gì | Cần gì |
+|---|---|---|
+| `npm test` | Vitest + Supertest gọi thẳng Express app (`server/tests/`) | Postgres local đang chạy (`npm run db:start`). Tự tạo và làm trống database riêng `brewing_manager_test`, không đụng dữ liệu dev |
+| `npm run e2e` | Playwright trên trình duyệt thật (`client/e2e/`) | db + `dev:server` + `dev:client` đang chạy, đã `db:setup` (tài khoản admin / admin123) |
+
+CI (`.github/workflows/ci.yml`) chạy cả ba việc (check, test server, e2e) cho mỗi PR vào
+`develop`/`main`, dùng Postgres của GitHub Actions. PR chỉ merge khi CI xanh.
+
+## 6. Git: nhánh, commit và push
 
 ### Mô hình nhánh
 
@@ -149,7 +161,7 @@ Phát hành: mở PR `develop` → `main`.
 - Đổi schema thì migration nằm cùng commit với schema.
 - `npm run check` phải qua trước mỗi lần push.
 
-## 6. Công cụ
+## 7. Công cụ
 
 | Công cụ | Dùng khi | Lệnh |
 |---|---|---|

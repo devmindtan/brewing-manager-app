@@ -9,13 +9,13 @@ Mọi tác vụ theo **docs/WORKFLOW.md** (cài đặt, các bước làm, quy �
 Việc dọn dẹp / nâng cấp đã lên kế hoạch nằm ở **docs/UPGRADE_PLAN.md** (làm theo thứ tự ở cuối file).
 Tóm tắt:
 - Tra graphify trước khi đọc file. Tách nhánh `feature/` `fix/` `refactor/` từ `develop`, PR vào `develop`;
-  không commit/push thẳng lên `main` hay `develop`. Commit tiếng Việt theo mục 5 của WORKFLOW.md.
+  không commit/push thẳng lên `main` hay `develop`. Commit tiếng Việt theo mục 6 của WORKFLOW.md.
   Làm xong một tác vụ (đã qua `npm run check` và chạy thử) thì tự commit và push nhánh, không cần hỏi.
   Vẫn không push thẳng lên `main`/`develop`, không `push --force`.
 - Server: dùng `prisma` từ `server/lib/prisma.ts`, lỗi controller qua `sendError` (`server/lib/http.ts`),
   router `export default` và gắn một lần trong `server/app.ts`.
 - Đổi schema → tạo migration bằng `db:migrate:dev`, không sửa migration cũ.
-- Trước khi báo xong: `npm run check` qua **và** đã chạy thử luồng trên database local.
+- Trước khi báo xong: `npm run check` và `npm test` qua **và** đã chạy thử luồng trên database local (`npm run e2e` nếu đổi giao diện).
 - Không commit `server/build/` mới sinh (`npm run check` không ghi vào đó), `.env`, `server/.pgdata/`, `.tools/`.
 - Cần database: `npm run db:start` (chạy nền) rồi `npm run db:setup`. Tài khoản seed: admin / admin123.
 
