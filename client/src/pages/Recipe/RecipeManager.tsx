@@ -172,7 +172,7 @@ export default function RecipeManager() {
                     {i.description}
                   </TableCell>
                   <TableCell className="whitespace-normal break-words px-4 py-3">
-                    {i.notes}
+                    {i.note}
                   </TableCell>
                   <TableCell>
                     {i.createdAt &&

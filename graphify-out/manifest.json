@@ -438,9 +438,9 @@
     "semantic_hash": ""
   },
   "client/src/pages/Recipe/AddNewRecipeModal.tsx": {
-    "mtime": 1798786300.3117063,
-    "seen": 1798786481.915956,
-    "ast_hash": "be20263885c4cc3087ac1efc95d34f5f",
+    "mtime": 1798787304.438187,
+    "seen": 1798787571.7976396,
+    "ast_hash": "0681ca1e1fdebb38e0d1f6df4aadd967",
     "semantic_hash": ""
   },
   "client/src/pages/Recipe/IngredientDetailModalFromRecipe.tsx": {
@@ -456,21 +456,21 @@
     "semantic_hash": ""
   },
   "client/src/pages/Recipe/RecipeDetailModal.tsx": {
-    "mtime": 1798786300.312706,
-    "seen": 1798786481.9159596,
-    "ast_hash": "ecad26eef5f8e2b088aa43a3f4213310",
+    "mtime": 1798787266.639976,
+    "seen": 1798787571.7976465,
+    "ast_hash": "cacfae379a431ef014592c5e254e5317",
     "semantic_hash": ""
   },
   "client/src/pages/Recipe/RecipeManager.tsx": {
-    "mtime": 1798786300.312706,
-    "seen": 1798786481.9159606,
-    "ast_hash": "43ddb8422d120f5c5700e1238097475d",
+    "mtime": 1798787266.6004791,
+    "seen": 1798787571.797654,
+    "ast_hash": "e5dd9f8b9ad822e33eea3fd0bd7028cc",
     "semantic_hash": ""
   },
   "client/src/pages/Recipe/UpdateRecipeModal.tsx": {
-    "mtime": 1798786300.3132067,
-    "seen": 1798786481.9159617,
-    "ast_hash": "74e12ab0835350c1b371b8e26258612b",
+    "mtime": 1798787304.386691,
+    "seen": 1798787571.7976584,
+    "ast_hash": "d0af62ada7f7964dac3a649cc90fb423",
     "semantic_hash": ""
   },
   "client/src/pages/SettingManager.tsx": {
@@ -564,9 +564,9 @@
     "semantic_hash": ""
   },
   "client/src/services/CRUD/CRUD_API_Recipe.tsx": {
-    "mtime": 1798783046.1213186,
-    "seen": 1798783137.6879232,
-    "ast_hash": "2b0d72a2a31c053f4d68d32ceb86cf07",
+    "mtime": 1798787304.3241935,
+    "seen": 1798787571.797696,
+    "ast_hash": "dfeb7e65b349740781993bd9090f543d",
     "semantic_hash": ""
   },
   "client/src/services/CRUD/CRUD_API_Supplier.tsx": {
@@ -780,9 +780,9 @@
     "semantic_hash": ""
   },
   "server/package.json": {
-    "mtime": 1798783974.2127805,
-    "seen": 1798784158.2520206,
-    "ast_hash": "c1dab532778b3bdb390ac1252e7b915a",
+    "mtime": 1798786937.6234837,
+    "seen": 1798787571.7978086,
+    "ast_hash": "a034cb9404ed3f9e191ac318264f6cbb",
     "semantic_hash": ""
   },
   "server/routes/api_activity_log.ts": {
@@ -882,9 +882,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1798784141.2069488,
-    "seen": 1798784158.2520838,
-    "ast_hash": "9867a483017b79a77f92d42324ab49b2",
+    "mtime": 1798786964.2267962,
+    "seen": 1798787571.7979522,
+    "ast_hash": "b933354cb5d143729eadb7c70a1b30c0",
     "semantic_hash": ""
   },
   "client/README.md": {
@@ -1026,15 +1026,15 @@
     "semantic_hash": ""
   },
   "docs/WORKFLOW.md": {
-    "mtime": 1798786477.1556523,
-    "seen": 1798786481.9161105,
-    "ast_hash": "be93eff3dc4ff208e10c266e59310f3b",
+    "mtime": 1798786974.0821,
+    "seen": 1798787571.797963,
+    "ast_hash": "cd3f6fa0dc0ee236eacb6a7980c6db7f",
     "semantic_hash": ""
   },
   "docs/UPGRADE_PLAN.md": {
-    "mtime": 1798786477.6431336,
-    "seen": 1798786481.9161096,
-    "ast_hash": "af997e19104797eb277dab35d15ddcea",
+    "mtime": 1798787568.303095,
+    "seen": 1798787571.7979605,
+    "ast_hash": "37cb1f9e05241de08d91efacf97b5d39",
     "semantic_hash": ""
   },
   "client/src/lib/api.ts": {
@@ -1098,9 +1098,9 @@
     "semantic_hash": ""
   },
   "server/services/crud/CRUD_batch_service.ts": {
-    "mtime": 1798779876.5395634,
-    "seen": 1798783137.6880064,
-    "ast_hash": "f272b08245926710c9158cf22ac39707",
+    "mtime": 1798787159.5275755,
+    "seen": 1798787571.7978654,
+    "ast_hash": "72c7dc8372c5050992ef831840bf5026",
     "semantic_hash": ""
   },
   "server/services/crud/CRUD_beerProduct_service.ts": {
@@ -1367,6 +1367,60 @@
     "ast_hash": "5717c4a920de87d7839ff36422588717",
     "semantic_hash": ""
   },
+  "client/e2e/recipe.spec.ts": {
+    "mtime": 1798787430.2813375,
+    "seen": 1798787571.7974222,
+    "ast_hash": "5ae3b5fc27a38fbdc0e4e58177e85296",
+    "semantic_hash": ""
+  },
+  "client/src/pages/Recipe/RecipeFormBody.tsx": {
+    "mtime": 1798787316.6812615,
+    "seen": 1798787571.797649,
+    "ast_hash": "9204e55a08e042ad407935d985a3f7a9",
+    "semantic_hash": ""
+  },
+  "client/src/pages/Recipe/RecipeIngredientsEditor.tsx": {
+    "mtime": 1798787242.4446301,
+    "seen": 1798787571.7976513,
+    "ast_hash": "3bd9ee2859df46d86b230508eb0414b8",
+    "semantic_hash": ""
+  },
+  "client/src/pages/Recipe/RecipeStepsEditor.tsx": {
+    "mtime": 1798787316.6932604,
+    "seen": 1798787571.7976558,
+    "ast_hash": "81dae84a1dff273e3d232fca913ea10f",
+    "semantic_hash": ""
+  },
+  "client/src/pages/Recipe/recipeForm.ts": {
+    "mtime": 1798787242.48313,
+    "seen": 1798787571.7976606,
+    "ast_hash": "c12ee7a3eeed2ebbd367c5d4eb41ac9f",
+    "semantic_hash": ""
+  },
+  "server/services/crud/batch/create.ts": {
+    "mtime": 1798787106.0673947,
+    "seen": 1798787571.7978835,
+    "ast_hash": "17f09015cf1de7f628095c18e468f76a",
+    "semantic_hash": ""
+  },
+  "server/services/crud/batch/include.ts": {
+    "mtime": 1798787106.0458958,
+    "seen": 1798787571.7978854,
+    "ast_hash": "eac73c1d273cc5465a462cce7bdc1daf",
+    "semantic_hash": ""
+  },
+  "server/services/crud/batch/status.ts": {
+    "mtime": 1798787106.0268955,
+    "seen": 1798787571.7978878,
+    "ast_hash": "35c3a31bd0ca6f1d3f7229486abb79bd",
+    "semantic_hash": ""
+  },
+  "server/tests/batch.test.ts": {
+    "mtime": 1798787072.1905267,
+    "seen": 1798787571.7979174,
+    "ast_hash": "8f793080c37f6ebd9addd481721e6b6d",
+    "semantic_hash": ""
+  },
   "client/package-lock.json": {
     "mtime": 1798785772.0500066,
     "seen": 1798786481.9161117,
@@ -1374,9 +1428,9 @@
     "semantic_hash": ""
   },
   "server/package-lock.json": {
-    "mtime": 1798783683.5121646,
-    "seen": 1798784158.2520905,
-    "ast_hash": "bc7f789358f15b6fe14e5fe534fcfd64",
+    "mtime": 1798786757.4815612,
+    "seen": 1798787571.7979677,
+    "ast_hash": "4bbf5f7225731491c20092dcf9334250",
     "semantic_hash": ""
   }
 }

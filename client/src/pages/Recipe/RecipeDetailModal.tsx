@@ -195,7 +195,7 @@ export default function RecipeDetailModal({
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Ghi chú</p>
-                <p className="text-base">{selectedRecipe?.notes}</p>
+                <p className="text-base">{selectedRecipe?.note}</p>
               </div>
               <div className="col-span-full">
                 <p className="text-sm text-muted-foreground">

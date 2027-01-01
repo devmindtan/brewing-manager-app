@@ -10,8 +10,8 @@ export interface RecipeIngredient {
 }
 
 export interface RecipeIngredientInput {
-  ingredientId: string;
-  amountNeeded: string;
+  ingredientId: string | number;
+  amountNeeded: string | number;
 }
 
 export interface RecipeIngredientUpdate {
@@ -37,7 +37,7 @@ export interface Recipe {
   name: string;
   recipeIngredients: RecipeIngredientInput[];
   description?: string;
-  notes?: string;
+  note?: string;
   instructions?: string;
   createdAt: string;
   updatedAt?: string;
@@ -51,7 +51,7 @@ export interface RecipeUpate {
   name: string;
   recipeIngredients: RecipeIngredientUpdate[];
   description?: string;
-  notes?: string;
+  note?: string;
   instructions?: string;
   createdAt: string;
   steps: RecipeStep[];

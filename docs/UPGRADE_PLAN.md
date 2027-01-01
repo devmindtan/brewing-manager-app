@@ -66,7 +66,7 @@ Hiện **không có test nào**; mọi kiểm tra đang làm bằng tay.
 | 4.1 ✅ | 0 trang có trạng thái đang tải; bảng trống và đang tải trông giống nhau. | Skeleton khi tải, thông báo rõ khi trống / khi lỗi. |
 | 4.2 ✅ | Mỗi trang tự `useEffect` + `useState` để gọi API; 6 cảnh báo `exhaustive-deps`; không có cache. | Dùng TanStack Query: tự cache, tự tải lại sau khi thêm/sửa, hết cảnh báo deps. |
 | 4.3 ✅ | Thẻ "Áp suất" và "pH" ở trang Thống kê mẻ luôn trống (chưa có cảm biến). | Ẩn cho đến khi có dữ liệu, hoặc hiện "Chưa kết nối cảm biến". |
-| 4.4 🔄 | File quá dài: `CRUD_batch_service.ts` 693 dòng, `UpdateRecipeModal.tsx` 608, `DashboardBatchManager.tsx` 469. | Tách theo trách nhiệm (form, bảng, biểu đồ, truy vấn) khi sửa tới từng file, không tách đồng loạt. |
+| 4.4 ✅ | File quá dài: `CRUD_batch_service.ts` 693 dòng, `UpdateRecipeModal.tsx` 608, `DashboardBatchManager.tsx` 469. | Tách theo trách nhiệm (form, bảng, biểu đồ, truy vấn) khi sửa tới từng file, không tách đồng loạt. |
 | 4.5 ✅ | Nhiệt độ ESP32 giữ "giá trị mới nhất" trong biến RAM của server (mất khi khởi động lại). | Đọc bản ghi mới nhất từ bảng `TemperatureLog`; cân nhắc đẩy thời gian thực (SSE) cho trang thống kê. |
 | 4.6 ✅ | Giao diện dùng mặc định của shadcn, chưa có bản sắc riêng. | Thiết kế lại theo hướng người dùng chọn (skill `frontend-design`), làm sau cùng khi dữ liệu và luồng đã ổn định. |
 
@@ -78,7 +78,15 @@ Kết quả giai đoạn 4:
   `batch_page` với trang Mẻ; API tìm kiếm trả về mọi bản ghi kể cả không khớp.
 - 4.3: thẻ "Cảm biến khác" ghi rõ "Chưa kết nối cảm biến" cho áp suất và pH.
 - 4.4: đã tách `DashboardBatchManager.tsx` (469 dòng) thành TemperatureCard, SensorPendingCard,
-  MonthlyBatchStats. `CRUD_batch_service.ts`, `UpdateRecipeModal.tsx` tách khi sửa tới.
+  MonthlyBatchStats. Hai file còn lại: xem dòng 4.4 bên dưới.
+- 4.4 (nhánh `refactor/split-large-files`): `CRUD_batch_service.ts` 693 → 314 dòng; tách ra
+  `batch/status.ts` (trạng thái mẻ), `batch/create.ts` (mã mẻ, lịch các bước, trừ kho), `batch/include.ts`
+  (include dùng chung, đánh dấu công thức đã xoá). Viết 9 test chốt hành vi trước khi tách.
+  `UpdateRecipeModal.tsx` + `AddNewRecipeModal.tsx` 1077 → 229 dòng, dùng chung `RecipeFormBody`,
+  `RecipeIngredientsEditor`, `RecipeStepsEditor`, `recipeForm.ts`. Sửa kèm: ghi chú công thức không
+  hiện ở danh sách / chi tiết và không lưu khi sửa (client dùng `notes`, DB là `note`); số thứ tự bước
+  tự tăng nên không trùng; một nguyên liệu không chọn được hai lần; thêm công thức báo lỗi server
+  thay vì lỗi không bắt. Test e2e mới cho luồng thêm → sửa công thức.
 - 4.5: mọi số đo lưu vào `TemperatureLog` (`batchId` cho phép trống, migration
   `temperature_log_optional_batch`); ESP32 gửi thêm `&batchId=` để gắn vào mẻ. Biểu đồ trước đây
   luôn lấy mẻ số 1, nay có ô chọn mẻ. Chưa làm SSE: tải lại 10 giây là đủ cho nhiệt độ nước.
