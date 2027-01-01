@@ -118,6 +118,21 @@ Quy tắc:
 - Thông báo bằng `toast` (sonner); lấy thông điệp lỗi từ `error.response?.data?.message`;
   kiểu dữ liệu khai báo trong file service của module.
 
+Giao diện: tối giản kiểu doanh nghiệp, chức năng trước trang trí.
+- **Màu:** chỉ dùng token trong `src/index.css` (`bg-card`, `text-muted-foreground`, `border`,
+  `text-success` / `text-warning` / `text-destructive` / `text-info` và bản `-soft`). Không viết
+  màu cứng kiểu `text-gray-500`, `bg-blue-600`. Màu nhấn (`primary`, xanh hoa bia) chỉ cho nút
+  chính, mục đang chọn, focus. Màu trạng thái chỉ khi mang nghĩa.
+- **Đầu trang:** `<h1 className="text-xl font-semibold">` + một dòng mô tả `text-muted-foreground`
+  bên trái; ô tìm kiếm và nút chính bên phải. Không dấu ":" sau tiêu đề, không `Separator`.
+- **Bảng:** khung `mt-4 overflow-hidden rounded-md border bg-card`; cột số căn phải
+  (`text-right`) và định dạng bằng `formatNumber` / `formatMoney`; trạng thái dùng `<StatusTag>`
+  với tông từ `src/lib/status.ts`; nút trên dòng là `variant="ghost" size="sm"`.
+- **Nút:** nút chính ghi đúng việc nó làm ("Thêm mẻ", "Lưu thay đổi"). Xoá / huỷ mở hộp xác nhận
+  là nút viền chữ đỏ; chỉ nút xác nhận cuối mới đỏ đặc. Không emoji trên nút và nhãn.
+- **Biểu đồ:** đếm theo ngày / tháng dùng biểu đồ cột; chuỗi đo liên tục (nhiệt độ) dùng vùng / đường.
+- Chữ: IBM Plex Sans (đóng gói qua `@fontsource`, không cần mạng), cỡ gốc 15px.
+
 ## 5. Kiểm thử tự động
 
 | Lệnh | Chạy gì | Cần gì |

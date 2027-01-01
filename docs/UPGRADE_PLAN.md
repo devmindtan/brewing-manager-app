@@ -59,7 +59,7 @@ Hiện **không có test nào**; mọi kiểm tra đang làm bằng tay.
 
 ---
 
-## Giai đoạn 4 — Nâng cấp trải nghiệm 🟢 ✅ Đã làm 4.1–4.5 (nhánh `feature/ux-upgrade`), 4.6 chờ chọn hướng
+## Giai đoạn 4 — Nâng cấp trải nghiệm 🟢 ✅ Đã làm 4.1–4.6 (nhánh `feature/ux-upgrade`, `feature/ui-redesign`)
 
 | # | Vấn đề (bằng chứng) | Việc cần làm |
 |---|---|---|
@@ -68,7 +68,7 @@ Hiện **không có test nào**; mọi kiểm tra đang làm bằng tay.
 | 4.3 ✅ | Thẻ "Áp suất" và "pH" ở trang Thống kê mẻ luôn trống (chưa có cảm biến). | Ẩn cho đến khi có dữ liệu, hoặc hiện "Chưa kết nối cảm biến". |
 | 4.4 🔄 | File quá dài: `CRUD_batch_service.ts` 693 dòng, `UpdateRecipeModal.tsx` 608, `DashboardBatchManager.tsx` 469. | Tách theo trách nhiệm (form, bảng, biểu đồ, truy vấn) khi sửa tới từng file, không tách đồng loạt. |
 | 4.5 ✅ | Nhiệt độ ESP32 giữ "giá trị mới nhất" trong biến RAM của server (mất khi khởi động lại). | Đọc bản ghi mới nhất từ bảng `TemperatureLog`; cân nhắc đẩy thời gian thực (SSE) cho trang thống kê. |
-| 4.6 | Giao diện dùng mặc định của shadcn, chưa có bản sắc riêng. | Thiết kế lại theo hướng người dùng chọn (skill `frontend-design`), làm sau cùng khi dữ liệu và luồng đã ổn định. |
+| 4.6 ✅ | Giao diện dùng mặc định của shadcn, chưa có bản sắc riêng. | Thiết kế lại theo hướng người dùng chọn (skill `frontend-design`), làm sau cùng khi dữ liệu và luồng đã ổn định. |
 
 Kết quả giai đoạn 4:
 - 4.1, 4.2: 9 trang đọc dữ liệu bằng TanStack Query (`usePagedList`, `useList`, `useQuery`); mọi bảng
@@ -82,6 +82,13 @@ Kết quả giai đoạn 4:
 - 4.5: mọi số đo lưu vào `TemperatureLog` (`batchId` cho phép trống, migration
   `temperature_log_optional_batch`); ESP32 gửi thêm `&batchId=` để gắn vào mẻ. Biểu đồ trước đây
   luôn lấy mẻ số 1, nay có ô chọn mẻ. Chưa làm SSE: tải lại 10 giây là đủ cho nhiệt độ nước.
+- 4.6 (nhánh `feature/ui-redesign`): tối giản kiểu doanh nghiệp theo yêu cầu. Bộ token màu (một màu
+  nhấn xanh hoa bia, màu trạng thái chỉ khi mang nghĩa), IBM Plex Sans, bảng dày dòng căn phải cột
+  số, `StatusTag` cho trạng thái mẻ / tồn kho / thao tác nhật ký, dải chỉ số ở trang Tổng quan,
+  biểu đồ cột cho số đếm. Bỏ emoji, nút màu đặc, dòng trang trí, ô "Chọn workspace" mẫu (Acme).
+  Sửa kèm: đăng nhập bằng Enter, không lưu token rỗng khi sai mật khẩu, báo lỗi tại chỗ; nhật ký
+  hiện mô tả và tên bảng tiếng Việt; biểu đồ theo ngày cộng dồn các mẻ cùng ngày; trả lại viền
+  focus cho menu tài khoản. Quy chuẩn ghi ở WORKFLOW.md mục 4.
 
 ---
 
