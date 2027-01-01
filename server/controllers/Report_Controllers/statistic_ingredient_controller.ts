@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import {
   getTotalIngredients,
   getIngredientStockStatus,
-} from "../../prisma/Report_Services/statistic_ingredient_report";
+} from "../../services/report/statistic_ingredient_report";
 
 const handleGetTotalIngredients = async (req: Request, res: Response) => {
   try {

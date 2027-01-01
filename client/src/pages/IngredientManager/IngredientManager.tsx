@@ -129,7 +129,7 @@ export default function IngredientManager() {
       const res = await searchIngredientAPI(query);
       setIngredients(res);
     } catch (err) {
-      console.log("Lỗi tìm kiếm", err);
+      console.error("Lỗi tìm kiếm", err);
       toast.error("Lỗi tìm kiếm");
     }
   };

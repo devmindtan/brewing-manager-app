@@ -1,5 +1,5 @@
 import express from "express";
-import { verifySuperAdmin } from "../middlewares/verifySuperAdmin ";
+import { verifySuperAdmin } from "../middlewares/verifySuperAdmin";
 import {
   handleCreateNewUser,
   handleUserLogin,

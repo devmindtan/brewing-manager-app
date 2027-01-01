@@ -1,4 +1,4 @@
-import { getAllTemps, postTempFromESP32 } from "./../prisma/test";
+import { getAllTemps, postTempFromESP32 } from "../services/temperatureService";
 import { Request, Response } from "express";
 
 let lastTemperature: string | null = null;
@@ -7,7 +7,6 @@ const getTempFromESP32 = async (req: Request, res: Response) => {
     const temp = req.query.temp as string | undefined;
     if (temp) {
       lastTemperature = temp;
-      console.log(`Received temperature: ${temp} °C`);
       res.json({ success: true, temperature: temp, message: "Thành công" });
     } else {
       res.status(400).json({

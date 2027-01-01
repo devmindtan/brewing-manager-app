@@ -47,7 +47,6 @@ export default function UserDetailModal({
       toast.error(data.message);
       return;
     }
-    console.log(data.data);
     if (data.data) {
       toast.success("Thành công");
     }

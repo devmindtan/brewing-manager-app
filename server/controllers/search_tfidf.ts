@@ -1,8 +1,8 @@
 import { Request, Response } from "express";
 import { computeTfIdf } from "../services/tfidfService";
-import { getAllIngredients } from "../prisma/CRUD_Services/CRUD_ingredient_service";
-import { getAllBatches } from "../prisma/CRUD_Services/CRUD_batch_service";
-import { getAllRecipes } from "../prisma/CRUD_Services/CRUD_recipe_service";
+import { getAllIngredients } from "../services/crud/CRUD_ingredient_service";
+import { getAllBatches } from "../services/crud/CRUD_batch_service";
+import { getAllRecipes } from "../services/crud/CRUD_recipe_service";
 
 export const searchIngredient = async (req: Request, res: Response) => {
   const query = req.body.query;

@@ -6,7 +6,7 @@ import {
   endOfMonth,
   endOfYear,
 } from "date-fns";
-import { getBatchStatus } from "../CRUD_Services/CRUD_batch_service";
+import { getBatchStatus } from "../crud/CRUD_batch_service";
 import { prisma } from "../../lib/prisma";
 
 const getTotalBaches = async (): Promise<{

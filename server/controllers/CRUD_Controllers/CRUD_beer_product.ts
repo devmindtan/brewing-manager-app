@@ -8,7 +8,7 @@ import {
   getAllBeerProducts,
   getBeerProductById,
   updateBeerProductById,
-} from "../../prisma/CRUD_Services/CRUD_beerProduct_service";
+} from "../../services/crud/CRUD_beerProduct_service";
 
 import { beerProductSchema } from "../../middlewares/schema";
 

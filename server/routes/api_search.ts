@@ -5,7 +5,7 @@ import {
   searchIngredient,
   searchBatch,
   searchRecipe,
-} from "../controllers/search_IF-IDF";
+} from "../controllers/search_tfidf";
 router.post(
   "/search-ingredient",
   searchIngredient

@@ -68,7 +68,6 @@ export function AddNewType({
 
   const handleDeleteTypeAPI = async (id: number) => {
     const response = await deleteTypeAPI(id);
-    console.log(response);
     const errorMessage = response.message;
     if (response.data == null) {
       toast.error(`${errorMessage}`);

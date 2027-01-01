@@ -23,7 +23,7 @@ export default function LoginPage() {
       }
       navigate("/"); // Chuyển sang trang chính
     } catch (err) {
-      console.log("Sai tài khoản hoặc mật khẩu", err);
+      console.error("Sai tài khoản hoặc mật khẩu", err);
       toast.error(res.message);
     }
   };

@@ -4,7 +4,7 @@ import {
   getAllTypes,
   createType,
   deleteType,
-} from "../../prisma/CRUD_Services/CRUD_ingredient_service";
+} from "../../services/crud/CRUD_ingredient_service";
 import { typeSchema } from "../../middlewares/schema";
 
 const handleGetAllTypes = async (req: Request, res: Response) => {

@@ -38,7 +38,7 @@ import {
   getBatchSummaryByDateRangeAPI,
   getTotalBatchesByTimeAPI,
 } from "@/services/statistic_report/statistic_batch_API";
-import { getAllTempsAPI, type TemperatureLog } from "@/services/test/test_API";
+import { getAllTempsAPI, type TemperatureLog } from "@/services/temperature_API";
 
 
 const chartConfig = {

@@ -14,7 +14,7 @@ import sendEmailRouter from "./routes/api_send_email";
 import supplierRouter from "./routes/api_supplier";
 import beerProductRouter from "./routes/api_beer_product";
 import productRouter from "./routes/api_product";
-import temperatureRouter from "./routes/test/test_api";
+import temperatureRouter from "./routes/api_temperature";
 
 export const app = express();
 

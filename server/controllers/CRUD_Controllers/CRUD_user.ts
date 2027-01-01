@@ -8,7 +8,7 @@ import {
   getUserById,
   updateUserById,
   deleteUserById,
-} from "../../prisma/CRUD_Services/CRUD_user_service";
+} from "../../services/crud/CRUD_user_service";
 import { userSchema } from "../../middlewares/schema";
 
 const handleCreateNewUser = async (req: Request, res: Response) => {

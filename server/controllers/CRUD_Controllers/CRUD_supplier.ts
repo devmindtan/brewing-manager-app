@@ -6,7 +6,7 @@ import {
   getAllSuppliers,
   getSupplierById,
   updateSupplierById,
-} from "../../prisma/CRUD_Services/CRUD_supplier_service";
+} from "../../services/crud/CRUD_supplier_service";
 import { supplierSchema } from "../../middlewares/schema";
 
 const handleCreateNewSupplier = async (req: Request, res: Response) => {

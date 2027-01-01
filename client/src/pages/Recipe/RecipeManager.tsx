@@ -124,7 +124,7 @@ export default function RecipeManager() {
       const res = await searchRecipeAPI(query);
       setRecipes(res);
     } catch (err) {
-      console.log("Lỗi tìm kiếm", err);
+      console.error("Lỗi tìm kiếm", err);
       toast.error("Lỗi tìm kiếm");
     }
   };

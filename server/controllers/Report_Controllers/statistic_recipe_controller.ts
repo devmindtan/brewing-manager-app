@@ -3,7 +3,7 @@ import {
   getTotalRecipes,
   getTop5RecipesMostUsed,
   getTop5RecipesRecentlyUpdated,
-} from "../../prisma/Report_Services/statistic_recipe_report";
+} from "../../services/report/statistic_recipe_report";
 
 const handleGetTotalRecipes = async (req: Request, res: Response) => {
   try {

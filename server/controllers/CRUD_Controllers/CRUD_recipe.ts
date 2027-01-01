@@ -1,15 +1,16 @@
+import { formatVNDateTime } from "../../lib/format";
 import { currentUserId } from "../../middlewares/verifyToken";
 import { Request, Response } from "express";
 import { Ingredient } from "@prisma/client";
 import { compareAndLogChanges } from "../../services/logActivityService";
-import { logActivity } from "../../prisma/logActivity";
+import { logActivity } from "../../services/logActivity";
 import {
   getAllRecipes,
   createRecipe,
   getRecipeById,
   deleteRecipeById,
   updateRecipeById,
-} from "../../prisma/CRUD_Services/CRUD_recipe_service";
+} from "../../services/crud/CRUD_recipe_service";
 import { recipeSchema, recipeUpdateSchema } from "../../middlewares/schema";
 const handleGetAllRecipes = async (req: Request, res: Response) => {
   try {
@@ -57,15 +58,7 @@ const handleCreateRecipe = async (req: Request, res: Response) => {
     res.status(200).json(handle);
 
     // ✅ Sau đó ghi log (không block response)
-    const logCreatedAt = new Date(data.createdAt).toLocaleString("vi-VN", {
-      timeZone: "Asia/Ho_Chi_Minh",
-      hour12: false,
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+    const logCreatedAt = formatVNDateTime(data.createdAt);
 
     await logActivity(
       "create",
@@ -135,15 +128,7 @@ const handleUpdateRecipeById = async (req: Request, res: Response) => {
 const handleDeleteRecipeById = async (req: Request, res: Response) => {
   try {
     const id = Number(req.params.id);
-    const logDeleteDate = new Date().toLocaleString("vi-VN", {
-      timeZone: "Asia/Ho_Chi_Minh",
-      hour12: false,
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+    const logDeleteDate = formatVNDateTime();
     const deleted = await deleteRecipeById(id);
     res.status(200).json(deleted);
     const data = deleted.data;

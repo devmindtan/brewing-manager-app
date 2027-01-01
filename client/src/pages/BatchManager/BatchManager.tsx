@@ -123,7 +123,7 @@ export default function BatchManager() {
       const res = await searchBatchAPI(query);
       setBatches(res);
     } catch (err) {
-      console.log("Lỗi tìm kiếm", err);
+      console.error("Lỗi tìm kiếm", err);
       toast.error("Lỗi tìm kiếm");
     }
   };

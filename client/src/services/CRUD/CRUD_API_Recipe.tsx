@@ -80,7 +80,6 @@ export const updateRecipeByIdAPI = async (
   updatedData: Partial<RecipeUpate>
 ) => {
   const res = await api.put(`/api/recipe/${id}`, updatedData);
-  console.log(res.data);
   return res.data;
 };
 

@@ -1,7 +1,8 @@
+import { formatVNDateTime } from "../../lib/format";
 import { currentUserId } from "../../middlewares/verifyToken";
 import { Request, Response } from "express";
-import { importIngredient } from "../../prisma/CRUD_Services/CRUD_ingredientImport_service";
-import { logActivity } from "../../prisma/logActivity";
+import { importIngredient } from "../../services/crud/CRUD_ingredientImport_service";
+import { logActivity } from "../../services/logActivity";
 import { ingredientImportSchema } from "../../middlewares/schema";
 
 const handleImportIngredientById = async (req: Request, res: Response) => {
@@ -18,15 +19,7 @@ const handleImportIngredientById = async (req: Request, res: Response) => {
 
     res.status(200).json(handle);
     const data = handle.data;
-    const logLastImportDate = new Date(data.updatedAt).toLocaleString("vi-VN", {
-      timeZone: "Asia/Ho_Chi_Minh",
-      hour12: false,
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+    const logLastImportDate = formatVNDateTime(data.updatedAt);
 
     await logActivity(
       "create",

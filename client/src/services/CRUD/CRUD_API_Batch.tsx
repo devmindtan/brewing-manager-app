@@ -94,7 +94,6 @@ export const getBatchStepByIdAPI = async (id: number) => {
 
 export const createBatchAPI = async (data: BatchInput) => {
   const res = await api.post(`/api/batch`, data);
-  console.log(res.data);
   return res.data;
 };
 

@@ -6,7 +6,7 @@ import {
   getAllProducts,
   getProductById,
   updateProductById,
-} from "../../prisma/CRUD_Services/CRUD_product_service";
+} from "../../services/crud/CRUD_product_service";
 import { productSchema } from "../../middlewares/schema";
 
 const handleCreateNewProduct = async (req: Request, res: Response) => {

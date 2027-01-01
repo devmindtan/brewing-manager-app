@@ -1,11 +1,11 @@
 import express from "express";
-import { verifyDevice } from "../../middlewares/verifyDevice";
+import { verifyDevice } from "../middlewares/verifyDevice";
 import {
   getTempFromESP32,
   getLastestTempFromESP32,
   handlePostTempFromESP32,
   handleGetAllTemps,
-} from "../../controllers/test";
+} from "../controllers/temperature";
 
 const router = express.Router();
 

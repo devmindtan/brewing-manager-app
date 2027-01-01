@@ -1,3 +1,4 @@
+import { formatVNDateTime } from "../../lib/format";
 import { sendError } from "../../lib/http";
 import { Request, Response } from "express";
 
@@ -8,10 +9,10 @@ import {
   updateIngredientById,
   deleteIngredientById,
   createIngredientCost,
-} from "../../prisma/CRUD_Services/CRUD_ingredient_service";
+} from "../../services/crud/CRUD_ingredient_service";
 import { ingredientSchema } from "../../middlewares/schema";
 import { compareAndLogChanges } from "../../services/logActivityService";
-import { logActivity } from "../../prisma/logActivity";
+import { logActivity } from "../../services/logActivity";
 const handleGetAllIngredients = async (req: Request, res: Response) => {
   try {
     const handle = await getAllIngredients();
@@ -88,15 +89,7 @@ const handleCreateNewCost = async (req: Request, res: Response) => {
     const result = await createIngredientCost(ingredientId, cost, note);
     const data = result.data;
 
-    const logcreatedAt = new Date(data.createdAt).toLocaleString("vi-VN", {
-      timeZone: "Asia/Ho_Chi_Minh",
-      hour12: false,
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+    const logcreatedAt = formatVNDateTime(data.createdAt);
     res.status(201).json(result);
     await logActivity(
       "create",
@@ -173,15 +166,7 @@ const handleUpdateIngredientById = async (req: Request, res: Response) => {
 const handleDeleteIngredientById = async (req: Request, res: Response) => {
   const id = Number(req.params.id);
   try {
-    const logDeleteDate = new Date().toLocaleString("vi-VN", {
-      timeZone: "Asia/Ho_Chi_Minh",
-      hour12: false,
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+    const logDeleteDate = formatVNDateTime();
     const result = await deleteIngredientById(id);
     res.status(200).json(result);
     const data = result.data;
