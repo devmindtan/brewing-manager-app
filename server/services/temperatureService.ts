@@ -1,49 +1,28 @@
-
 import { prisma } from "../lib/prisma";
 
-export const postTempFromESP32 = async (
-  batchId: number,
-  temperature: number
-): Promise<{
-  message: string;
-  data: any;
-}> => {
-  try {
-    const tempLog = await prisma.temperatureLog.create({
-      data: {
-        batchId,
-        temperature: Number(temperature),
-      },
-    });
+// Số điểm tối đa trả về cho biểu đồ một mẻ (lấy các điểm mới nhất).
+export const MAX_CHART_POINTS = 500;
 
-    return {
-      message: "Thành công",
-      data: tempLog,
-    };
-  } catch (error) {
-    console.error("Lỗi khi lấy lưu nhiệt độ nước:", error);
-    throw new Error("Lỗi server khi lưu nhiệt độ nước");
-  }
+// Lưu một số đo. batchId để trống khi cảm biến không gửi kèm mã mẻ.
+export const recordTemperature = (temperature: number, batchId: number | null) =>
+  prisma.temperatureLog.create({ data: { temperature, batchId } });
+
+// Số đo mới nhất: của một mẻ, hoặc của cảm biến nói chung.
+export const getLatestTemperature = (batchId?: number) =>
+  prisma.temperatureLog.findFirst({
+    where: batchId ? { batchId } : undefined,
+    orderBy: [{ timestamp: "desc" }, { id: "desc" }],
+  });
+
+// Lịch sử nhiệt độ của một mẻ, theo thời gian tăng dần.
+export const getTemperaturesByBatch = async (batchId: number) => {
+  const latest = await prisma.temperatureLog.findMany({
+    where: { batchId },
+    orderBy: [{ timestamp: "desc" }, { id: "desc" }],
+    take: MAX_CHART_POINTS,
+  });
+  return latest.reverse();
 };
 
-export const getAllTemps = async (
-  batchId: number
-): Promise<{
-  message: string;
-  data: any;
-}> => {
-  try {
-    const logs = await prisma.temperatureLog.findMany({
-      where: { batchId },
-      orderBy: { timestamp: "asc" },
-    });
-
-    return {
-      message: "Thành công",
-      data: logs,
-    };
-  } catch (error) {
-    console.error("Lỗi khi lấy lấy nhiệt độ nước:", error);
-    throw new Error("Lỗi server khi truy xuất nhiệt độ nước");
-  }
-};
+export const batchExists = async (batchId: number) =>
+  (await prisma.batch.count({ where: { id: batchId } })) > 0;

@@ -141,10 +141,14 @@ model Batch {
 
 model TemperatureLog {
   id          Int      @id @default(autoincrement())
-  batch       Batch    @relation(fields: [batchId], references: [id])
-  batchId     Int
+  // Để trống khi cảm biến gửi mà không kèm mã mẻ (vẫn lưu để xem giá trị mới nhất).
+  batch       Batch?   @relation(fields: [batchId], references: [id])
+  batchId     Int?
   temperature Float
   timestamp   DateTime @default(now())
+
+  @@index([batchId, timestamp])
+  @@index([timestamp])
 }
 
 model BatchStep {
