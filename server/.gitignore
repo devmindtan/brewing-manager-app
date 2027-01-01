@@ -6,3 +6,6 @@ node_modules
 
 # Local Postgres data (npm run db:start)
 .pgdata/
+
+# Bản biên dịch: sinh ra bởi `npm run build` (tự chạy trước `npm start`)
+/build/

@@ -16,7 +16,7 @@ Tóm tắt:
   router `export default` và gắn một lần trong `server/app.ts`.
 - Đổi schema → tạo migration bằng `db:migrate:dev`, không sửa migration cũ.
 - Trước khi báo xong: `npm run check` và `npm test` qua **và** đã chạy thử luồng trên database local (`npm run e2e` nếu đổi giao diện).
-- Không commit `server/build/` mới sinh (`npm run check` không ghi vào đó), `.env`, `server/.pgdata/`, `.tools/`.
+- Không commit `.env`, `server/.pgdata/`, `.tools/`. `server/build/` đã nằm trong `.gitignore` (sinh bởi `npm run build`, tự chạy trước `npm start`).
 - Cần database: `npm run db:start` (chạy nền) rồi `npm run db:setup`. Tài khoản seed: admin / admin123.
 
 ## graphify
@@ -34,4 +34,4 @@ Rules:
 - graphify is installed in a project venv, not on PATH. Run it as `.tools/graphify-venv/Scripts/graphify.exe <cmd>` (e.g. `... update .`, `... query "..."`).
 - The same venv has Playwright + Chromium for the `webapp-testing` skill: run scripts with `.tools/graphify-venv/Scripts/python.exe`.
 - Re-create on a new machine: `py -3.14 -m venv .tools/graphify-venv` then `.tools/graphify-venv/Scripts/python.exe -m pip install "graphifyy[sql]==0.9.139" playwright` and `... -m playwright install chromium`.
-- `server/build/` is stale compiled output and is excluded from the graph (`.graphifyignore`).
+- `server/build/` is generated output (gitignored) and is excluded from the graph (`.graphifyignore`).

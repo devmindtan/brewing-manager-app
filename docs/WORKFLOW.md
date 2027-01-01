@@ -155,6 +155,12 @@ CI (`.github/workflows/ci.yml`) chạy cả ba việc (check, test server, e2e) 
 
 Không commit hoặc push thẳng lên `main` hay `develop`. Không `push --force` lên hai nhánh này.
 
+### Deploy server
+
+Host chỉ cần: `npm ci` (hoặc `npm ci --omit=dev`) → `npm run db:migrate` → `npm start`.
+`npm start` tự biên dịch (`prestart` = `tsc`) rồi chạy `build/index.js`; `build/` không nằm trong git.
+Biến môi trường bắt buộc: `DATABASE_URL`, `JWT_SECRET`, `DEVICE_API_KEY`, `CORS_ORIGINS`.
+
 ### Các bước
 
 ```bash
@@ -164,7 +170,7 @@ git pull origin develop
 git checkout -b feature/ten-ngan-gon
 
 # 2. Làm việc, commit nhỏ theo từng bước có ý nghĩa
-git status                      # xem lại: không có .env, .pgdata, .tools, server/build mới sinh
+git status                      # xem lại: không có .env, .pgdata, .tools
 git add <đúng các file liên quan>   # tránh `git add .` mù
 git commit
 
