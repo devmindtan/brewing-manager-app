@@ -12,7 +12,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { Search, Plus } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -22,7 +21,9 @@ import { usePagedList } from "@/hooks/usePagedList";
 import { useSelection } from "@/hooks/useSelection";
 import { TableStatus } from "@/components/table-status";
 import { PaginationBar } from "@/components/pagination-bar";
-import { formatDateTime } from "@/lib/format";
+import { formatDateTime, formatNumber } from "@/lib/format";
+import { StatusTag } from "@/components/status-tag";
+import { batchTone } from "@/lib/status";
 
 export default function BatchManager() {
   const list = usePagedList<Batch>({
@@ -65,18 +66,19 @@ export default function BatchManager() {
         handlePaginationAPI={list.refresh}
       />
 
-      <div className="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <p className="text-2xl sm:text-3xl font-bold whitespace-nowrap">
-          Danh sách mẻ:
-        </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-xl font-semibold">Danh sách mẻ</h1>
+          <p className="text-muted-foreground">Theo dõi mẻ đang nấu và đã hoàn thành</p>
+        </div>
 
-        <div className="relative w-full sm:w-72 flex gap-3">
-          <div>
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+        <div className="flex w-full gap-2 sm:w-auto">
+          <div className="relative flex-1 sm:w-64">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               type="text"
-              placeholder="Tìm kiếm..."
-              className="pl-9"
+              placeholder="Tìm kiếm…"
+              className="pl-8"
               value={list.searchTerm}
               onChange={(e) => list.setSearchTerm(e.target.value)}
               aria-label="Tìm mẻ"
@@ -84,35 +86,31 @@ export default function BatchManager() {
           </div>
           <Button
             onClick={() => setShowAddModal(true)}
-            title="Thêm mẻ mới"
-            className="flex items-center gap-2 px-4 py-2 bg-primary text-white hover:bg-primary/90 transition"
           >
-            <Plus className="size-4" />
-            <span className="hidden sm:inline">Thêm</span>
+            <Plus className="size-4" aria-hidden />
+            Thêm mẻ
           </Button>
         </div>
       </div>
-
-      <Separator className="my-2" />
-      <div className="bg-white text-base rounded-2xl shadow-md border border-gray-200 overflow-hidden my-3">
-        <Table className="table-auto w-full text-base ">
-          <TableHeader className="bg-gray-100 text-gray-800">
+      <div className="mt-4 overflow-hidden rounded-md border bg-card">
+        <Table>
+          <TableHeader>
             <TableRow>
-              <TableHead className="px-4 py-3 text-left">Mã mẻ</TableHead>
-              <TableHead className="px-4 py-3 text-left">Tên mẻ</TableHead>
-              <TableHead className="px-4 py-3 text-left">Trạng thái</TableHead>
-              <TableHead className="px-4 py-3 text-left">
+              <TableHead>Mã mẻ</TableHead>
+              <TableHead>Tên mẻ</TableHead>
+              <TableHead>Trạng thái</TableHead>
+              <TableHead className="text-right">
                 Thể tích (lít)
               </TableHead>
-              <TableHead className="px-4 py-3 text-left">Công thức</TableHead>
-              <TableHead className="px-4 py-3 text-left hidden 2xl:table-cell">
+              <TableHead>Công thức</TableHead>
+              <TableHead className="hidden 2xl:table-cell">
                 Ngày tạo
               </TableHead>
-              <TableHead className="px-4 py-3 text-left">Người tạo</TableHead>
-              <TableHead className="px-4 py-3 text-left"></TableHead>
+              <TableHead>Người tạo</TableHead>
+              <TableHead></TableHead>
             </TableRow>
           </TableHeader>
-          <TableBody className="divide-y divide-gray-200">
+          <TableBody className="divide-y divide-border">
             <TableStatus
               colSpan={8}
               isLoading={list.isLoading}
@@ -124,27 +122,28 @@ export default function BatchManager() {
             {!list.isLoading && !list.isError && (
               batches.map((i) => (
                 <TableRow key={i.id}>
-                  <TableCell className="px-4 py-3">{i.code}</TableCell>
-                  <TableCell className="px-4 py-3">{i.beerName}</TableCell>
-                  <TableCell className="px-4 py-3">{i.status}</TableCell>
-                  <TableCell className="px-4 py-3">{i.volume}</TableCell>
-                  <TableCell className="px-4 py-3">
+                  <TableCell>{i.code}</TableCell>
+                  <TableCell>{i.beerName}</TableCell>
+                  <TableCell>
+                    <StatusTag tone={batchTone(i.status)}>{i.status}</StatusTag>
+                  </TableCell>
+                  <TableCell className="text-right">{formatNumber(i.volume)}</TableCell>
+                  <TableCell>
                     {i.recipe?.name || "Chưa có công thức nào"}
                   </TableCell>
-                  <TableCell className="px-4 py-3 hidden 2xl:table-cell">
+                  <TableCell className="hidden 2xl:table-cell">
                     {i.createdAt && formatDateTime(i.createdAt)}
                   </TableCell>
-                  <TableCell className="px-4 py-3">
+                  <TableCell>
                     {i.createdBy?.username}
                   </TableCell>
-                  <TableCell className="px-4 py-3">
+                  <TableCell className="text-right">
                     <Button
-                      title="Xem chi tiết mẻ"
-                      variant="outline"
+                      variant="ghost"
+                      size="sm"
                       onClick={() => handleGetBatchesByIdAPI(i.id)}
-                      style={{ padding: "5px 10px", fontSize: "14px" }}
                     >
-                      📋 <span className="hidden sm:inline">Chi tiết</span>
+                      Chi tiết
                     </Button>
                   </TableCell>
                 </TableRow>
@@ -152,9 +151,6 @@ export default function BatchManager() {
             )}
           </TableBody>
         </Table>
-      </div>
-      <div className="text-center text-sm text-gray-500  mt-5">
-        - - - Danh sách mẻ - - -
       </div>
       {!list.searching && (
         <PaginationBar page={list.page} totalPages={list.totalPages} onChange={list.setPage} />

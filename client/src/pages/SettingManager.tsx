@@ -9,7 +9,7 @@ import {
 export default function SettingManager() {
   return (
     <div className="space-y-4">
-      <p className="text-2xl sm:text-3xl font-bold">Cài đặt:</p>
+      <h1 className="text-xl font-semibold">Cài đặt</h1>
       <Card>
         <CardHeader className="items-center text-center">
           <Settings className="size-8 text-muted-foreground" aria-hidden />

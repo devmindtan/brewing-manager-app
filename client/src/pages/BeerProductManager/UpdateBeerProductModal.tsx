@@ -326,17 +326,12 @@ export default function UpdateBeerProductModal({
 
             <DialogFooter>
               <Button
-                variant="secondary"
-                className="bg-green-600 text-white hover:bg-green-700"
                 onClick={() => {
                   if (selectedBeerProduct?.id)
                     handleUpdateBeerProductByIdAPI(selectedBeerProduct?.id);
                 }}
-                style={{
-                  padding: "5px 10px",
-                }}
               >
-                ✏️ <span>Cập nhật</span>
+                Lưu thay đổi
               </Button>
               <DialogClose asChild>
                 <Button variant="outline">Huỷ</Button>

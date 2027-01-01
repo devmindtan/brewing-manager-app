@@ -3,7 +3,7 @@ import { login, watchErrors } from "./helpers";
 
 // Mỗi trang: tiêu đề hiển thị đúng, không lỗi console, không API lỗi.
 const PAGES: [string, RegExp][] = [
-  ["/", /Tổng quan kho/],
+  ["/", /Tổng quan/],
   ["/dashboard-batch", /Thống kê mẻ/],
   ["/ingredients", /nguyên liệu/i],
   ["/batchs", /Danh sách mẻ/],

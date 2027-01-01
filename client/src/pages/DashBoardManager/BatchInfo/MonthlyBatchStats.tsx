@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import {
   Card,
   CardContent,
@@ -47,7 +47,7 @@ interface MonthSummary {
 
 const chartConfig = {
   totalBatches: { label: "Tổng số mẻ", color: "var(--chart-1)" },
-  cancelledBatches: { label: "Tổng số mẻ bị hủy", color: "var(--chart-2)" },
+  cancelledBatches: { label: "Tổng số mẻ bị hủy", color: "var(--chart-5)" },
 } satisfies ChartConfig;
 
 const RANGES = { "3m": 3, "6m": 6, "1y": 12 } as const;
@@ -83,11 +83,11 @@ export function MonthlyBatchStats() {
 
   return (
     <>
-      <div className="pt-3">
+      <div className="pt-4">
         <Card className="w-full">
           <CardHeader className="flex items-center gap-2 space-y-0 border-b py-5 sm:flex-row">
             <div className="grid flex-1 gap-1">
-              <CardTitle className="text-lg font-bold">Số mẻ theo tháng</CardTitle>
+              <CardTitle>Số mẻ theo tháng</CardTitle>
               <CardDescription>Tổng số mẻ và số mẻ bị hủy theo tháng</CardDescription>
             </div>
             <Select value={range} onValueChange={(v) => setRange(v as Range)}>
@@ -106,28 +106,18 @@ export function MonthlyBatchStats() {
           </CardHeader>
           <CardContent>
             <ChartContainer config={chartConfig} className="aspect-auto h-[250px] w-full">
-              <AreaChart data={chartData}>
-                <defs>
-                  <linearGradient id="fillTotalBatches" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="var(--chart-1)" stopOpacity={0.8} />
-                    <stop offset="95%" stopColor="var(--chart-1)" stopOpacity={0.1} />
-                  </linearGradient>
-                  <linearGradient id="fillCancelledBatches" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="var(--chart-2)" stopOpacity={0.8} />
-                    <stop offset="95%" stopColor="var(--chart-2)" stopOpacity={0.1} />
-                  </linearGradient>
-                </defs>
+              <BarChart data={chartData} barCategoryGap="30%">
                 <CartesianGrid vertical={false} />
                 <XAxis
                   dataKey="month"
                   tickLine={false}
                   axisLine={false}
                   tickMargin={8}
-                  minTickGap={32}
                   tickFormatter={monthLabel}
                 />
+                <YAxis width={28} tickLine={false} axisLine={false} allowDecimals={false} />
                 <ChartTooltip
-                  cursor={false}
+                  cursor={{ fill: "var(--muted)" }}
                   content={
                     <ChartTooltipContent
                       labelFormatter={(value) => `Tháng ${monthLabel(value)}`}
@@ -135,40 +125,25 @@ export function MonthlyBatchStats() {
                     />
                   }
                 />
-                <Area
-                  type="monotone"
-                  dataKey="totalBatches"
-                  stroke="var(--chart-1)"
-                  fill="url(#fillTotalBatches)"
-                  connectNulls
-                  isAnimationActive={false}
-                />
-                <Area
-                  type="monotone"
-                  dataKey="cancelledBatches"
-                  stroke="var(--chart-2)"
-                  fill="url(#fillCancelledBatches)"
-                  connectNulls
-                  isAnimationActive={false}
-                />
+                <Bar dataKey="totalBatches" fill="var(--color-totalBatches)" radius={2} maxBarSize={40} />
+                <Bar dataKey="cancelledBatches" fill="var(--color-cancelledBatches)" radius={2} maxBarSize={40} />
                 <ChartLegend content={<ChartLegendContent />} />
-              </AreaChart>
+              </BarChart>
             </ChartContainer>
           </CardContent>
-          <CardFooter className="flex-col gap-1 text-sm">
-            <div className="font-medium">{current?.alertStatus ?? "Bình thường"}</div>
-            <div className="text-muted-foreground">
-              Tháng {monthLabel(thisMonth)}
-              {current ? "" : ": chưa có mẻ nào"}
-            </div>
+          <CardFooter className="gap-2 border-t text-sm">
+            <span className="text-muted-foreground">
+              Tháng {monthLabel(thisMonth)}{current ? ":" : ": chưa có mẻ nào"}
+            </span>
+            {current && <span className="font-medium">{current.alertStatus}</span>}
           </CardFooter>
         </Card>
       </div>
 
-      <div className="pt-3">
+      <div className="pt-4">
         <Card className="w-full">
           <CardHeader>
-            <CardTitle className="text-lg font-bold">Cảnh báo - lịch sử dữ liệu</CardTitle>
+            <CardTitle>Lịch sử theo tháng</CardTitle>
             <CardDescription>
               Số mẻ đã tạo và mức tăng giảm theo từng tháng trong năm
             </CardDescription>
@@ -176,12 +151,12 @@ export function MonthlyBatchStats() {
           <CardContent>
             <Table>
               <TableCaption>Thống kê tăng giảm số mẻ sản xuất 12 tháng gần nhất</TableCaption>
-              <TableHeader className="bg-gray-100 text-gray-800">
+              <TableHeader>
                 <TableRow>
                   <TableHead>Tháng</TableHead>
-                  <TableHead>Tổng số mẻ</TableHead>
-                  <TableHead>Tổng số mẻ bị hủy</TableHead>
-                  <TableHead>Mức thay đổi (%)</TableHead>
+                  <TableHead className="text-right">Tổng số mẻ</TableHead>
+                  <TableHead className="text-right">Tổng số mẻ bị hủy</TableHead>
+                  <TableHead className="text-right">Mức thay đổi (%)</TableHead>
                   <TableHead>Trạng thái cảnh báo</TableHead>
                   <TableHead>Ghi chú</TableHead>
                 </TableRow>
@@ -203,9 +178,9 @@ export function MonthlyBatchStats() {
                       <TableCell className="font-medium">
                         <strong>{monthLabel(item.month)}</strong>
                       </TableCell>
-                      <TableCell>{item.totalBatches}</TableCell>
-                      <TableCell>{item.cancelledBatches}</TableCell>
-                      <TableCell>{item.changePercent}</TableCell>
+                      <TableCell className="text-right">{item.totalBatches}</TableCell>
+                      <TableCell className="text-right">{item.cancelledBatches}</TableCell>
+                      <TableCell className="text-right">{item.changePercent}</TableCell>
                       <TableCell>{item.alertStatus}</TableCell>
                       <TableCell>{item.note}</TableCell>
                     </TableRow>

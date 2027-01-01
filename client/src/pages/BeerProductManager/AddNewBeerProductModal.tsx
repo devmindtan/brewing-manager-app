@@ -142,10 +142,10 @@ export default function AddNewBeerProductModal({
       >
         <DialogContent className="w-full max-w-[95vw] sm:max-w-[440px] md:max-w-[600px] max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-2xl font-bold text-gray-800">
+            <DialogTitle className="text-2xl font-bold text-foreground">
               Thêm lô thành phẩm mới
             </DialogTitle>
-            <DialogDescription className="text-sm text-gray-500">
+            <DialogDescription className="text-sm text-muted-foreground">
               Nhập thông tin chi tiết về lô thành phẩm mới.
             </DialogDescription>
           </DialogHeader>

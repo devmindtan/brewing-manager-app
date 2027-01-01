@@ -9,16 +9,12 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { formatDateTime } from "@/lib/format";
 
-interface Props {
-  totalRecipes: number;
-}
-
-export function TotalRecipes({ totalRecipes }: Props) {
+export function TotalRecipes() {
   const { data: recipeMostUsed = [] } = useQuery<RecipeMostUsed[]>({
     queryKey: ["stats", "recipes-most-used"],
     queryFn: getTotalRecipesMostUsedAPI,
@@ -31,72 +27,59 @@ export function TotalRecipes({ totalRecipes }: Props) {
   });
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-1 gap-4 pb-2">
-      <Card className="w-full ">
-        <CardHeader className="flex items-center gap-2 space-y-0 border-b sm:flex-row">
-          <div className="grid flex-1 gap-1">
-            <CardTitle className="text-lg font-bold">
-              Thống kê công thức
-            </CardTitle>
-            <CardDescription>Hiển thị tổng số công thức</CardDescription>
-          </div>
+    <div className="grid gap-4 lg:grid-cols-2">
+      <Card>
+        <CardHeader>
+          <CardTitle>Công thức dùng nhiều nhất</CardTitle>
+          <CardDescription>Theo số mẻ đã nấu</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-3 gap-1 text-center">
-            {/* Tổng số công thức */}
-            <div className="p-4">
-              <p className="text-sm text-gray-500 mb-1">
-                Tổng số công thức đã tạo
-              </p>
-              <h2 className="text-4xl font-bold text-amber-700">
-                {totalRecipes}
-              </h2>
-            </div>
-
-            {/* Top 5 công thức được dùng nhiều */}
-            <div className="p-4">
-              <p className="text-sm text-gray-500 mb-2">
-                🏆 Top 5 công thức được dùng nhiều nhất
-              </p>
-              <ul className="text-base text-amber-800 font-medium space-y-1 list-decimal list-inside">
-                {recipeMostUsed?.map((i) => (
-                  <li key={i.recipe.id}>
-                    {i.recipe.name} —{" "}
-                    <span className="font-semibold">{i.usedCount}</span> mẻ
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Top 5 công thức cập nhật gần đây */}
-            <div className="p-4">
-              <p className="text-sm text-gray-500 mb-2">
-                🕒 Top 5 công thức mới cập nhật gần đây
-              </p>
-              <ul className="text-base text-amber-800 font-medium space-y-1 list-decimal list-inside">
-                {recipeRecentlyUpdated?.map((i) => (
-                  <li key={i.id}>
-                    {i.name} —{" "}
-                    <span className="text-gray-600 font-normal">
-                      {i.updatedAt &&
-                        new Date(i.updatedAt).toLocaleString("vi-VN", {
-                          timeZone: "Asia/Ho_Chi_Minh",
-                          hour12: false,
-                          day: "2-digit",
-                          month: "2-digit",
-                          year: "numeric",
-                          hour: "2-digit",
-                          minute: "2-digit",
-                        })}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <RankList
+            empty="Chưa có mẻ nào dùng công thức"
+            rows={recipeMostUsed.map((i) => ({
+              key: i.recipe.id,
+              name: i.recipe.name,
+              value: `${i.usedCount} mẻ`,
+            }))}
+          />
         </CardContent>
-        <CardFooter className="flex-col gap-2"></CardFooter>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>Công thức mới cập nhật</CardTitle>
+          <CardDescription>5 công thức sửa gần nhất</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <RankList
+            empty="Chưa có công thức nào"
+            rows={recipeRecentlyUpdated.map((i) => ({
+              key: i.id ?? i.name,
+              name: i.name,
+              value: i.updatedAt ? formatDateTime(i.updatedAt) : "",
+            }))}
+          />
+        </CardContent>
       </Card>
     </div>
+  );
+}
+
+function RankList({
+  rows,
+  empty,
+}: {
+  rows: { key: string | number; name: string; value: string }[];
+  empty: string;
+}) {
+  if (rows.length === 0) return <p className="text-muted-foreground">{empty}</p>;
+  return (
+    <ol className="divide-y">
+      {rows.map((r) => (
+        <li key={r.key} className="flex items-baseline justify-between gap-4 py-2">
+          <span className="truncate">{r.name}</span>
+          <span className="shrink-0 text-sm text-muted-foreground tabular-nums">{r.value}</span>
+        </li>
+      ))}
+    </ol>
   );
 }

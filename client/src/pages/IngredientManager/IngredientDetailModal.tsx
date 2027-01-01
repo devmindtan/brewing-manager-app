@@ -1,4 +1,4 @@
-import { useState, type JSX } from "react";
+import { useState } from "react";
 import IngredientUpdateModal from "./IngredientUpdateModal";
 import { type Ingredient } from "../../services/CRUD/CRUD_API_Ingredient";
 import { deleteIngredientByIdAPI } from "../../services/CRUD/CRUD_API_Ingredient";
@@ -34,7 +34,6 @@ interface Props {
   setShowDetailModal: (value: boolean) => void;
   handleClose: () => void;
   selectedIngredient: Ingredient | null;
-  getIngredientIcon: (type: string) => JSX.Element;
   handleGetAllIngredientsAPI: () => void;
   handlePaginationAPI: () => void;
 }
@@ -44,7 +43,6 @@ export default function IngredientDetailModal({
   setShowDetailModal,
   handleClose,
   selectedIngredient,
-  getIngredientIcon,
   handleGetAllIngredientsAPI,
   handlePaginationAPI,
 }: Props) {
@@ -88,10 +86,10 @@ export default function IngredientDetailModal({
       >
         <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl shadow-xl w-[480px]">
           <DialogHeader>
-            <DialogTitle className="text-2xl font-bold text-gray-800">
+            <DialogTitle className="text-2xl font-bold text-foreground">
               Thông tin nguyên liệu
             </DialogTitle>
-            <DialogDescription className="text-sm text-gray-500">
+            <DialogDescription className="text-sm text-muted-foreground">
               Chi tiết về nguyên liệu hiện tại.
             </DialogDescription>
           </DialogHeader>
@@ -116,7 +114,6 @@ export default function IngredientDetailModal({
               <div>
                 <p className="text-sm text-muted-foreground pt-1">Loại</p>
                 <p className="text-base pt-2">
-                  {getIngredientIcon(selectedIngredient?.type || "")}
                   {selectedIngredient?.type}
                 </p>
               </div>
@@ -134,9 +131,8 @@ export default function IngredientDetailModal({
                     title="Thêm giá nhập nguyên liệu"
                     onClick={() => setShowIngredientCostModal(true)}
                     variant="outline"
-                    style={{ padding: "0px 10px" }}
                   >
-                    📚 <span className="hidden sm:inline">Chi tiết</span>
+                    Chi tiết
                   </Button>
                 </div>
               </div>
@@ -203,27 +199,17 @@ export default function IngredientDetailModal({
 
           <DialogFooter className="mt-3">
             <Button
-              variant="secondary"
-              className="bg-blue-600 text-white hover:bg-blue-500"
               onClick={() => handleOpenUpdateModal()}
-              style={{
-                padding: "5px 10px",
-                fontSize: "14px",
-              }}
             >
-              ✏️ <span>Chỉnh sửa</span>
+              Chỉnh sửa
             </Button>
             <AlertDialog>
               <AlertDialogTrigger asChild>
                 <Button
-                  className=""
-                  variant="destructive"
-                  style={{
-                    padding: "5px 10px",
-                    fontSize: "14px",
-                  }}
+                  variant="outline"
+                  className="text-destructive hover:bg-danger-soft hover:text-destructive"
                 >
-                  🗑️ <span>Xóa</span>
+                  Xóa
                 </Button>
               </AlertDialogTrigger>
               <AlertDialogContent>

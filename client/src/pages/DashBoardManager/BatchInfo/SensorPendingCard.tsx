@@ -12,8 +12,8 @@ export function SensorPendingCard({ sensors }: { sensors: string[] }) {
   return (
     <Card className="w-full">
       <CardHeader>
-        <CardTitle className="text-lg font-bold">Cảm biến khác</CardTitle>
-        <CardDescription>{sensors.join(" · ")}</CardDescription>
+        <CardTitle>Cảm biến khác</CardTitle>
+        <CardDescription>{sensors.join(", ")}</CardDescription>
       </CardHeader>
       <CardContent className="flex h-[250px] flex-col items-center justify-center gap-2 text-center text-muted-foreground">
         <Gauge className="size-6" aria-hidden />

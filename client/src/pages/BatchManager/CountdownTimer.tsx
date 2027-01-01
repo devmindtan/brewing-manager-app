@@ -29,8 +29,8 @@ const CountdownTimer: React.FC<CountdownTimerProps> = ({ endTime }) => {
   };
 
   return (
-    <span className={secondsLeft === 0 ? "text-red-600 font-bold" : ""}>
-      ⏳ {formatTime(secondsLeft)}
+    <span className={secondsLeft === 0 ? "text-destructive font-medium" : ""}>
+      Còn {formatTime(secondsLeft)}
     </span>
   );
 };

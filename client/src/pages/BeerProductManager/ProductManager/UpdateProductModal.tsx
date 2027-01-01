@@ -194,17 +194,12 @@ export default function UpdateProductModal({
 
             <DialogFooter>
               <Button
-                variant="secondary"
-                className="bg-green-600 text-white hover:bg-green-700"
                 onClick={() => {
                   if (selectedProduct?.id)
                     handleUpdateProductByIdAPI(selectedProduct?.id);
                 }}
-                style={{
-                  padding: "5px 10px",
-                }}
               >
-                ✏️ <span>Cập nhật</span>
+                Lưu thay đổi
               </Button>
               <DialogClose asChild>
                 <Button variant="outline">Huỷ</Button>

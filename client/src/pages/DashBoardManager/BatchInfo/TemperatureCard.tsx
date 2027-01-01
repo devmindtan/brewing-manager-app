@@ -73,7 +73,7 @@ export function TemperatureCard() {
   return (
     <Card className="w-full sm:col-span-2">
       <CardHeader>
-        <CardTitle className="text-lg font-bold">Nhiệt độ nước</CardTitle>
+        <CardTitle>Nhiệt độ nước</CardTitle>
         <CardDescription>
           {latest.data ? (
             <>
@@ -101,7 +101,7 @@ export function TemperatureCard() {
                 .sort((a, b) => b.id - a.id)
                 .map((b) => (
                   <SelectItem key={b.id} value={String(b.id)}>
-                    {b.code} · {b.beerName}
+                    {b.code} – {b.beerName}
                   </SelectItem>
                 ))}
             </SelectContent>

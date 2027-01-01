@@ -8,7 +8,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { paginationActivityLogAPI } from "@/services/pagination_API";
 import ActivityLogDetailModal from "./ActivityLogDetailModal";
@@ -17,6 +16,9 @@ import { usePagedList } from "@/hooks/usePagedList";
 import { TableStatus } from "@/components/table-status";
 import { PaginationBar } from "@/components/pagination-bar";
 import { toast } from "sonner";
+import { StatusTag } from "@/components/status-tag";
+import { actionInfo, entityLabel } from "@/lib/status";
+import { formatDateTime } from "@/lib/format";
 export default function ActivityLogManager() {
   const list = usePagedList<ActivityLog>({
     key: "activity-logs",
@@ -46,51 +48,25 @@ export default function ActivityLogManager() {
         selectedActivityLog={selectedActivityLog}
       />
 
-      <div className="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <p className="text-2xl sm:text-3xl font-bold whitespace-nowrap">
-          Nhật kí hoạt động:
-        </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-xl font-semibold">Nhật kí hoạt động</h1>
+          <p className="text-muted-foreground">Thao tác thêm, sửa, xoá của mọi người dùng</p>
+        </div>
 
       </div>
-
-      <Separator className="my-3" />
-      <div className="bg-white text-base rounded-2xl shadow-md border border-gray-200 overflow-hidden">
-        <Table className="text-base">
-          <TableHeader className="bg-gray-100 text-gray-800">
+      <div className="mt-4 overflow-hidden rounded-md border bg-card">
+        <Table>
+          <TableHeader>
             <TableRow>
-              <TableHead
-                className="px-4 py-3 text-left"
-                style={{ width: "5%" }}
-              >
-                ID
-              </TableHead>
-              <TableHead
-                className="px-4 py-3 text-left"
-                style={{ width: "5%" }}
-              >
-                Mã công thức
-              </TableHead>
-              <TableHead
-                className="px-4 py-3 text-left"
-                style={{ width: "5%" }}
-              >
-                Bảng
-              </TableHead>
-              <TableHead
-                className="px-4 py-3 text-left"
-                style={{ width: "5%" }}
-              >
-                Mô tả
-              </TableHead>
-              <TableHead
-                className="px-4 py-3 text-left"
-                style={{ width: "5%" }}
-              >
-                Ngày thực hiện
-              </TableHead>
+              <TableHead className="w-44">Thời gian</TableHead>
+              <TableHead className="w-24">Thao tác</TableHead>
+              <TableHead className="w-36">Đối tượng</TableHead>
+              <TableHead>Mô tả</TableHead>
+              <TableHead className="w-24" />
             </TableRow>
           </TableHeader>
-          <TableBody className="divide-y divide-gray-200">
+          <TableBody className="divide-y divide-border">
             <TableStatus
               colSpan={5}
               isLoading={list.isLoading}
@@ -99,40 +75,39 @@ export default function ActivityLogManager() {
               emptyText="Chưa có hoạt động nào"
               onRetry={list.retry}
             />
-            {!list.isLoading && !list.isError && activityLogs.map((e, idx) => {
+            {!list.isLoading && !list.isError && activityLogs.map((e) => {
               return (
-                <TableRow key={idx}>
-                  <TableCell className="px-4 py-3">{e.id}</TableCell>
-                  <TableCell className="px-4 py-3">{e.entityId}</TableCell>
-                  <TableCell className="px-4 py-3">{e.entity}</TableCell>
-                  <TableCell className="px-4 py-3">
+                <TableRow key={e.id}>
+                  <TableCell className="text-muted-foreground">
+                    {e.timestamp && formatDateTime(e.timestamp)}
+                  </TableCell>
+                  <TableCell>
+                    <StatusTag tone={actionInfo(e.action).tone}>
+                      {actionInfo(e.action).label}
+                    </StatusTag>
+                  </TableCell>
+                  <TableCell>
+                    {entityLabel(e.entity)} #{e.entityId}
+                  </TableCell>
+                  <TableCell className="max-w-0 w-full">
+                    <span className="block truncate" title={e.description}>
+                      {e.description}
+                    </span>
+                  </TableCell>
+                  <TableCell className="text-right">
                     <Button
-                      variant={"outline"}
+                      variant="ghost"
+                      size="sm"
                       onClick={() => handleGetActivityLogByIdAPI(e.id)}
                     >
-                      Xem chi tiết
+                      Chi tiết
                     </Button>
-                  </TableCell>
-                  <TableCell className="px-4 py-3">
-                    {e.timestamp &&
-                      new Date(e.timestamp).toLocaleString("vi-VN", {
-                        timeZone: "Asia/Ho_Chi_Minh",
-                        hour12: false,
-                        day: "2-digit",
-                        month: "2-digit",
-                        year: "numeric",
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })}
                   </TableCell>
                 </TableRow>
               );
             })}
           </TableBody>
         </Table>
-      </div>
-      <div className="text-center text-sm text-gray-500  mt-5">
-        - - - Nhật kí hoạt động - - -
       </div>
       <PaginationBar page={list.page} totalPages={list.totalPages} onChange={list.setPage} />
     </>

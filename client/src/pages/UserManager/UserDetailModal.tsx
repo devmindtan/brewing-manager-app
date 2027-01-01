@@ -72,10 +72,10 @@ export default function UserDetailModal({
       >
         <DialogContent className="w-full max-w-[95vw] sm:max-w-[400px] md:max-w-[600px] max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-2xl font-bold text-gray-800">
+            <DialogTitle className="text-2xl font-bold text-foreground">
               Chi tiết người dùng
             </DialogTitle>
-            <DialogDescription className="text-sm text-gray-500">
+            <DialogDescription className="text-sm text-muted-foreground">
               Chi tiết về người dùng hiện tại.
             </DialogDescription>
           </DialogHeader>
@@ -142,27 +142,17 @@ export default function UserDetailModal({
 
           <DialogFooter className="mt-4">
             <Button
-              variant="secondary"
-              className="bg-blue-600 text-white hover:bg-blue-500"
               onClick={() => handleShowUpdateModal()}
-              style={{
-                padding: "5px 10px",
-                fontSize: "14px",
-              }}
             >
-              ✏️ <span>Chỉnh sửa</span>
+              Chỉnh sửa
             </Button>
 
             <AlertDialog>
               <AlertDialogTrigger asChild>
                 <Button
                   variant="destructive"
-                  style={{
-                    padding: "5px 10px",
-                    fontSize: "14px",
-                  }}
                 >
-                  🗑️ <span>Xóa</span>
+                  Xóa
                 </Button>
               </AlertDialogTrigger>
               <AlertDialogContent>

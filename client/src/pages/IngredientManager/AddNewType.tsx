@@ -84,10 +84,10 @@ export function AddNewType({
       >
         <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl shadow-xl w-[480px]">
           <DialogHeader>
-            <DialogTitle className="text-2xl font-bold text-gray-800">
+            <DialogTitle className="text-2xl font-bold text-foreground">
               Chi tiết loại
             </DialogTitle>
-            <DialogDescription className="text-sm text-gray-500">
+            <DialogDescription className="text-sm text-muted-foreground">
               Chi tiết về các loại nguyên liệu.
             </DialogDescription>
           </DialogHeader>

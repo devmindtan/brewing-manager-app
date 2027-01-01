@@ -143,10 +143,10 @@ export default function AddNewRecipeModal({
       >
         <DialogContent className="w-full max-w-[95vw] sm:max-w-[640px] md:max-w-[700px] max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-2xl font-bold text-gray-800">
+            <DialogTitle className="text-2xl font-bold text-foreground">
               Thêm công thức
             </DialogTitle>
-            <DialogDescription className="text-sm text-gray-500">
+            <DialogDescription className="text-sm text-muted-foreground">
               Những thông tin cần thêm
             </DialogDescription>
           </DialogHeader>
@@ -364,7 +364,7 @@ export default function AddNewRecipeModal({
                         })
                       }
                     />
-                    <div className="text-sm mt-1 text-gray-500">
+                    <div className="text-sm mt-1 text-muted-foreground">
                       <span>Ghi chú:</span>{" "}
                       <ReactMarkdown
                         components={{
@@ -436,10 +436,10 @@ export default function AddNewRecipeModal({
 
                     {idx < form.steps.length - 1 && (
                       <div className="relative my-5 mt-4 h-6">
-                        <div className="absolute left-1/2 -top-2 transform -translate-x-1/2 text-4xl text-gray-500">
+                        <div className="absolute left-1/2 -top-2 transform -translate-x-1/2 text-4xl text-muted-foreground">
                           ↓
                         </div>
-                        <div className="absolute left-1/2 top-1 transform -translate-x-2 ml-6 text-sm text-gray-600 italic">
+                        <div className="absolute left-1/2 top-1 transform -translate-x-2 ml-6 text-sm text-muted-foreground italic">
                           {minutesToOtherTimes(p.durationMinutes)}
                         </div>
                       </div>

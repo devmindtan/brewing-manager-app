@@ -1,48 +1,66 @@
 import { useQuery } from "@tanstack/react-query";
 import { TotalBatches } from "./BatchInfo/TotalBatches";
-import { TotalIngredients } from "./IngredientInfo/TotalIngredients";
 import { TotalRecipes } from "./RecipeInfo/TotalRecipes";
-import { getTotalBatchesAPI } from "@/services/statistic_report/statistic_batch_API";
-import { getTotalIngredientsAPI } from "@/services/statistic_report/statistic_ingredient_API";
+import { KeyFigures } from "./KeyFigures";
+import {
+  getTotalBatchesAPI,
+  type TotalBatchesInfo,
+} from "@/services/statistic_report/statistic_batch_API";
+import {
+  getIngredientStockStatusAPI,
+  getTotalIngredientsAPI,
+  type StockStatus,
+} from "@/services/statistic_report/statistic_ingredient_API";
 import { getTotalRecipesAPI } from "@/services/statistic_report/statistic_recipe_API";
-import { type TotalBatchesInfo } from "@/services/statistic_report/statistic_batch_API";
-import { Separator } from "@/components/ui/separator";
+
+// API thống kê trả { data }.
+const pick = <T,>(r: unknown) => (r as { data: T }).data;
 
 export default function DashBoardManager() {
-  // API trả { data }; select lấy phần data.
-  const { data: totalBatches = null } = useQuery<TotalBatchesInfo>({
+  const batches = useQuery<TotalBatchesInfo>({
     queryKey: ["stats", "total-batches"],
     queryFn: getTotalBatchesAPI,
-    select: (r: unknown) => (r as { data: TotalBatchesInfo }).data,
+    select: pick<TotalBatchesInfo>,
   });
-  const { data: totalIngredients = 0 } = useQuery<number>({
+  const ingredients = useQuery<number>({
     queryKey: ["stats", "total-ingredients"],
     queryFn: getTotalIngredientsAPI,
-    select: (r: unknown) => (r as { data: number }).data,
+    select: pick<number>,
   });
-  const { data: totalRecipes = 0 } = useQuery<number>({
+  const stock = useQuery<StockStatus>({
+    queryKey: ["stats", "ingredient-stock"],
+    queryFn: getIngredientStockStatusAPI,
+    select: pick<StockStatus>,
+  });
+  const recipes = useQuery<number>({
     queryKey: ["stats", "total-recipes"],
     queryFn: getTotalRecipesAPI,
-    select: (r: unknown) => (r as { data: number }).data,
+    select: pick<number>,
   });
 
+  const loading = [batches, ingredients, stock, recipes].some((q) => q.isPending);
+
   return (
-    <>
-      <div className="flex justify-between items-center flex-wrap gap-2 mt-2">
-        <p className="text-3xl font-bold">Tổng quan kho:</p>
+    <div className="space-y-4">
+      <div>
+        <h1 className="text-xl font-semibold">Tổng quan</h1>
+        <p className="text-muted-foreground">Sản xuất và tồn kho hiện tại</p>
       </div>
-      <Separator className="my-3" />
-      <div className="grid grid-cols-1 py-2 gap-3">
-        <div>
-          <TotalBatches totalBatches={totalBatches} />
-        </div>
-        <div>
-          <TotalIngredients totalIngredients={totalIngredients} />
-        </div>
-        <div>
-          <TotalRecipes totalRecipes={totalRecipes} />
-        </div>
-      </div>
-    </>
+      <KeyFigures
+        loading={loading}
+        figures={[
+          { label: "Mẻ đang nấu", value: batches.data?.totalInProgress },
+          { label: "Mẻ hoàn thành", value: batches.data?.totalDone },
+          { label: "Mẻ đã hủy", value: batches.data?.totalCancel },
+          { label: "Tổng số mẻ", value: batches.data?.total },
+          { label: "Nguyên liệu", value: ingredients.data },
+          { label: "Sắp hết hàng", value: stock.data?.lowStock, alert: "warning" },
+          { label: "Hết hàng", value: stock.data?.outOfStock, alert: "danger" },
+          { label: "Công thức", value: recipes.data },
+        ]}
+      />
+      <TotalBatches />
+      <TotalRecipes />
+    </div>
   );
 }

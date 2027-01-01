@@ -21,7 +21,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { Search, Plus } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -84,18 +83,18 @@ export default function RecipeManager() {
         handlePaginationAPI={list.refresh}
       />
 
-      <div className="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <p className="text-2xl sm:text-3xl font-bold whitespace-nowrap">
-          Danh sách công thức:
-        </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-xl font-semibold">Danh sách công thức</h1>
+        </div>
 
-        <div className="relative w-full sm:w-72 flex gap-3">
-          <div>
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+        <div className="flex w-full gap-2 sm:w-auto">
+          <div className="relative flex-1 sm:w-64">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               type="text"
-              placeholder="Tìm kiếm..."
-              className="pl-9"
+              placeholder="Tìm kiếm…"
+              className="pl-8"
               value={list.searchTerm}
               onChange={(e) => list.setSearchTerm(e.target.value)}
               aria-label="Tìm công thức"
@@ -103,62 +102,59 @@ export default function RecipeManager() {
           </div>
           <Button
             onClick={() => setShowAddModal(true)}
-            title="Thêm công thức mới"
-            className="flex items-center gap-2 px-4 py-2 bg-primary text-white hover:bg-primary/90 transition"
           >
-            <Plus className="size-4" />
-            <span className="hidden sm:inline">Thêm</span>
+            <Plus className="size-4" aria-hidden />
+            Thêm công thức
           </Button>
         </div>
       </div>
-      <Separator className="my-2" />
-      <div className="bg-white text-base rounded-2xl shadow-md border border-gray-200 overflow-hidden my-3">
-        <Table className="text-base">
-          <TableHeader className="bg-gray-100 text-gray-800">
+      <div className="mt-4 overflow-hidden rounded-md border bg-card">
+        <Table>
+          <TableHeader>
             <TableRow>
               <TableHead
-                className="px-4 py-3 text-left"
+               
                 style={{ width: "5%" }}
               >
                 ID
               </TableHead>
               <TableHead
-                className="px-4 py-3 text-left"
+               
                 style={{ width: "10%" }}
               >
                 Tên công thức
               </TableHead>
               <TableHead
-                className="px-4 py-3 text-left"
+               
                 style={{ width: "8%" }}
               >
                 Mô tả
               </TableHead>
               <TableHead
-                className="px-4 py-3 text-left"
+               
                 style={{ width: "10%" }}
               >
                 Ghi chú
               </TableHead>
               <TableHead
-                className="px-4 py-3 text-left"
+               
                 style={{ width: "10%" }}
               >
                 Ngày tạo
               </TableHead>
               <TableHead
-                className="px-4 py-3 text-left"
+               
                 style={{ width: "10%" }}
               >
                 Người tạo
               </TableHead>
               <TableHead
-                className="px-4 py-3 text-left"
+               
                 style={{ width: "10%" }}
               ></TableHead>
             </TableRow>
           </TableHeader>
-          <TableBody className="divide-y divide-gray-200">
+          <TableBody className="divide-y divide-border">
             <TableStatus
               colSpan={7}
               isLoading={list.isLoading}
@@ -170,15 +166,15 @@ export default function RecipeManager() {
             {!list.isLoading && !list.isError && (
               recipes.map((i) => (
                 <TableRow key={i.id}>
-                  <TableCell className="px-4 py-3">{i.id}</TableCell>
-                  <TableCell className="px-4 py-3">{i.name}</TableCell>
+                  <TableCell>{i.id}</TableCell>
+                  <TableCell>{i.name}</TableCell>
                   <TableCell className="whitespace-normal break-words px-4 py-3">
                     {i.description}
                   </TableCell>
                   <TableCell className="whitespace-normal break-words px-4 py-3">
                     {i.notes}
                   </TableCell>
-                  <TableCell className="px-4 py-3">
+                  <TableCell>
                     {i.createdAt &&
                       new Date(i.createdAt).toLocaleString("vi-VN", {
                         timeZone: "Asia/Ho_Chi_Minh",
@@ -193,14 +189,13 @@ export default function RecipeManager() {
                   <TableCell className="whitespace-normal break-words px-4 py-3">
                     {i.createdBy?.username}
                   </TableCell>
-                  <TableCell className="px-4 py-3">
+                  <TableCell className="text-right">
                     <Button
-                      title="Xem chi tiết nguyên liệu"
-                      variant="outline"
+                      variant="ghost"
+                      size="sm"
                       onClick={() => handleGetRecipeByIdAPI(i.id)}
-                      style={{ padding: "5px 10px", fontSize: "14px" }}
                     >
-                      📋 <span className="hidden sm:inline">Chi tiết</span>
+                      Chi tiết
                     </Button>
                   </TableCell>
                 </TableRow>
@@ -208,9 +203,6 @@ export default function RecipeManager() {
             )}
           </TableBody>
         </Table>
-      </div>
-      <div className="text-center text-sm text-gray-500  mt-5">
-        - - - Danh sách công thức - - -
       </div>
       {!list.searching && (
         <PaginationBar page={list.page} totalPages={list.totalPages} onChange={list.setPage} />

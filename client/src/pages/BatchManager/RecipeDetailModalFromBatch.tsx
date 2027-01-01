@@ -83,10 +83,10 @@ export default function RecipeDetailModalFromBatch({
         <DialogContent className="w-full max-w-[95vw] sm:max-w-[440px] md:max-w-[600px]   max-h-[90vh] overflow-y-auto">
           {" "}
           <DialogHeader>
-            <DialogTitle className="text-2xl font-bold text-gray-800">
+            <DialogTitle className="text-2xl font-bold text-foreground">
               Chi tiết công thức
             </DialogTitle>
-            <DialogDescription className="text-sm text-gray-500">
+            <DialogDescription className="text-sm text-muted-foreground">
               Chi tiết về công thức đang được sử dụng.
             </DialogDescription>
           </DialogHeader>
@@ -164,23 +164,23 @@ export default function RecipeDetailModalFromBatch({
                       <div key={idx}>
                         <Card
                           className={cn(
-                            "p-4 my-2 shadow-sm gap-4 transition-colors",
+                            "p-4 my-2 gap-3 transition-colors",
                             selectedBatch.status ===
                               `Đang thực hiện: Bước ${p.stepOrder}`
-                              ? "border-blue-500 bg-blue-50"
+                              ? "border-info bg-info-soft"
                               : selectedBatch.status === "Đã hoàn thành" &&
                                 p.stepOrder ===
                                   selectedBatch.batchSteps?.[
                                     selectedBatch.batchSteps.length - 1
                                   ]?.stepOrder
-                              ? "border-green-500 bg-green-50"
-                              : "border-gray-200 bg-white"
+                              ? "border-success bg-success-soft"
+                              : "bg-card"
                           )}
                         >
                           <div className="flex items-center justify-between ">
                             <h3 className="text-xl font-semibold">
                               {selectedBatch.status ===
-                                `Đang thực hiện: Bước ${p.stepOrder}` && "🔥 "}
+                                `Đang thực hiện: Bước ${p.stepOrder}` && "Đang làm: "}
                               Bước {p.stepOrder}
                               {": "}
                               {idx == selectedBatch?.batchSteps.length - 1 && (
@@ -191,7 +191,7 @@ export default function RecipeDetailModalFromBatch({
                                   selectedBatch.status,
                                   selectedBatch.batchSteps
                                 ) && (
-                                <span className="text-base text-green-600 font-normal">
+                                <span className="text-base text-success font-normal">
                                   {" "}
                                   (Đã hoàn thành)
                                 </span>
@@ -205,7 +205,7 @@ export default function RecipeDetailModalFromBatch({
                               selectedBatch?.batchSteps &&
                               idx < selectedBatch?.batchSteps.length && (
                                 <div className="flex flex-col">
-                                  <span className="text-lg text-green-700 italic">
+                                  <span className="text-lg text-success italic">
                                     Thời gian dự kiến:{" "}
                                     {minutesToOtherTimes(
                                       (Number(new Date(p.scheduledEndAt)) -
@@ -216,7 +216,7 @@ export default function RecipeDetailModalFromBatch({
                                   </span>
                                   {selectedBatch.status ===
                                     `Đang thực hiện: Bước ${p.stepOrder}` && (
-                                    <span className="text-base text-green-700 italic">
+                                    <span className="text-base text-success italic">
                                       Thời gian còn lại:{" "}
                                       <CountdownTimer
                                         endTime={p.scheduledEndAt}
@@ -292,13 +292,13 @@ export default function RecipeDetailModalFromBatch({
 
                                             if (actual > planned) {
                                               return (
-                                                <span className="text-red-600 text-sm">
+                                                <span className="text-destructive text-sm">
                                                   (Lâu hơn: {diffFormatted})
                                                 </span>
                                               );
                                             } else {
                                               return (
-                                                <span className="text-green-600 text-sm">
+                                                <span className="text-success text-sm">
                                                   (Nhanh hơn: {diffFormatted})
                                                 </span>
                                               );
@@ -329,15 +329,8 @@ export default function RecipeDetailModalFromBatch({
                                     onClick={() =>
                                       handleOpenFeedbackModal(Number(p.id))
                                     }
-                                    style={{
-                                      padding: "5px 10px",
-                                      fontSize: "14px",
-                                    }}
                                   >
-                                    📋{" "}
-                                    <span className="hidden sm:inline">
-                                      Nhận xét
-                                    </span>
+                                    Nhận xét
                                   </Button>
                                 </div>
                               </div>
@@ -350,7 +343,7 @@ export default function RecipeDetailModalFromBatch({
                           0 &&
                           selectedBatch?.batchSteps &&
                           idx < selectedBatch?.batchSteps.length && (
-                            <div className="text-4xl text-gray-500 text-center">
+                            <div className="text-4xl text-muted-foreground text-center">
                               {" "}
                               ↓
                             </div>

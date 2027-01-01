@@ -99,10 +99,10 @@ export function ImportIngredient({
     >
       <DialogContent className="max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold text-gray-800">
+          <DialogTitle className="text-2xl font-bold text-foreground">
             Nhập kho nguyên liệu
           </DialogTitle>
-          <DialogDescription className="text-sm text-gray-500">
+          <DialogDescription className="text-sm text-muted-foreground">
             Nhập thêm nguyên liệu vào kho
           </DialogDescription>
         </DialogHeader>

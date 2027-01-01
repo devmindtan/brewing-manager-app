@@ -118,10 +118,10 @@ export default function RecipeDetailModal({
       >
         <DialogContent className="w-full max-w-[95vw] sm:max-w-[440px] md:max-w-[600px] max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-2xl font-bold text-gray-800">
+            <DialogTitle className="text-2xl font-bold text-foreground">
               Chi tiết công thức
             </DialogTitle>
-            <DialogDescription className="text-sm text-gray-500">
+            <DialogDescription className="text-sm text-muted-foreground">
               Chi tiết về công thức hiện tại.
             </DialogDescription>
           </DialogHeader>
@@ -183,12 +183,8 @@ export default function RecipeDetailModal({
                               onClick={() =>
                                 handleGetIngredientByIdAPI(e.ingredient.id)
                               }
-                              style={{ padding: "5px 10px", fontSize: "14px" }}
                             >
-                              📋{" "}
-                              <span>
-                                Chi tiết
-                              </span>
+                              Chi tiết
                             </Button>
                           </TableCell>
                         </TableRow>
@@ -222,12 +218,12 @@ export default function RecipeDetailModal({
                       {p.durationMinutes != 0 && (
                         <div className="relative my-5 mt-4 h-6">
                           {/* Mũi tên ở giữa */}
-                          <div className="absolute left-1/2 -top-2 transform -translate-x-1/2 text-4xl text-gray-500">
+                          <div className="absolute left-1/2 -top-2 transform -translate-x-1/2 text-4xl text-muted-foreground">
                             ↓
                           </div>
 
                           {/* Thời gian nằm bên phải mũi tên */}
-                          <div className="absolute left-1/2 top-1 transform -translate-x-2 ml-6 text-sm text-gray-600 italic">
+                          <div className="absolute left-1/2 top-1 transform -translate-x-2 ml-6 text-sm text-muted-foreground italic">
                             {minutesToOtherTimes(p.durationMinutes)}
                           </div>
                         </div>
@@ -256,27 +252,17 @@ export default function RecipeDetailModal({
 
           <DialogFooter className="mt-2">
             <Button
-              variant="secondary"
-              className="bg-blue-600 text-white hover:bg-blue-500"
               onClick={() => handleShowUpdateModal()}
-              style={{
-                padding: "5px 10px",
-                fontSize: "14px",
-              }}
             >
-              ✏️ <span>Chỉnh sửa</span>
+              Chỉnh sửa
             </Button>
 
             <AlertDialog>
               <AlertDialogTrigger asChild>
                 <Button
                   variant="destructive"
-                  style={{
-                    padding: "5px 10px",
-                    fontSize: "14px",
-                  }}
                 >
-                  🗑️ <span>Xóa</span>
+                  Xóa
                 </Button>
               </AlertDialogTrigger>
               <AlertDialogContent>

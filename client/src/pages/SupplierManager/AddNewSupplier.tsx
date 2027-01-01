@@ -77,10 +77,10 @@ export default function AddNewSupplier({
       >
         <DialogContent className="max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-2xl font-bold text-gray-800">
+            <DialogTitle className="text-2xl font-bold text-foreground">
               Thêm nhà cung cấp mới
             </DialogTitle>
-            <DialogDescription className="text-sm text-gray-500">
+            <DialogDescription className="text-sm text-muted-foreground">
               Vui lòng điền thông tin nhà cung cấp mới.
             </DialogDescription>
           </DialogHeader>

@@ -358,10 +358,6 @@ export default function UpdateRecipeModal({
                           <TableCell className="align-middle">
                             <Button
                               variant="destructive"
-                              style={{
-                                padding: "5px 10px",
-                                fontSize: "14px",
-                              }}
                               onClick={() => {
                                 const updated =
                                   editForm.recipeIngredients?.filter(
@@ -460,7 +456,7 @@ export default function UpdateRecipeModal({
                     })
                   }
                 />
-                <div className="text-sm mt-1 text-gray-500">
+                <div className="text-sm mt-1 text-muted-foreground">
                   <span>Ghi chú:</span>{" "}
                   <ReactMarkdown
                     components={{
@@ -572,10 +568,10 @@ export default function UpdateRecipeModal({
                     editForm.steps &&
                     idx < editForm.steps.length && (
                       <div className="relative mt-4 h-6">
-                        <div className="absolute left-1/2 -top-2 transform -translate-x-1/2 text-4xl text-gray-500">
+                        <div className="absolute left-1/2 -top-2 transform -translate-x-1/2 text-4xl text-muted-foreground">
                           ↓
                         </div>
-                        <div className="absolute left-1/2 top-1 transform -translate-x-2 ml-6 text-sm text-gray-600 italic">
+                        <div className="absolute left-1/2 top-1 transform -translate-x-2 ml-6 text-sm text-muted-foreground italic">
                           {minutesToOtherTimes(p.durationMinutes)}
                         </div>
                       </div>
@@ -585,17 +581,12 @@ export default function UpdateRecipeModal({
           </div>
           <DialogFooter className="mt-2">
             <Button
-              variant="secondary"
-              className="bg-green-600 text-white hover:bg-green-700"
               onClick={() =>
                 selectedRecipe?.id &&
                 handleUpdateRecipeByIdAPI(selectedRecipe?.id)
               }
-              style={{
-                padding: "5px 10px",
-              }}
             >
-              ✏️ <span>Cập nhật</span>
+              Lưu thay đổi
             </Button>
             <Button variant="secondary" onClick={handleClose}>
               Đóng
