@@ -18,3 +18,13 @@ export const formatTime = (value: string | number | Date, withSeconds = false) =
     minute: "2-digit",
     ...(withSeconds ? { second: "2-digit" } : {}),
   });
+
+// Số theo kiểu Việt Nam: 1.234,5 (tối đa 2 chữ số lẻ).
+export const formatNumber = (value: number | string | null | undefined, maxDecimals = 2) =>
+  value == null || value === "" || Number.isNaN(Number(value))
+    ? "—"
+    : Number(value).toLocaleString("vi-VN", { maximumFractionDigits: maxDecimals });
+
+// Tiền VNĐ, không có phần lẻ.
+export const formatMoney = (value: number | string | null | undefined) =>
+  formatNumber(value, 0);

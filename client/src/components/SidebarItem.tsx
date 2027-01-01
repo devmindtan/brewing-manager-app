@@ -1,4 +1,3 @@
-// SidebarItem.tsx
 import { cn } from "@/lib/utils";
 import { NavLink } from "react-router-dom";
 
@@ -8,19 +7,25 @@ interface SidebarItemProps {
   to: string;
 }
 
+// Mục menu: đang chọn thì nền xám + biểu tượng màu nhấn, không tô đặc cả dòng.
 export const SidebarItem = ({ icon: Icon, label, to }: SidebarItemProps) => (
   <NavLink
     to={to}
+    end={to === "/"}
     className={({ isActive }) =>
       cn(
-        "flex items-center gap-3 px-4 py-2 w-full text-left text-md rounded-md transition-all",
+        "group/item flex h-8 w-full items-center gap-2.5 rounded-md px-2.5 text-left text-sm",
         isActive
-          ? "bg-primary text-primary-foreground font-semibold"
-          : "text-muted-foreground hover:bg-muted"
+          ? "bg-sidebar-accent font-medium text-foreground"
+          : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground"
       )
     }
   >
-    <Icon className="w-4 h-4" />
-    {label}
+    {({ isActive }) => (
+      <>
+        <Icon className={cn("size-4 shrink-0", isActive && "text-primary")} />
+        {label}
+      </>
+    )}
   </NavLink>
 );

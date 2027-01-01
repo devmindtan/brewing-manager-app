@@ -47,10 +47,10 @@ Props) {
     >
       <DialogContent className="w-full max-w-[95vw] sm:max-w-[440px] md:max-w-[600px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold text-gray-800">
+          <DialogTitle className="text-2xl font-bold text-foreground">
             Tài khoản
           </DialogTitle>
-          <DialogDescription className="text-sm text-gray-500">
+          <DialogDescription className="text-sm text-muted-foreground">
             Chi tiết về tài khoản hiện tại.
           </DialogDescription>
         </DialogHeader>
@@ -59,7 +59,7 @@ Props) {
         <div className="grid gap-6 pt-2">
           {/* Thông tin cá nhân */}
           <div>
-            <h3 className="text-lg font-semibold text-gray-700 mb-2">
+            <h3 className="text-lg font-semibold text-foreground mb-2">
               Thông tin cá nhân
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -91,7 +91,7 @@ Props) {
 
           {/* Thông tin hệ thống */}
           <div>
-            <h3 className="text-lg font-semibold text-gray-700 mb-2">
+            <h3 className="text-lg font-semibold text-foreground mb-2">
               Thông tin hệ thống
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -126,7 +126,7 @@ function Info({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <p className="text-sm text-muted-foreground">{label}</p>
-      <p className="text-base font-medium text-gray-900">{value}</p>
+      <p className="text-base font-medium text-foreground">{value}</p>
     </div>
   );
 }

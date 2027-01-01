@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Outlet } from "react-router-dom";
 import AppSidebar from "../components/AppSidebar";
@@ -7,36 +7,27 @@ import AppSidebar from "../components/AppSidebar";
 // Hiện trong lúc tải file JS của trang (các trang được lazy-load trong App.tsx).
 function PageLoading() {
   return (
-    <div className="space-y-4 pt-2" aria-busy="true" aria-label="Đang tải trang">
-      <Skeleton className="h-9 w-64" />
+    <div className="space-y-4" aria-busy="true" aria-label="Đang tải trang">
+      <Skeleton className="h-7 w-56" />
       <Skeleton className="h-64 w-full" />
     </div>
   );
 }
 
-// import { Toaster } from "sonner";
 export default function Layout() {
   return (
-    <div className="flex h-screen">
-      <SidebarProvider>
-        {/* Container ngang, chiếm toàn màn hình */}
-        <AppSidebar />
-        <SidebarTrigger className="w-10 h-10" />
-        <main className="flex-1 pl-1 pt-14 p-10 overflow-auto ">
+    <SidebarProvider>
+      <AppSidebar />
+      <SidebarInset className="min-w-0 bg-canvas">
+        <header className="sticky top-0 z-10 flex h-12 shrink-0 items-center border-b bg-card px-3">
+          <SidebarTrigger aria-label="Ẩn / hiện menu" />
+        </header>
+        <div className="mx-auto w-full max-w-[1600px] flex-1 p-4 sm:p-6">
           <Suspense fallback={<PageLoading />}>
             <Outlet />
           </Suspense>
-          {/* <Toaster
-            position="top-right"
-            richColors
-            expand={true}
-            closeButton
-            toastOptions={{
-              duration: 3000, // Thời gian hiển thị
-            }}
-          /> */}
-        </main>
-      </SidebarProvider>
-    </div>
+        </div>
+      </SidebarInset>
+    </SidebarProvider>
   );
 }

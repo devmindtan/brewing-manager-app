@@ -1,10 +1,4 @@
 import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-} from "@/components/ui/dropdown-menu";
-import {
   Sidebar,
   SidebarHeader,
   SidebarContent,
@@ -20,7 +14,6 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import { Separator } from "@/components/ui/separator";
 import {
   House,
   Settings,
@@ -30,7 +23,6 @@ import {
   ClipboardList,
   Building2,
   Beer,
-  ChevronDown,
   NotebookText,
   ChevronRight,
   BarChart3,
@@ -86,38 +78,29 @@ export default function AppSidebar() {
 
   return (
     <Sidebar>
-      <SidebarHeader className="mt-2">
-        <h2 className="font-bold text-2xl">📦 Quản lí kho</h2>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <SidebarMenuButton className="w-full my-2 text-md">
-              Chọn workspace <ChevronDown className="ml-auto" />
-            </SidebarMenuButton>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-[var(--radix-dropdown-menu-trigger-width)]">
-            <DropdownMenuItem>Acme Inc</DropdownMenuItem>
-            <DropdownMenuItem>Acme Corp</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+      <SidebarHeader className="h-12 justify-center border-b px-4">
+        <span className="flex items-center gap-2 font-semibold">
+          <Beer className="size-4 text-primary" aria-hidden />
+          Quản lý nấu bia
+        </span>
       </SidebarHeader>
 
-      <Separator className="" />
-      <SidebarContent className="p-3">
+      <SidebarContent className="gap-0 px-2 py-3">
         {menuGroups.map((group, groupIndex) => (
-          <div key={groupIndex} className="mb-0">
+          <div key={groupIndex} className="mb-3">
             <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
             {group.items.map((item, i) => {
               if (item.children) {
                 return (
                   <Collapsible key={i} className="group/collapsible">
                     <CollapsibleTrigger asChild>
-                      <SidebarMenuButton className="flex items-center w-full p-4 py-5 hover:bg-accent rounded-md text-base text-gray-500 hover:text-gray-900 group-data-[state=open]/collapsible:text-gray-900">
-                        <item.icon className="mr-1" />
+                      <SidebarMenuButton className="h-8 w-full gap-2.5 px-2.5 text-muted-foreground hover:text-foreground group-data-[state=open]/collapsible:text-foreground">
+                        <item.icon className="size-4" />
                         {item.title}
                         <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
                       </SidebarMenuButton>
                     </CollapsibleTrigger>
-                    <CollapsibleContent className="ml-2 mt-1 space-y-1">
+                    <CollapsibleContent className="mt-0.5">
                       <SidebarMenuSub className="text-sm">
                         {item.children.map((child, j) => (
                           <SidebarItem
@@ -145,8 +128,7 @@ export default function AppSidebar() {
         ))}
       </SidebarContent>
 
-      <SidebarFooter>
-        {/* <SidebarItem icon={Settings} label="Cài đặt tài khoản" to="/settings" /> */}
+      <SidebarFooter className="border-t">
         <NavUser />
       </SidebarFooter>
     </Sidebar>

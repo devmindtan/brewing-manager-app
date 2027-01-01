@@ -27,3 +27,28 @@ test("đăng xuất xoá phiên", async ({ page }) => {
   await page.goto("/suppliers");
   await expect(page).toHaveURL(/\/login/);
 });
+
+test("nhấn Enter để đăng nhập; sai mật khẩu thì báo lỗi tại chỗ, không lưu token", async ({ page }) => {
+  await page.goto("/login");
+  await page.getByPlaceholder("Nhập tên đăng nhập").fill("admin");
+  await page.getByPlaceholder("Nhập mật khẩu").fill("sai-mat-khau");
+  await page.getByPlaceholder("Nhập mật khẩu").press("Enter");
+  await expect(page.getByRole("alert")).toBeVisible();
+  await expect(page).toHaveURL(/\/login/);
+  expect(await page.evaluate(() => localStorage.getItem("token"))).toBeNull();
+
+  await page.getByPlaceholder("Nhập mật khẩu").fill("admin123");
+  await page.getByPlaceholder("Nhập mật khẩu").press("Enter");
+  await expect(page).not.toHaveURL(/\/login/);
+});
+
+test("bỏ trống thì báo cần nhập, không gọi server", async ({ page }) => {
+  await page.goto("/login");
+  let called = false;
+  page.on("request", (r) => {
+    if (r.url().includes("/api/user-login")) called = true;
+  });
+  await page.getByRole("button", { name: "Đăng nhập" }).click();
+  await expect(page.getByRole("alert")).toHaveText("Nhập tên đăng nhập và mật khẩu");
+  expect(called).toBe(false);
+});
