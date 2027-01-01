@@ -1,5 +1,4 @@
-import axios from "axios";
-const BASE_URL = import.meta.env.VITE_BASE_URL;
+import { api } from "@/lib/api";
 
 export interface TotalBatchesInfo {
   total: number;
@@ -14,16 +13,16 @@ export interface TotalBatchesInfo {
 }
 
 export const getTotalBatchesAPI = async () => {
-  const res = await axios.get(`${BASE_URL}/api/total-batches`);
+  const res = await api.get(`/api/total-batches`);
   return res.data;
 };
 
 export const getTotalBatchesByTimeAPI = async () => {
-  const res = await axios.get(`${BASE_URL}/api/total-batches-by-time`);
+  const res = await api.get(`/api/total-batches-by-time`);
   return res.data;
 };
 
 export const getBatchSummaryByDateRangeAPI = async () => {
-  const res = await axios.get(`${BASE_URL}/api/batch-summary-by-date-range`);
+  const res = await api.get(`/api/batch-summary-by-date-range`);
   return res.data;
 };

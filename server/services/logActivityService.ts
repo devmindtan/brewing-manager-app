@@ -1,5 +1,5 @@
 // utils/compareAndLog.ts
-import { logActivity } from "../prisma/logActivity";
+import { logActivity } from "./logActivity";
 
 type EntityData = Record<string, any>;
 

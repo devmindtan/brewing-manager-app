@@ -1,12 +1,7 @@
 import { Role } from "@prisma/client";
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
-import { PrismaClient } from "@prisma/client";
-const prisma = new PrismaClient();
-
-// Bạn cần đảm bảo đã có .env với JWT_SECRET
-const JWT_SECRET =
-  process.env.JWT_SECRET || "JWT_SECRET=super_secret_2025_brewing_token!@#$";
+import { JWT_SECRET } from "../lib/config";
 
 export interface AuthenticatedRequest extends Request {
   user: JwtUserPayload;
@@ -15,38 +10,34 @@ export interface AuthenticatedRequest extends Request {
 export interface JwtUserPayload {
   id: number;
   username: string;
-  role: Role; // hoặc Role nếu bạn import enum Role từ Prisma
+  role: Role;
   phone: string;
 }
 
-export const verifyToken = async (
+// Yêu cầu header `Authorization: Bearer <token>` hợp lệ; gắn người dùng vào req.user.
+// Tài khoản đầu tiên tạo bằng `npm run db:seed`, không còn lối tắt "DB trống thì cho qua".
+export const verifyToken = (
   req: Request,
   res: Response,
   next: NextFunction
 ) => {
-  const totalUsers = await prisma.user.count();
-  // console.log(totalUsers);
-  // ✅ Nếu chưa có người dùng nào → cho phép tạo không cần xác thực
-  if (totalUsers === 0) {
-    return next();
-  }
-
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
-    return res.status(401).json({ message: "Token không hợp lệ" });
+    return res.status(401).json({ message: "Bạn cần đăng nhập" });
   }
 
   const token = authHeader.split(" ")[1];
-
   try {
     const decoded = jwt.verify(token, JWT_SECRET) as JwtUserPayload;
-    // Ép kiểu tại đây để gắn vào req
     (req as AuthenticatedRequest).user = decoded;
-    // console.log((req as AuthenticatedRequest).user);
     next();
-  } catch (err) {
+  } catch {
     return res
-      .status(403)
-      .json({ message: "Token không hợp lệ hoặc đã hết hạn" });
+      .status(401)
+      .json({ message: "Phiên đăng nhập không hợp lệ hoặc đã hết hạn" });
   }
 };
+
+// Lấy id người dùng đã đăng nhập (dùng sau verifyToken).
+export const currentUserId = (req: Request): number =>
+  (req as AuthenticatedRequest).user.id;

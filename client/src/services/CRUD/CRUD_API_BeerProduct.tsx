@@ -1,5 +1,4 @@
-import axios from "axios";
-const BASE_URL = import.meta.env.VITE_BASE_URL;
+import { api } from "@/lib/api";
 
 export interface BeerProduct {
   id?: number;
@@ -69,16 +68,16 @@ export const BeerProductStatusMapToDB: Record<
 };
 
 export const getAllBeerProductsAPI = async () => {
-  const res = await axios.get(`${BASE_URL}/api/beer-products`);
+  const res = await api.get(`/api/beer-products`);
   return res.data;
 };
 export const getBeerProductByIdAPI = async (id: number) => {
-  const res = await axios.get(`${BASE_URL}/api/beer-product/${id}`);
+  const res = await api.get(`/api/beer-product/${id}`);
   return res.data;
 };
 
 export const createNewBeerProductAPI = async (data: BeerProduct) => {
-  const res = await axios.post(`${BASE_URL}/api/beer-product`, data);
+  const res = await api.post(`/api/beer-product`, data);
   return res.data;
 };
 
@@ -86,14 +85,14 @@ export const updateBeerProductByIdAPI = async (
   id: number,
   updatedData: Partial<BeerProduct>
 ) => {
-  const res = await axios.put(
-    `${BASE_URL}/api/beer-product/${id}`,
+  const res = await api.put(
+    `/api/beer-product/${id}`,
     updatedData
   );
   return res.data;
 };
 
 export const deleteBeerProductByIdAPI = async (id: number) => {
-  const res = await axios.delete(`${BASE_URL}/api/beer-product/${id}`);
+  const res = await api.delete(`/api/beer-product/${id}`);
   return res.data;
 };

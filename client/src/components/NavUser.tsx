@@ -1,12 +1,6 @@
-import {
-  IconCreditCard,
-  IconDotsVertical,
-  IconLogout,
-  IconNotification,
-  IconUserCircle,
-} from "@tabler/icons-react";
+import { CircleUserRound, EllipsisVertical, LogOut } from "lucide-react";
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -26,17 +20,11 @@ import { checkUser } from "./Auth/Check";
 import { useState } from "react";
 import AccountDetailModal from "@/pages/Login/AccountDetailModal";
 import { getUserByIdAPI, type User } from "@/services/CRUD/CRUD_API_User";
-export function NavUser({
-  user,
-}: {
-  user: {
-    name: string;
-    email: string;
-    avatar: string;
-  };
-}) {
+export function NavUser() {
   const { isMobile } = useSidebar();
   const users = checkUser();
+  // Chữ viết tắt trên ảnh đại diện: 2 ký tự đầu của tên đăng nhập.
+  const initials = (users?.username ?? "?").slice(0, 2).toUpperCase();
   const [showDetailAccountModal, setShowDetailAccountModal] = useState(false);
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
   const handleGetUserByIdAPI = async (id: number) => {
@@ -56,11 +44,10 @@ export function NavUser({
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton
               size="lg"
-              className="outline-none ring-0 focus:outline-none focus:ring-0 focus-visible:ring-0"
+              className=""
             >
               <Avatar className="h-8 w-8 rounded-lg grayscale">
-                <AvatarImage src={user.avatar} alt={users?.username} />
-                <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                <AvatarFallback className="rounded-lg">{initials}</AvatarFallback>
               </Avatar>
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-medium">{users?.username}</span>
@@ -68,7 +55,7 @@ export function NavUser({
                   {users?.phone}
                 </span>
               </div>
-              <IconDotsVertical className="ml-auto size-4" />
+              <EllipsisVertical className="ml-auto size-4" />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent
@@ -80,8 +67,7 @@ export function NavUser({
             <DropdownMenuLabel className="p-0 font-normal">
               <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                 <Avatar className="h-8 w-8 rounded-lg">
-                  <AvatarImage src={user.avatar} alt={users?.username} />
-                  <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                  <AvatarFallback className="rounded-lg">{initials}</AvatarFallback>
                 </Avatar>
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-medium">
@@ -100,16 +86,8 @@ export function NavUser({
                   if (users) handleGetUserByIdAPI(users?.id);
                 }}
               >
-                <IconUserCircle />
+                <CircleUserRound />
                 Tài khoản
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <IconCreditCard />
-                Hóa đơn
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <IconNotification />
-                Thông báo
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
@@ -119,7 +97,7 @@ export function NavUser({
                 window.location.href = "/";
               }}
             >
-              <IconLogout />
+              <LogOut />
               Đăng xuất
             </DropdownMenuItem>
           </DropdownMenuContent>

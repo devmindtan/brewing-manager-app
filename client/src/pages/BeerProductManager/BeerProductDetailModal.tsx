@@ -74,10 +74,10 @@ Props) {
       >
         <DialogContent className="w-full max-w-[95vw] sm:max-w-[400px] md:max-w-[600px] max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-2xl font-bold text-gray-800">
+            <DialogTitle className="text-2xl font-bold text-foreground">
               Chi tiết lô thành phẩm
             </DialogTitle>
-            <DialogDescription className="text-sm text-gray-500">
+            <DialogDescription className="text-sm text-muted-foreground">
               Thông tin chi tiết về lô thành phẩm này.
             </DialogDescription>
           </DialogHeader>
@@ -167,27 +167,17 @@ Props) {
 
           <DialogFooter className="mt-4">
             <Button
-              variant="secondary"
-              className="bg-blue-600 text-white hover:bg-blue-500"
               onClick={() => handleShowUpdateModal()}
-              style={{
-                padding: "5px 10px",
-                fontSize: "14px",
-              }}
             >
-              ✏️ <span className="d-none d-sm-inline">Chỉnh sửa</span>
+              Chỉnh sửa
             </Button>
 
             <AlertDialog>
               <AlertDialogTrigger asChild>
                 <Button
                   variant="destructive"
-                  style={{
-                    padding: "5px 10px",
-                    fontSize: "14px",
-                  }}
                 >
-                  🗑️ <span className="d-none d-sm-inline">Xóa</span>
+                  Xóa
                 </Button>
               </AlertDialogTrigger>
               <AlertDialogContent>

@@ -14,43 +14,34 @@ import {
   handleGetTop5RecipesMostUsed,
   handleGetTop5RecipesRecentlyUpdated,
 } from "../controllers/Report_Controllers/statistic_recipe_controller";
-const getAllRecipesController = router.get("/recipes", handleGetAllRecipes);
-const getRecipeByIdController = router.get("/recipe/:id", handleGetRecipeById);
-const createRecipesController = router.post("/recipe", handleCreateRecipe);
-const updateRecipesByIdController = router.put(
+router.get("/recipes", handleGetAllRecipes);
+router.get("/recipe/:id", handleGetRecipeById);
+router.post("/recipe", handleCreateRecipe);
+router.put(
   "/recipe/:id",
   handleUpdateRecipeById
 );
-const deleteRecipesByIdController = router.delete(
+router.delete(
   "/recipe/:id",
   handleDeleteRecipeById
 );
 
-const paginationRecipeAPIController = router.get(
+router.get(
   "/pagination-recipe",
   handlePaginationRecipe
 );
 
-const getTotalRecipesController = router.get(
+router.get(
   "/total-recipes",
   handleGetTotalRecipes
 );
-const getTop5RecipesMostUsedController = router.get(
+router.get(
   "/top-5-recipes-most-used",
   handleGetTop5RecipesMostUsed
 );
-const getTop5RecipesRecentlyUpdated = router.get(
+router.get(
   "/top-5-recipes-recently-updated",
   handleGetTop5RecipesRecentlyUpdated
 );
-export {
-  getAllRecipesController,
-  createRecipesController,
-  getRecipeByIdController,
-  updateRecipesByIdController,
-  deleteRecipesByIdController,
-  paginationRecipeAPIController,
-  getTotalRecipesController,
-  getTop5RecipesMostUsedController,
-  getTop5RecipesRecentlyUpdated,
-};
+
+export default router;

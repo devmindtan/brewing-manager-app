@@ -1,0 +1,21 @@
+{
+  "name": "brewing-manager-app",
+  "private": true,
+  "description": "Lệnh chung cho cả client và server. Xem docs/WORKFLOW.md.",
+  "scripts": {
+    "setup": "npm --prefix server ci && npm --prefix client ci && npm --prefix server run db:generate",
+    "db:start": "npm --prefix server run db:start",
+    "db:setup": "npm --prefix server run db:setup",
+    "db:reset": "npm --prefix server run db:reset",
+    "db:studio": "npm --prefix server run db:studio",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "typecheck": "npm --prefix server run typecheck && npm --prefix client run typecheck",
+    "lint": "npm --prefix client run lint",
+    "build": "npm --prefix server run build && npm --prefix client run build",
+    "check": "npm run typecheck && npm run lint && npm --prefix client run build",
+    "graph": "node -e \"require('child_process').execFileSync('.tools/graphify-venv/Scripts/graphify.exe',['update','.'],{stdio:'inherit'})\"",
+    "test": "npm --prefix server test",
+    "e2e": "npm --prefix client run e2e"
+  }
+}

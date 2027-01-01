@@ -1,4 +1,4 @@
-import { ZodError } from "zod";
+import { sendError } from "../../lib/http";
 import { Request, Response } from "express";
 import {
   createNewSupplier,
@@ -6,7 +6,7 @@ import {
   getAllSuppliers,
   getSupplierById,
   updateSupplierById,
-} from "../../prisma/CRUD_Services/CRUD_supplier_service";
+} from "../../services/crud/CRUD_supplier_service";
 import { supplierSchema } from "../../middlewares/schema";
 
 const handleCreateNewSupplier = async (req: Request, res: Response) => {
@@ -21,19 +21,7 @@ const handleCreateNewSupplier = async (req: Request, res: Response) => {
     );
     res.status(200).json(result);
   } catch (e) {
-    if (e instanceof ZodError) {
-      if (e instanceof ZodError) {
-        const errMessage = e._zod.def;
-        const err = errMessage.map((e) => e.message);
-        console.error(
-          "Lỗi trong controller handleCreateNewSupplier:",
-          err.toString()
-        );
-        res.status(500).json({
-          message: err.toString(),
-        });
-      }
-    }
+    sendError(res, e, "handleCreateNewSupplier");
   }
 };
 

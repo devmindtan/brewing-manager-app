@@ -169,16 +169,11 @@ export default function UpdateUserModal({
           </div>
           <DialogFooter className="mt-4">
             <Button
-              variant="secondary"
-              className="bg-green-600 text-white hover:bg-green-700"
               onClick={() =>
                 selectedUser?.id && handleUpdateUserById(selectedUser?.id)
               }
-              style={{
-                padding: "5px 10px",
-              }}
             >
-              ✏️ <span className="d-none d-sm-inline">Cập nhật</span>
+              Lưu thay đổi
             </Button>
             <Button variant="secondary" onClick={handleClose}>
               Đóng

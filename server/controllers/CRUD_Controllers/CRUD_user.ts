@@ -1,4 +1,5 @@
-import { ZodError } from "zod";
+import { currentUserId } from "../../middlewares/verifyToken";
+import { sendError } from "../../lib/http";
 import { Request, Response } from "express";
 import {
   createNewUser,
@@ -7,7 +8,7 @@ import {
   getUserById,
   updateUserById,
   deleteUserById,
-} from "../../prisma/CRUD_Services/CRUD_user_service";
+} from "../../services/crud/CRUD_user_service";
 import { userSchema } from "../../middlewares/schema";
 
 const handleCreateNewUser = async (req: Request, res: Response) => {
@@ -25,19 +26,7 @@ const handleCreateNewUser = async (req: Request, res: Response) => {
     );
     res.status(200).json(result);
   } catch (e) {
-    if (e instanceof ZodError) {
-      if (e instanceof ZodError) {
-        const errMessage = e._zod.def;
-        const err = errMessage.map((e) => e.message);
-        console.error(
-          "Lỗi trong controller handleCreateNewUser:",
-          err.toString()
-        );
-        res.status(500).json({
-          message: err.toString(),
-        });
-      }
-    }
+    sendError(res, e, "handleCreateNewUser");
   }
 };
 
@@ -105,8 +94,8 @@ const handleUpdateUserById = async (req: Request, res: Response) => {
 const handleDeleteUserById = async (req: Request, res: Response) => {
   try {
     const id = Number(req.params.id);
-    const currentUserId = Number(req.body);
-    const result = await deleteUserById(id, currentUserId);
+    const actorId = currentUserId(req); // người đang đăng nhập (trước đây Number(req.body) luôn là NaN)
+    const result = await deleteUserById(id, actorId);
     res.status(200).json(result);
   } catch (e) {
     console.error("Lỗi trong controller handleDeleteUserById:", e);

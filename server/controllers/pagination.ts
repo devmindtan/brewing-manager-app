@@ -1,9 +1,9 @@
 import { Request, Response } from "express";
 
-import { getIngredientPage } from "../prisma/CRUD_Services/CRUD_ingredient_service";
-import { getBatchPage } from "../prisma/CRUD_Services/CRUD_batch_service";
-import { getRecipePage } from "../prisma/CRUD_Services/CRUD_recipe_service";
-import { getActivityLogPage } from "../prisma/CRUD_Services/CRUD_activityLog_service";
+import { getIngredientPage } from "../services/crud/CRUD_ingredient_service";
+import { getBatchPage } from "../services/crud/CRUD_batch_service";
+import { getRecipePage } from "../services/crud/CRUD_recipe_service";
+import { getActivityLogPage } from "../services/crud/CRUD_activityLog_service";
 export const handlePaginationIngredient = async (
   req: Request,
   res: Response

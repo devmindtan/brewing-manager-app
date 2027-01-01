@@ -104,3 +104,34 @@ export const computeTfIdf = async (query: string, documents: Document) => {
     return { ...doc, score };
   });
 };
+
+// Các trường văn bản được tìm (giống tokenizeDocument ở trên).
+const SEARCH_FIELDS = ["name", "type", "notes", "note", "description", "instruction", "beerName", "code"];
+
+const normalize = (text: string) =>
+  removeDiacritics(text).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, "").replace(/\s+/g, " ").trim();
+
+const docText = (doc: Document) =>
+  normalize(SEARCH_FIELDS.map((k) => (doc[k] == null ? "" : String(doc[k]))).join(" "));
+
+// Bản ghi khớp khi: chứa nguyên cụm đã gõ, hoặc mỗi từ đã gõ (bỏ stop word) là
+// một từ / đầu một từ trong bản ghi (không phân biệt dấu). Ví dụ "pil" khớp
+// "Pilsner", "malt da" khớp "Malt Đà Lạt". Gõ đúng id cũng khớp.
+export const matchesQuery = (query: string, doc: Document) => {
+  const q = normalize(query);
+  if (!q) return false;
+  const text = docText(doc);
+  if (text.includes(q) || String(doc.id) === q) return true;
+  const docWords = text.split(" ");
+  const queryWords = q.split(" ").filter((w) => !stopwords.includes(w));
+  if (queryWords.length === 0) return false;
+  return queryWords.every((w) => docWords.some((d) => d.startsWith(w)));
+};
+
+// Tìm kiếm: chỉ giữ bản ghi khớp, xếp theo điểm TF-IDF giảm dần.
+export const searchDocuments = async (query: string, documents: Document) => {
+  const scored = await computeTfIdf(query, documents);
+  return scored
+    .filter((doc: Document) => matchesQuery(query, doc))
+    .sort((a: { score: number }, b: { score: number }) => b.score - a.score);
+};

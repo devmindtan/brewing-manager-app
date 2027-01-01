@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { getTotalBeerProducts } from "../../prisma/Report_Services/statistic_beer_product_report";
+import { getTotalBeerProducts } from "../../services/report/statistic_beer_product_report";
 
 const handleGetTotalBeerProducts = async (req: Request, res: Response) => {
   try {

@@ -1,6 +1,5 @@
-import axios from "axios";
+import { api } from "@/lib/api";
 import { type Recipe } from "../CRUD/CRUD_API_Recipe";
-const BASE_URL = import.meta.env.VITE_BASE_URL;
 
 export interface RecipeMostUsed {
   recipe: Recipe;
@@ -8,15 +7,15 @@ export interface RecipeMostUsed {
 }
 
 export const getTotalRecipesAPI = async () => {
-  const res = await axios.get(`${BASE_URL}/api/total-recipes`);
+  const res = await api.get(`/api/total-recipes`);
   return res.data;
 };
 
 export const getTotalRecipesMostUsedAPI = async () => {
-  const res = await axios.get(`${BASE_URL}/api/top-5-recipes-most-used`);
+  const res = await api.get(`/api/top-5-recipes-most-used`);
   return res.data;
 };
 export const getTotalRecipesRecentlyUpdatedAPI = async () => {
-  const res = await axios.get(`${BASE_URL}/api/top-5-recipes-recently-updated`);
+  const res = await api.get(`/api/top-5-recipes-recently-updated`);
   return res.data;
 };

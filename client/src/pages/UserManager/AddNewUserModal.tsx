@@ -73,10 +73,11 @@ export default function AddNewUserModal({
       clearForm();
       handleGetAllUserAPI();
       handleClose();
-    } catch (error: any) {
+    } catch (error) {
       // ✅ Lấy message từ lỗi Axios
       const errorMessage =
-        error.response?.data?.message || "Đã xảy ra lỗi không xác định";
+        (error as { response?: { data?: { message?: string } } }).response
+          ?.data?.message || "Đã xảy ra lỗi không xác định";
       toast.error(errorMessage);
       console.error("Lỗi khi tạo user:", error);
     }
@@ -89,10 +90,10 @@ export default function AddNewUserModal({
       >
         <DialogContent className="max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-2xl font-bold text-gray-800">
+            <DialogTitle className="text-2xl font-bold text-foreground">
               Thêm người dùng
             </DialogTitle>
-            <DialogDescription className="text-sm text-gray-500">
+            <DialogDescription className="text-sm text-muted-foreground">
               Những thông tin cần thêm
             </DialogDescription>
           </DialogHeader>
@@ -221,7 +222,7 @@ export default function AddNewUserModal({
               variant="outline"
               onClick={() => handleCreateNewUserAPI()}
             >
-              <span className="d-none d-sm-inline">Thêm</span>
+              <span>Thêm</span>
             </Button>
             <Button variant="secondary" onClick={handleClose}>
               Đóng

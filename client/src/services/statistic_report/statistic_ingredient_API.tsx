@@ -1,5 +1,4 @@
-import axios from "axios";
-const BASE_URL = import.meta.env.VITE_BASE_URL;
+import { api } from "@/lib/api";
 
 export interface StockStatus {
   outOfStock: number;
@@ -7,11 +6,11 @@ export interface StockStatus {
 }
 
 export const getTotalIngredientsAPI = async () => {
-  const res = await axios.get(`${BASE_URL}/api/total-ingredients`);
+  const res = await api.get(`/api/total-ingredients`);
   return res.data;
 };
 
 export const getIngredientStockStatusAPI = async () => {
-  const res = await axios.get(`${BASE_URL}/api/total-ingredients-stock-status`);
+  const res = await api.get(`/api/total-ingredients-stock-status`);
   return res.data;
 };

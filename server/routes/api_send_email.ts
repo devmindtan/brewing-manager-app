@@ -3,7 +3,9 @@ const router = express.Router();
 
 import { handleSendAlertEmail } from "../controllers/send_email";
 
-export const sendAlertEmailService = router.post(
+router.post(
   "/send-email",
   handleSendAlertEmail
 );
+
+export default router;

@@ -19,12 +19,7 @@ export const ingredientImportSchema = z.object({
   ingredientId: z.preprocess((val) => Number(val), z.number()),
   amount: z.preprocess((val) => Number(val), z.number()),
   totalCost: z.preprocess((val) => Number(val), z.number()),
-  notes: z.string().optional(),
-  createdById: z
-    .number({
-      error: "Người tạo không được để trống",
-    })
-    .min(1, "Người tạo không hợp lệ"),
+  notes: z.string().optional(),
 });
 
 export const typeSchema = z.object({
@@ -35,12 +30,7 @@ export const batchSchema = z.object({
   beerName: z.string().min(1, "Tên không được để trống"),
   volume: z.string().min(0, "Khối lượng mẻ không được để trống"),
   notes: z.string().optional(),
-  recipeId: z.number().optional(),
-  createdById: z
-    .number({
-      error: "Người tạo không được để trống",
-    })
-    .min(1, "Người tạo không hợp lệ"),
+  recipeId: z.number().optional(),
 });
 
 export const recipeUpdateSchema = z.object({
@@ -72,8 +62,7 @@ export const recipeSchema = z.object({
   name: z.string(),
   description: z.string().optional(),
   note: z.string().optional(),
-  instructions: z.string().optional(),
-  createdById: z.number(),
+  instructions: z.string().optional(),
 
   recipeIngredients: z
     .array(
@@ -140,8 +129,7 @@ export const beerProductSchema = z.object({
     .refine((val) => !isNaN(Date.parse(val)), "Ngày hết hạn không hợp lệ"),
   status: z.enum(StatusBeerProduct, {
     message: "Trạng thái không hợp lệ",
-  }),
-  createdById: z.number().min(1, "Người tạo không được để trống"),
+  }),
   notes: z.string().optional(),
 });
 export const productSchema = z.object({

@@ -1,5 +1,4 @@
-import axios from "axios";
-const BASE_URL = import.meta.env.VITE_BASE_URL;
+import { api } from "@/lib/api";
 
 export interface LoginInput {
   username: string;
@@ -7,7 +6,7 @@ export interface LoginInput {
 }
 
 export const loginAPI = async (data: LoginInput) => {
-  const res = await axios.post(`${BASE_URL}/api/user-login`, data);
+  const res = await api.post(`/api/user-login`, data);
   //   console.log(res.data);
   return res.data;
 };

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { ActivityLog } from "../../services/CRUD/CRUD_API_ActivityLog";
 import {
   Table,
@@ -8,73 +8,36 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
-import { FaAngleLeft, FaAngleRight } from "react-icons/fa";
 import { paginationActivityLogAPI } from "@/services/pagination_API";
 import ActivityLogDetailModal from "./ActivityLogDetailModal";
 import { getActivityLogByIdAPI } from "../../services/CRUD/CRUD_API_ActivityLog";
-import { Search } from "lucide-react";
-import { Input } from "@/components/ui/input";
+import { usePagedList } from "@/hooks/usePagedList";
+import { TableStatus } from "@/components/table-status";
+import { PaginationBar } from "@/components/pagination-bar";
+import { toast } from "sonner";
+import { StatusTag } from "@/components/status-tag";
+import { actionInfo, entityLabel } from "@/lib/status";
+import { formatDateTime } from "@/lib/format";
 export default function ActivityLogManager() {
-  const [activityLogs, setActivityLogs] = useState<ActivityLog[]>([]);
+  const list = usePagedList<ActivityLog>({
+    key: "activity-logs",
+    fetchPage: paginationActivityLogAPI,
+    limit: 9,
+    storageKey: "activity_log",
+  });
+  const activityLogs = list.items;
   const [selectedActivityLog, setSelectedActivityLog] =
     useState<ActivityLog | null>(null);
-  const [currentPage, setCurrentPage] = useState<number>(1);
-  const [totalPages, setTotalPages] = useState<number>(1);
-  const [limit, setLimit] = useState<number>(9);
-  const [isInitialized, setIsInitialized] = useState<boolean>(false); // ✅
   const [showDetailModal, setShowDetailModal] = useState(false);
 
-  useEffect(() => {
-    const savedPage = localStorage.getItem("batch_page");
-    const savedLimit = localStorage.getItem("batch_limit");
-
-    if (savedPage) setCurrentPage(Number(savedPage));
-    if (savedLimit) setLimit(Number(savedLimit));
-
-    setIsInitialized(true); // ✅ cho phép gọi API sau khi đọc xong localStorage
-  }, []);
-
-  // 🔁 Gọi API chỉ khi dữ liệu khởi tạo xong
-  useEffect(() => {
-    if (isInitialized) {
-      localStorage.setItem("batch_page", currentPage.toString());
-      localStorage.setItem("batch_limit", limit.toString());
-
-      handlePaginationAPI(currentPage, limit);
-    }
-  }, [currentPage, limit, isInitialized]);
-
-  const handlePaginationAPI = async (page: number, limit: number) => {
-    const data = await paginationActivityLogAPI(page, limit);
-
-    // Nếu không có dữ liệu và không phải trang đầu → quay về trang trước
-    if (data.data.length === 0 && page > 1) {
-      setCurrentPage(page - 1);
-      return;
-    }
-    setActivityLogs(data.data);
-    setCurrentPage(data.currentPage);
-    setTotalPages(data.totalPages);
-  };
-
-  // Xử lý chuyển trang
-  const handlePageChange = (page: number) => {
-    if (page >= 1 && page <= totalPages) {
-      setCurrentPage(page); // useEffect sẽ tự gọi handlePaginationAPI
-    }
-  };
-
-  // const handleGetAllActitivyLogsAPI = async () => {
-  //   const data = await getAllActivityLogsAPI();
-  //   setActivityLogs(data);
-  // };
-
   const handleGetActivityLogByIdAPI = async (id: number) => {
-    const activity = await getActivityLogByIdAPI(id);
-    setSelectedActivityLog(activity);
-    setShowDetailModal(true);
+    try {
+      setSelectedActivityLog(await getActivityLogByIdAPI(id));
+      setShowDetailModal(true);
+    } catch {
+      toast.error("Không tải được chi tiết nhật ký");
+    }
   };
 
   return (
@@ -85,86 +48,60 @@ export default function ActivityLogManager() {
         selectedActivityLog={selectedActivityLog}
       />
 
-      <div className="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <p className="text-2xl sm:text-3xl font-bold whitespace-nowrap">
-          Nhật kí hoạt động:
-        </p>
-
-        <div className="relative w-full sm:w-72">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input
-            type="text"
-            placeholder="Tìm kiếm..."
-            className="pl-9"
-            // value={searchItem}
-            // onChange={(e) => setSearchItem(e.target.value)}
-          />
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-xl font-semibold">Nhật kí hoạt động</h1>
+          <p className="text-muted-foreground">Thao tác thêm, sửa, xoá của mọi người dùng</p>
         </div>
-      </div>
 
-      <Separator className="my-3" />
-      <div className="bg-white text-base rounded-2xl shadow-md border border-gray-200 overflow-hidden">
-        <Table className="text-base">
-          <TableHeader className="bg-gray-100 text-gray-800">
+      </div>
+      <div className="mt-4 overflow-hidden rounded-md border bg-card">
+        <Table>
+          <TableHeader>
             <TableRow>
-              <TableHead
-                className="px-4 py-3 text-left"
-                style={{ width: "5%" }}
-              >
-                ID
-              </TableHead>
-              <TableHead
-                className="px-4 py-3 text-left"
-                style={{ width: "5%" }}
-              >
-                Mã công thức
-              </TableHead>
-              <TableHead
-                className="px-4 py-3 text-left"
-                style={{ width: "5%" }}
-              >
-                Bảng
-              </TableHead>
-              <TableHead
-                className="px-4 py-3 text-left"
-                style={{ width: "5%" }}
-              >
-                Mô tả
-              </TableHead>
-              <TableHead
-                className="px-4 py-3 text-left"
-                style={{ width: "5%" }}
-              >
-                Ngày thực hiện
-              </TableHead>
+              <TableHead className="w-44">Thời gian</TableHead>
+              <TableHead className="w-24">Thao tác</TableHead>
+              <TableHead className="w-36">Đối tượng</TableHead>
+              <TableHead>Mô tả</TableHead>
+              <TableHead className="w-24" />
             </TableRow>
           </TableHeader>
-          <TableBody className="divide-y divide-gray-200">
-            {activityLogs.map((e, idx) => {
+          <TableBody className="divide-y divide-border">
+            <TableStatus
+              colSpan={5}
+              isLoading={list.isLoading}
+              isError={list.isError}
+              isEmpty={activityLogs.length === 0}
+              emptyText="Chưa có hoạt động nào"
+              onRetry={list.retry}
+            />
+            {!list.isLoading && !list.isError && activityLogs.map((e) => {
               return (
-                <TableRow key={idx}>
-                  <TableCell className="px-4 py-3">{e.id}</TableCell>
-                  <TableCell className="px-4 py-3">{e.entityId}</TableCell>
-                  <TableCell className="px-4 py-3">{e.entity}</TableCell>
-                  <TableCell className="px-4 py-3">
+                <TableRow key={e.id}>
+                  <TableCell className="text-muted-foreground">
+                    {e.timestamp && formatDateTime(e.timestamp)}
+                  </TableCell>
+                  <TableCell>
+                    <StatusTag tone={actionInfo(e.action).tone}>
+                      {actionInfo(e.action).label}
+                    </StatusTag>
+                  </TableCell>
+                  <TableCell>
+                    {entityLabel(e.entity)} #{e.entityId}
+                  </TableCell>
+                  <TableCell className="max-w-0 w-full">
+                    <span className="block truncate" title={e.description}>
+                      {e.description}
+                    </span>
+                  </TableCell>
+                  <TableCell className="text-right">
                     <Button
-                      variant={"outline"}
+                      variant="ghost"
+                      size="sm"
                       onClick={() => handleGetActivityLogByIdAPI(e.id)}
                     >
-                      Xem chi tiết
+                      Chi tiết
                     </Button>
-                  </TableCell>
-                  <TableCell className="px-4 py-3">
-                    {e.timestamp &&
-                      new Date(e.timestamp).toLocaleString("vi-VN", {
-                        timeZone: "Asia/Ho_Chi_Minh",
-                        hour12: false,
-                        day: "2-digit",
-                        month: "2-digit",
-                        year: "numeric",
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })}
                   </TableCell>
                 </TableRow>
               );
@@ -172,69 +109,7 @@ export default function ActivityLogManager() {
           </TableBody>
         </Table>
       </div>
-      <div className="text-center text-sm text-gray-500  mt-5">
-        - - - Nhật kí hoạt động - - -
-      </div>
-      {totalPages > 1 && (
-        <div className="flex justify-center flex-wrap gap-2 mt-10">
-          <Button
-            variant="outline"
-            onClick={() => handlePageChange(currentPage - 1)}
-            disabled={currentPage === 1}
-            className="rounded-pill px-3 fw-semibold shadow-sm hover-shadow transition-all"
-            style={{ minWidth: "80px" }}
-          >
-            <FaAngleLeft className="me-1" />
-            Trước
-          </Button>
-
-          {[...Array(totalPages)].map((_, i) => {
-            const pageNum = i + 1;
-            if (
-              pageNum === 1 ||
-              pageNum === totalPages ||
-              Math.abs(currentPage - pageNum) <= 1
-            ) {
-              return (
-                <Button
-                  key={pageNum}
-                  variant={pageNum === currentPage ? "secondary" : "outline"}
-                  onClick={() => handlePageChange(pageNum)}
-                  className="rounded-circle fw-semibold"
-                  style={{ width: "40px", height: "40px" }}
-                >
-                  {pageNum}
-                </Button>
-              );
-            } else if (
-              (pageNum === currentPage - 2 && currentPage > 3) ||
-              (pageNum === currentPage + 2 && currentPage < totalPages - 2)
-            ) {
-              return (
-                <div className="mt-1">
-                  <span
-                    key={pageNum}
-                    className=""
-                    style={{ fontWeight: "bold", color: "gray" }}
-                  >
-                    ...
-                  </span>
-                </div>
-              );
-            }
-            return null;
-          })}
-          <Button
-            variant="outline"
-            onClick={() => handlePageChange(currentPage + 1)}
-            disabled={currentPage === totalPages}
-            className="rounded-pill px-3 fw-semibold shadow-sm hover-shadow transition-all"
-            style={{ minWidth: "80px" }}
-          >
-            Sau <FaAngleRight className="ms-1" />
-          </Button>
-        </div>
-      )}
+      <PaginationBar page={list.page} totalPages={list.totalPages} onChange={list.setPage} />
     </>
   );
 }

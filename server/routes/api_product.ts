@@ -8,31 +8,25 @@ import {
 } from "../controllers/CRUD_Controllers/CRUD_product";
 const router = express.Router();
 
-const createNewProductController = router.post(
+router.post(
   "/product",
   handleCreateNewProduct
 );
 
-const getAllProductsController = router.get("/products", handleGetAllProducts);
+router.get("/products", handleGetAllProducts);
 
-const getProductByIdController = router.get(
+router.get(
   "/product/:id",
   handleGetProductById
 );
 
-const updateProductByIdController = router.put(
+router.put(
   "/product/:id",
   handleUpdateProductById
 );
-const deleteProductByIdController = router.delete(
+router.delete(
   "/product/:id",
   handleDeleteProductById
 );
 
-export {
-  createNewProductController,
-  getAllProductsController,
-  getProductByIdController,
-  updateProductByIdController,
-  deleteProductByIdController,
-};
+export default router;

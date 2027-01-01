@@ -39,10 +39,10 @@ export default function AddNewIngredientCost({
       >
         <DialogContent className="w-full max-w-[95vw] sm:max-w-[640px] md:max-w-[700px] max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-2xl font-bold text-gray-800">
+            <DialogTitle className="text-2xl font-bold text-foreground">
               Chi tiết giá nhập qua thời gian
             </DialogTitle>
-            <DialogDescription className="text-sm text-gray-500">
+            <DialogDescription className="text-sm text-muted-foreground">
               Giá nhập được tính dựa trên VNĐ/1(g/kg)
             </DialogDescription>
           </DialogHeader>
@@ -55,7 +55,7 @@ export default function AddNewIngredientCost({
               <u>{selectedIngredient?.name}</u>:
             </Label>
             <Table className="text-base">
-              <TableHeader className="bg-gray-100 text-gray-800">
+              <TableHeader className="bg-muted text-foreground">
                 <TableRow>
                   <TableHead>ID</TableHead>
                   <TableHead>Giá nhập (VNĐ/1)</TableHead>

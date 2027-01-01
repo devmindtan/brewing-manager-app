@@ -1,5 +1,4 @@
-import axios from "axios";
-const BASE_URL = import.meta.env.VITE_BASE_URL;
+import { api } from "@/lib/api";
 import { type Ingredient } from "./CRUD_API_Ingredient";
 import type { RecipeStep } from "./CRUD_API_Recipe";
 
@@ -74,28 +73,27 @@ type BatchUpdate = Omit<Batch, "volume" | "recipeId">;
 type BatchInput = Omit<Batch, "id" | "code">;
 
 export const getAllBatchesAPI = async () => {
-  const res = await axios.get(`${BASE_URL}/api/batches`);
+  const res = await api.get(`/api/batches`);
   return res.data.data;
 };
 
 export const getAllCompletedBatchesAPI = async () => {
-  const res = await axios.get(`${BASE_URL}/api/completed-batches`);
+  const res = await api.get(`/api/completed-batches`);
   return res.data.data;
 };
 
 export const getBatchByIdAPI = async (id: number) => {
-  const res = await axios.get(`${BASE_URL}/api/batch/${id}`);
+  const res = await api.get(`/api/batch/${id}`);
   return res.data.data;
 };
 
 export const getBatchStepByIdAPI = async (id: number) => {
-  const res = await axios.get(`${BASE_URL}/api/batch-step/${id}`);
+  const res = await api.get(`/api/batch-step/${id}`);
   return res.data;
 };
 
 export const createBatchAPI = async (data: BatchInput) => {
-  const res = await axios.post(`${BASE_URL}/api/batch`, data);
-  console.log(res.data);
+  const res = await api.post(`/api/batch`, data);
   return res.data;
 };
 
@@ -103,12 +101,12 @@ export const updateBatchByIdAPI = async (
   id: number,
   updatedData: Partial<BatchUpdate>
 ) => {
-  const res = await axios.put(`${BASE_URL}/api/batch/${id}`, updatedData);
+  const res = await api.put(`/api/batch/${id}`, updatedData);
   return res.data;
 };
 
 export const cancelBatchByIdAPI = async (id: number) => {
-  const res = await axios.put(`${BASE_URL}/api/batch-cancel/${id}`);
+  const res = await api.put(`/api/batch-cancel/${id}`);
   return res.data;
 };
 
@@ -116,10 +114,10 @@ export const updateFeedBackBatchStep = async (
   id: number,
   updateData: BatchStepFeedBack
 ) => {
-  const res = await axios.put(`${BASE_URL}/api/batch-step/${id}`, updateData);
+  const res = await api.put(`/api/batch-step/${id}`, updateData);
   return res.data;
 };
 // export const deleteBatchByIdAPI = async (id: number) => {
-//   const res = await axios.delete(`${BASE_URL}/api/batch/${id}`);
+//   const res = await api.delete(`/api/batch/${id}`);
 //   return res.data;
 // };

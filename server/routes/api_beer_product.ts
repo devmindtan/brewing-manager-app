@@ -9,41 +9,34 @@ import {
 import { handleGetTotalBeerProducts } from "../controllers/Report_Controllers/statistic_beer_product_controller";
 const router = express.Router();
 
-const createNewBeerProductController = router.post(
+router.post(
   "/beer-product",
   handleCreateNewBeerProduct
 );
 
-const getAllBeerProductsController = router.get(
+router.get(
   "/beer-products",
   handleGetAllBeerProducts
 );
 
-const getBeerProductByIdController = router.get(
+router.get(
   "/beer-product/:id",
   handleGetBeerProductById
 );
 
-const updateBeerProductByIdController = router.put(
+router.put(
   "/beer-product/:id",
   handleUpdateBeerProductById
 );
 
-const deleteBeerProductByIdController = router.delete(
+router.delete(
   "/beer-product/:id",
   handleDeleteBeerProductById
 );
 
-const getTotalBeerProductsController = router.get(
+router.get(
   "/total-beer-products",
   handleGetTotalBeerProducts
 );
 
-export {
-  createNewBeerProductController,
-  getAllBeerProductsController,
-  getBeerProductByIdController,
-  updateBeerProductByIdController,
-  deleteBeerProductByIdController,
-  getTotalBeerProductsController,
-};
+export default router;
