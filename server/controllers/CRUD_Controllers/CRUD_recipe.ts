@@ -1,3 +1,4 @@
+import { currentUserId } from "../../middlewares/verifyToken";
 import { Request, Response } from "express";
 import { Ingredient } from "@prisma/client";
 import { compareAndLogChanges } from "../../services/logActivityService";
@@ -44,7 +45,7 @@ const handleCreateRecipe = async (req: Request, res: Response) => {
       parsed.name,
       parsed.recipeIngredients,
       parsed.steps,
-      parsed.createdById,
+      currentUserId(req),
       parsed.description,
       parsed.note,
       parsed.instructions

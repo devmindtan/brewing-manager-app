@@ -1,5 +1,7 @@
 import express from "express";
 import cors from "cors";
+import { CORS_ORIGINS } from "./lib/config";
+import { verifyToken } from "./middlewares/verifyToken";
 
 import ingredientRouter from "./routes/api_ingredient";
 import ingredientImportRouter from "./routes/api_ingredient_import";
@@ -16,8 +18,27 @@ import temperatureRouter from "./routes/test/test_api";
 
 export const app = express();
 
-app.use(cors());
+if (CORS_ORIGINS.length === 0) {
+  console.warn("CORS_ORIGINS trống: đang cho phép mọi origin gọi API.");
+}
+app.use(cors(CORS_ORIGINS.length ? { origin: CORS_ORIGINS } : undefined));
 app.use(express.json());
+
+// Đường dẫn không cần đăng nhập. Endpoint của thiết bị tự kiểm tra khoá
+// (middlewares/verifyDevice.ts) ngay trong router của nó.
+const PUBLIC_ROUTES = new Set([
+  "POST /user-login",
+  "GET /temp-water-test", // ESP32 gửi nhiệt độ qua ?temp=
+  "POST /temp-water-test", // ESP32 ghi log nhiệt độ theo mẻ
+]);
+
+// Mọi API còn lại bắt buộc token hợp lệ.
+app.use("/api", (req, res, next) => {
+  if (req.method === "OPTIONS" || PUBLIC_ROUTES.has(`${req.method} ${req.path}`)) {
+    return next();
+  }
+  return verifyToken(req, res, next);
+});
 
 // Mỗi router được gắn đúng một lần. Thứ tự giữ nguyên như trước khi tái cấu trúc.
 app.use("/api", ingredientRouter);

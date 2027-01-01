@@ -1,3 +1,4 @@
+import { currentUserId } from "../../middlewares/verifyToken";
 import { Request, Response } from "express";
 import { importIngredient } from "../../prisma/CRUD_Services/CRUD_ingredientImport_service";
 import { logActivity } from "../../prisma/logActivity";
@@ -12,7 +13,7 @@ const handleImportIngredientById = async (req: Request, res: Response) => {
       amount: Number(parsed.amount),
       totalCost: Number(parsed.totalCost),
       notes: parsed.notes || null,
-      createdById: Number(parsed.createdById),
+      createdById: currentUserId(req),
     });
 
     res.status(200).json(handle);

@@ -1,3 +1,4 @@
+import { currentUserId } from "../../middlewares/verifyToken";
 import { sendError } from "../../lib/http";
 import { Request, Response } from "express";
 import { compareAndLogChanges } from "../../services/logActivityService";
@@ -73,7 +74,7 @@ const handleCreateBatch = async (req: Request, res: Response) => {
       Number(parsed.volume),
       parsed.notes || "",
       Number(parsed.recipeId),
-      Number(parsed.createdById)
+      currentUserId(req)
     );
     const data = result.data;
     res.status(201).json(result);

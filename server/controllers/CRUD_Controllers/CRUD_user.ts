@@ -1,3 +1,4 @@
+import { currentUserId } from "../../middlewares/verifyToken";
 import { sendError } from "../../lib/http";
 import { Request, Response } from "express";
 import {
@@ -93,8 +94,8 @@ const handleUpdateUserById = async (req: Request, res: Response) => {
 const handleDeleteUserById = async (req: Request, res: Response) => {
   try {
     const id = Number(req.params.id);
-    const currentUserId = Number(req.body);
-    const result = await deleteUserById(id, currentUserId);
+    const actorId = currentUserId(req); // người đang đăng nhập (trước đây Number(req.body) luôn là NaN)
+    const result = await deleteUserById(id, actorId);
     res.status(200).json(result);
   } catch (e) {
     console.error("Lỗi trong controller handleDeleteUserById:", e);

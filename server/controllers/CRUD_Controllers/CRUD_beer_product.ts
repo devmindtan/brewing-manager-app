@@ -1,3 +1,4 @@
+import { currentUserId } from "../../middlewares/verifyToken";
 import { sendError } from "../../lib/http";
 import { Request, Response } from "express";
 
@@ -21,7 +22,7 @@ const handleCreateNewBeerProduct = async (req: Request, res: Response) => {
       parsed.productionDate,
       parsed.expiryDate,
       parsed.status,
-      parsed.createdById,
+      currentUserId(req),
       parsed.notes
     );
     res.status(200).json(result);

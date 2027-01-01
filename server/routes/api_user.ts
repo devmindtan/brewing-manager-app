@@ -1,5 +1,4 @@
 import express from "express";
-import { verifyToken } from "../middlewares/verifyToken";
 import { verifySuperAdmin } from "../middlewares/verifySuperAdmin ";
 import {
   handleCreateNewUser,
@@ -11,10 +10,9 @@ import {
 } from "../controllers/CRUD_Controllers/CRUD_user";
 const router = express.Router();
 
-// Chỉ SUPER_ADMIN mới được tạo user
+// Đăng nhập kiểm tra chung ở app.ts; các route dưới đây chỉ dành cho SUPER_ADMIN.
 router.post(
-  "/create-user",
-  verifyToken,
+  "/create-user",
   verifySuperAdmin,
   handleCreateNewUser
 );
@@ -22,29 +20,25 @@ router.post(
 router.post("/user-login", handleUserLogin);
 
 router.get(
-  "/users",
-  verifyToken,
+  "/users",
   verifySuperAdmin,
   handleGetAllUsers
 );
 
 router.get(
-  "/user/:id",
-  verifyToken,
+  "/user/:id",
   verifySuperAdmin,
   handleGetUserById
 );
 
 router.put(
-  "/update-user/:id",
-  verifyToken,
+  "/update-user/:id",
   verifySuperAdmin,
   handleUpdateUserById
 );
 
 router.delete(
-  "/delete-user/:id",
-  verifyToken,
+  "/delete-user/:id",
   verifySuperAdmin,
   handleDeleteUserById
 );
