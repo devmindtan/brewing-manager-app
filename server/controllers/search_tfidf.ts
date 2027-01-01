@@ -1,68 +1,26 @@
 import { Request, Response } from "express";
-import { computeTfIdf } from "../services/tfidfService";
+import { searchDocuments } from "../services/tfidfService";
 import { getAllIngredients } from "../services/crud/CRUD_ingredient_service";
 import { getAllBatches } from "../services/crud/CRUD_batch_service";
 import { getAllRecipes } from "../services/crud/CRUD_recipe_service";
 
-export const searchIngredient = async (req: Request, res: Response) => {
-  const query = req.body.query;
-  if (!query) return res.status(400).json({ error: "Missing query" });
+// Tạo handler tìm kiếm: lấy toàn bộ bản ghi, lọc bản ghi khớp, xếp theo TF-IDF.
+const makeSearchHandler =
+  (load: () => Promise<{ data: any }>, label: string) =>
+  async (req: Request, res: Response) => {
+    const query = req.body?.query;
+    if (typeof query !== "string" || !query.trim()) {
+      return res.status(400).json({ error: "Missing query" });
+    }
+    try {
+      const all = await load();
+      res.json(await searchDocuments(query, all.data));
+    } catch (err) {
+      console.error(`Lỗi khi tìm ${label}:`, err);
+      res.status(500).json({ error: `Không thể tìm ${label}` });
+    }
+  };
 
-  try {
-    // 👉 Lấy số lượng sách
-    const total = await getAllIngredients();
-    // ✅ Tính TF-IDF
-    const tfidfResults = await computeTfIdf(query, total.data);
-    // console.log(tfidfResults);
-    const sorted = tfidfResults.sort(
-      (a: { score: number }, b: { score: number }) => b.score - a.score
-    );
-
-    res.json(sorted);
-  } catch (err) {
-    console.error("Lỗi khi tìm nguyên liệu:", err);
-    res.status(500).json({ error: "Không thể tìm nguyên liệu" });
-  }
-};
-
-export const searchBatch = async (req: Request, res: Response) => {
-  const query = req.body.query;
-  if (!query) return res.status(400).json({ error: "Missing query" });
-
-  try {
-    // 👉 Lấy số lượng sách
-    const total = await getAllBatches();
-    // ✅ Tính TF-IDF
-    const tfidfResults = await computeTfIdf(query, total.data);
-    // console.log(tfidfResults);
-    const sorted = tfidfResults.sort(
-      (a: { score: number }, b: { score: number }) => b.score - a.score
-    );
-
-    res.json(sorted);
-  } catch (err) {
-    console.error("Lỗi khi tìm mẻ:", err);
-    res.status(500).json({ error: "Không thể tìm mẻ" });
-  }
-};
-
-export const searchRecipe = async (req: Request, res: Response) => {
-  const query = req.body.query;
-  if (!query) return res.status(400).json({ error: "Missing query" });
-
-  try {
-    // 👉 Lấy số lượng sách
-    const total = await getAllRecipes();
-    // ✅ Tính TF-IDF
-    const tfidfResults = await computeTfIdf(query, total.data);
-    // console.log(tfidfResults);
-    const sorted = tfidfResults.sort(
-      (a: { score: number }, b: { score: number }) => b.score - a.score
-    );
-
-    res.json(sorted);
-  } catch (err) {
-    console.error("Lỗi khi tìm công thức:", err);
-    res.status(500).json({ error: "Không thể tìm công thức" });
-  }
-};
+export const searchIngredient = makeSearchHandler(getAllIngredients, "nguyên liệu");
+export const searchBatch = makeSearchHandler(getAllBatches, "mẻ");
+export const searchRecipe = makeSearchHandler(getAllRecipes, "công thức");
