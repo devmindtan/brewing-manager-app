@@ -1,0 +1,148 @@
+# Quy trình phát triển — Brewing Manager
+
+Tài liệu này là **nguồn duy nhất** về cách làm việc trong dự án. Mọi tác vụ (thêm tính năng,
+sửa lỗi, tái cấu trúc) đều đi theo đúng các bước dưới đây để kết quả đồng nhất.
+
+## 1. Cài đặt lần đầu
+
+Yêu cầu: Node 22, Git. (Python 3.14 chỉ cần cho công cụ graphify / Playwright.)
+
+```bash
+npm run setup                     # cài dependency server + client, sinh Prisma Client
+cp server/.env.example server/.env   # rồi đặt JWT_SECRET (xem hướng dẫn trong file)
+npm run db:start                  # terminal 1: bật Postgres local (giữ terminal này mở)
+npm run db:setup                  # chạy migration + tạo tài khoản SUPER_ADMIN (admin / admin123)
+```
+
+`client/.env` đã trỏ `VITE_BASE_URL` về `http://localhost:8080`.
+
+## 2. Chạy hằng ngày
+
+| Terminal | Lệnh | Ghi chú |
+|---|---|---|
+| 1 | `npm run db:start` | Postgres local ở cổng 5433, dữ liệu trong `server/.pgdata/` |
+| 2 | `npm run dev:server` | API ở `http://localhost:8080/api` |
+| 3 | `npm run dev:client` | Giao diện ở `http://localhost:5173` |
+
+Khác: `npm run db:studio` (xem/sửa dữ liệu), `npm run db:reset` rồi `npm run db:start` +
+`npm run db:setup` (làm lại database trống).
+
+## 3. Quy trình cho một tác vụ
+
+1. **Hiểu trước khi sửa.** Tra đồ thị code trước khi đọc file:
+   `.tools/graphify-venv/Scripts/graphify.exe query "<câu hỏi>"`, hoặc `... callers <Tên>`.
+   Xác định tác vụ đụng tới module nào (mục 4) và ở cả server lẫn client hay không.
+2. **Tạo nhánh từ `develop`** (xem mục 5): `feature/<tên>`, `fix/<tên>` hoặc `refactor/<tên>`.
+3. **Lên kế hoạch ngắn** nếu tác vụ sửa từ 3 file trở lên: liệt kê file sẽ đổi, API có đổi
+   không, database có đổi không.
+4. **Viết code theo quy ước ở mục 4.** Không trộn tái cấu trúc với thay đổi tính năng trong
+   cùng một commit.
+5. **Nếu đổi database:** sửa `server/prisma/schema.prisma` → `npm --prefix server run db:migrate:dev -- --name <ten_ngan>`
+   → commit cả thư mục migration mới. Không sửa migration đã commit.
+6. **Kiểm tra (bắt buộc):** `npm run check` phải qua (typecheck server + client, lint, build client).
+7. **Chạy thử thật:** gọi API đã đổi, và nếu đổi giao diện thì mở trình duyệt thử đúng luồng đó
+   (skill `webapp-testing` dùng Playwright để tự động hoá). Thử cả trường hợp lỗi (dữ liệu sai).
+8. **Cập nhật đồ thị:** `npm run graph`.
+9. **Commit và push** theo mục 5.
+10. **Pull request** vào `develop`, tự review (`/code-review`) trước khi merge.
+
+### Định nghĩa "xong"
+
+- [ ] `npm run check` qua, không thêm lỗi lint mới
+- [ ] Đã chạy thử luồng thay đổi trên database local, kể cả trường hợp lỗi
+- [ ] Đổi schema thì có migration đi kèm
+- [ ] Không commit `.env`, `server/.pgdata/`, `.tools/`
+- [ ] Đồ thị graphify đã cập nhật
+- [ ] Đã push nhánh và mở pull request vào `develop`
+
+## 4. Cấu trúc và quy ước code
+
+### Server (`server/`) — Express 5 + Prisma + PostgreSQL
+
+```
+index.ts            khởi động server (đọc .env, listen)
+app.ts              tạo Express app, gắn mỗi router MỘT lần
+routes/api_<x>.ts   khai báo đường dẫn → controller, `export default router`
+controllers/        đọc req, validate bằng zod, gọi service, trả res
+prisma/CRUD_Services/, prisma/Report_Services/   truy vấn database
+middlewares/        verifyToken, verifySuperAdmin, schema.ts (zod)
+services/           gửi mail, ghi log hoạt động, tìm kiếm TF-IDF
+lib/prisma.ts       PrismaClient dùng chung, lib/http.ts: sendError
+scripts/db.mjs      Postgres local (embedded-postgres)
+```
+
+Quy tắc:
+- Luôn `import { prisma } from "../lib/prisma"` (đường dẫn tương đối). **Không** `new PrismaClient()`.
+- Validate body bằng schema zod trong `middlewares/schema.ts`.
+- Trong `catch` của controller dùng `sendError(res, e, "tenHandler")`: lỗi zod → 400, còn lại → 500.
+  Mọi nhánh đều phải trả response.
+- Thêm module mới: tạo `routes/api_<x>.ts` (export default router) rồi thêm một dòng
+  `app.use("/api", xRouter)` trong `app.ts`.
+- Đổi dữ liệu quan trọng thì ghi `logActivity(...)` như các module hiện có.
+
+### Client (`client/`) — React 19 + Vite + Tailwind + shadcn/ui
+
+```
+src/services/CRUD/CRUD_API_<X>.tsx   gọi API (axios, `${BASE_URL}/api/...`)
+src/pages/<X>Manager/                trang + modal Add/Update/Detail của module
+src/components/ui/                   component shadcn (không sửa tay nếu không cần)
+```
+
+Quy tắc: thông báo bằng `toast` (sonner); lấy thông điệp lỗi từ `error.response?.data?.message`;
+kiểu dữ liệu khai báo trong file service của module.
+
+## 5. Git: nhánh, commit và push
+
+### Mô hình nhánh
+
+| Nhánh | Vai trò | Ai ghi vào |
+|---|---|---|
+| `main` | bản đang chạy thật (deploy) | chỉ nhận PR từ `develop` khi phát hành |
+| `develop` | nơi gom mọi thay đổi đã xong | chỉ nhận PR từ nhánh tính năng |
+| `feature/…` `fix/…` `refactor/…` `docs/…` | một tác vụ mỗi nhánh | người làm tác vụ |
+
+Không commit hoặc push thẳng lên `main` hay `develop`. Không `push --force` lên hai nhánh này.
+
+### Các bước
+
+```bash
+# 1. Bắt đầu: lấy develop mới nhất rồi tách nhánh
+git checkout develop
+git pull origin develop
+git checkout -b feature/ten-ngan-gon
+
+# 2. Làm việc, commit nhỏ theo từng bước có ý nghĩa
+git status                      # xem lại: không có .env, .pgdata, .tools, server/build mới sinh
+git add <đúng các file liên quan>   # tránh `git add .` mù
+git commit
+
+# 3. Trước khi push: cập nhật theo develop và kiểm tra lại
+git fetch origin
+git rebase origin/develop       # có xung đột thì sửa, `git add`, `git rebase --continue`
+npm run check
+
+# 4. Push và mở pull request vào develop
+git push -u origin feature/ten-ngan-gon
+gh pr create --base develop --fill   # hoặc tạo PR trên GitHub
+```
+
+Sau khi PR được merge: `git checkout develop && git pull` rồi xoá nhánh cũ (`git branch -d <nhánh>`).
+Phát hành: mở PR `develop` → `main`.
+
+### Viết commit
+
+- Tiếng Việt, **dòng đầu ≤ 72 ký tự**, bắt đầu bằng động từ: `Thêm`, `Sửa`, `Cập nhật`, `Xoá`,
+  `Tái cấu trúc`, `Tài liệu`. Ví dụ: `Sửa lỗi request treo khi tạo nhà cung cấp`.
+- Dòng trống, rồi phần thân nói **vì sao** thay đổi và ảnh hưởng gì (API, database, giao diện).
+- Mỗi commit chỉ một việc. Tái cấu trúc tách riêng khỏi thay đổi tính năng.
+- Đổi schema thì migration nằm cùng commit với schema.
+- `npm run check` phải qua trước mỗi lần push.
+
+## 6. Công cụ
+
+| Công cụ | Dùng khi | Lệnh |
+|---|---|---|
+| graphify | tìm code, hiểu liên kết giữa các file | `npm run graph`, `graphify query/callers/explain` |
+| webapp-testing (Playwright) | kiểm thử giao diện tự động | `.tools/graphify-venv/Scripts/python.exe <script>` |
+| frontend-design | thiết kế giao diện mới | skill trong Claude Code |
+| Prisma Studio | xem dữ liệu local | `npm run db:studio` |

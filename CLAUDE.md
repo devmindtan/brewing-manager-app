@@ -1,3 +1,23 @@
+# Brewing Manager — hướng dẫn cho Claude
+
+Ứng dụng quản lý nấu bia: nguyên liệu, nhà cung cấp, công thức, mẻ nấu, lô thành phẩm,
+thống kê, nhật ký, người dùng (SUPER_ADMIN / ADMIN), cảm biến nhiệt độ ESP32.
+`client/` React 19 + Vite + shadcn/ui · `server/` Express 5 + Prisma + PostgreSQL (local: embedded-postgres).
+
+## Quy trình bắt buộc
+Mọi tác vụ theo **docs/WORKFLOW.md** (cài đặt, các bước làm, quy ước code, định nghĩa "xong").
+Việc dọn dẹp / nâng cấp đã lên kế hoạch nằm ở **docs/UPGRADE_PLAN.md** (làm theo thứ tự ở cuối file).
+Tóm tắt:
+- Tra graphify trước khi đọc file. Tách nhánh `feature/` `fix/` `refactor/` từ `develop`, PR vào `develop`;
+  không commit/push thẳng lên `main` hay `develop`. Commit tiếng Việt theo mục 5 của WORKFLOW.md.
+  Chỉ commit/push khi người dùng yêu cầu.
+- Server: dùng `prisma` từ `server/lib/prisma.ts`, lỗi controller qua `sendError` (`server/lib/http.ts`),
+  router `export default` và gắn một lần trong `server/app.ts`.
+- Đổi schema → tạo migration bằng `db:migrate:dev`, không sửa migration cũ.
+- Trước khi báo xong: `npm run check` qua **và** đã chạy thử luồng trên database local.
+- Không commit `server/build/` mới sinh (`npm run check` không ghi vào đó), `.env`, `server/.pgdata/`, `.tools/`.
+- Cần database: `npm run db:start` (chạy nền) rồi `npm run db:setup`. Tài khoản seed: admin / admin123.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
